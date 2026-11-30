@@ -1,8 +1,6 @@
-// Supabase settings for the shop's own website.
-// Copy them from Supabase: Project Settings → API (Project URL, and the "anon public" key).
-// The anon key is safe to put here: only the shop owner's email can save, which the database rules enforce.
+// Where the shop's data is saved: straight back into this GitHub repository.
+// The shop owner signs in on  <site>#owner  with a GitHub fine-grained token (Contents: Read and write, this repo only).
+// The token stays only in that browser; it is never written into the site.
 window.SHOP_CONFIG = {
-  supabaseUrl: "",   // e.g. "https://abcdefgh.supabase.co"
-  anonKey: "",       // the long "anon public" key
-  bucket: "shop"
+  github: { owner: "Choparichat", repo: "bracelet-designer", branch: "main" }
 };

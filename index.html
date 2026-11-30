@@ -2099,7 +2099,7 @@ async function saveNow(auto){
   clearTimeout(saveTimer);
   if (!dirty && auto) return;
   if (saving){ saveAgain=true; return; }
-  if (!artifactApi){ setStatus(SB ? "เก็บสำรองไว้ในเครื่องนี้แล้ว ต้องเข้าสู่ระบบเจ้าของร้านก่อนจึงจะบันทึกขึ้นเว็บได้" : "เก็บสำรองไว้ในเครื่องนี้แล้ว แต่ยังบันทึกขึ้นเว็บไม่ได้ เพราะหน้านี้ไม่ได้เปิดจากลิงก์ของ Claude","err"); return; }
+  if (!artifactApi){ setStatus((SB||GH) ? "เก็บสำรองไว้ในเครื่องนี้แล้ว ต้องเข้าสู่ระบบเจ้าของร้านก่อนจึงจะบันทึกขึ้นเว็บได้" : "เก็บสำรองไว้ในเครื่องนี้แล้ว แต่ยังบันทึกขึ้นเว็บไม่ได้ เพราะหน้านี้ไม่ได้เปิดจากลิงก์ของ Claude","err"); return; }
   if (auto && saveBlocked) return;
   const files = {"catalog.json": JSON.stringify(catalog,null,1)};
   const sentImgs = Object.keys(pendingImgs), sentDel=[...pendingDel];
@@ -2118,7 +2118,7 @@ async function saveNow(auto){
     const c = err && err.code;
     $("dirty").textContent="ยังไม่ได้บันทึกขึ้นเว็บ";
     if(c==="conflict") setStatus("มีการอัปเดตหน้าจากที่อื่น หน้าจะโหลดใหม่ แล้วระบบจะบันทึกรายการของคุณให้อีกครั้งอัตโนมัติ","err");
-    else if(c==="not_writer"||c==="not_granted"){ saveBlocked=true; setStatus("บัญชีนี้ดูได้อย่างเดียว ต้องเป็นเจ้าของหน้าจึงจะบันทึกได้","err"); }
+    else if(c==="not_writer"||c==="not_granted"){ saveBlocked=true; setStatus(GH ? "รหัส GitHub token หมดอายุหรือไม่มีสิทธิ์เขียน กด \"ออกจากระบบ\" ด้านบนแล้ววางรหัสใหม่ ข้อมูลยังเก็บสำรองในเครื่องนี้" : "บัญชีนี้ดูได้อย่างเดียว ต้องเป็นเจ้าของหน้าจึงจะบันทึกได้","err"); }
     else if(c==="capability_disabled"){ saveBlocked=true; setStatus("บันทึกขึ้นเว็บไม่ได้ขณะเปิดแชร์แบบสาธารณะ ข้อมูลยังเก็บสำรองในเครื่องนี้ ให้ปิดแชร์สาธารณะชั่วคราว แล้วกด \"บันทึกเดี๋ยวนี้\"","err"); }
     else if(c==="rate_limited"){ setStatus("บันทึกถี่เกินไป จะลองใหม่อีกครั้งในอีกสักครู่","err"); saveTimer=setTimeout(()=>saveNow(true),15000); }
     else setStatus("บันทึกไม่สำเร็จ ("+(c||"ไม่ทราบสาเหตุ")+") ข้อมูลยังเก็บสำรองในเครื่องนี้ กด \"บันทึกเดี๋ยวนี้\" เพื่อลองใหม่","err");
@@ -2242,8 +2242,54 @@ async function sbBoot(){
   sb.auth.onAuthStateChange((ev,ses)=>{ if (ev==="SIGNED_IN" && ses && !artifactApi){ artifactApi=sbApi; enableOwner(); ownerBar(ses); if (dirty) saveNow(true); } });
 }
 
+/* ---------- GitHub backend (shop's site on GitHub Pages saves straight back into its repo) ---------- */
+const GH = (window.SHOP_CONFIG && window.SHOP_CONFIG.github && window.SHOP_CONFIG.github.repo) ? window.SHOP_CONFIG.github : null;
+const GH_TOKEN_KEY="bb-gh-token";
+const ghToken = ()=>{ try{ return localStorage.getItem(GH_TOKEN_KEY); }catch(e){ return null; } };
+async function gh(path, opt={}, token=ghToken()){
+  const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}${path}`, {...opt, headers:{Accept:"application/vnd.github+json", Authorization:`Bearer ${token}`, ...(opt.body?{"Content-Type":"application/json"}:{})}});
+  if (!r.ok){ const e=new Error((await r.text()).slice(0,200)); e.status=r.status; e.code = (r.status===401||r.status===403||r.status===404) ? "not_writer" : r.status===422||r.status===409 ? "conflict_ref" : "error"; throw e; }
+  return r.status===204 ? null : r.json();
+}
+const b64 = async (blob)=>{ const u=await blobToDataUrl(blob); return u.slice(u.indexOf(",")+1); };
+const ghApi = { async publish(files){
+  const br = GH.branch||"main";
+  const items=[];
+  for (const p in files){
+    if (files[p]===null){ items.push({path:p, mode:"100644", type:"blob", sha:null}); continue; }
+    const blob = await gh("/git/blobs",{method:"POST", body:JSON.stringify(typeof files[p]==="string" ? {content:files[p], encoding:"utf-8"} : {content:await b64(files[p]), encoding:"base64"})});
+    items.push({path:p, mode:"100644", type:"blob", sha:blob.sha});
+  }
+  for (let attempt=0; attempt<3; attempt++){
+    const ref = await gh(`/git/ref/heads/${br}`), head = await gh(`/git/commits/${ref.object.sha}`);
+    const tree = await gh("/git/trees",{method:"POST", body:JSON.stringify({base_tree:head.tree.sha, tree:items})});
+    const commit = await gh("/git/commits",{method:"POST", body:JSON.stringify({message:"อัปเดตสินค้าจากหน้าเจ้าของร้าน", tree:tree.sha, parents:[ref.object.sha]})});
+    try{ await gh(`/git/refs/heads/${br}`,{method:"PATCH", body:JSON.stringify({sha:commit.sha})}); return; }
+    catch(e){ if (e.code!=="conflict_ref" || attempt===2) throw e; } // someone else saved at the same moment: rebuild on top and try again
+  }
+} };
+async function ghLatestCatalog(){ // owner reads straight from the repo, so a save made a minute ago (not yet on the site) is not lost
+  const r = await gh(`/contents/catalog.json?ref=${GH.branch||"main"}`);
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.content.replace(/\n/g,"")), c=>c.charCodeAt(0))));
+}
+function ghOwnerBar(signedIn, who){
+  let bar=$("owner-auth"); if(!bar){ bar=document.createElement("div"); bar.id="owner-auth"; bar.style.cssText="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin:0 0 10px;font-size:.85rem;color:var(--muted)"; const h=$("tabs"); h.parentNode.insertBefore(bar,h); }
+  bar.textContent="";
+  if (signedIn){ const t=document.createElement("span"); t.textContent="เจ้าของร้าน"+(who?": "+who:"")+" · บันทึกแล้วลูกค้าจะเห็นภายใน 1–2 นาที"; const o=document.createElement("button"); o.className="btn ghost"; o.textContent="ออกจากระบบ";
+    o.onclick=()=>{ try{ localStorage.removeItem(GH_TOKEN_KEY); }catch(e){} location.hash=""; location.reload(); }; bar.append(t,o); return; }
+  const inp=document.createElement("input"); inp.type="password"; inp.placeholder="วางรหัส GitHub token"; inp.autocomplete="off"; inp.style.cssText="padding:6px 10px;border:1px solid var(--line);border-radius:10px;min-width:220px";
+  const b=document.createElement("button"); b.className="btn primary"; b.textContent="เข้าสู่ระบบ"; const m=document.createElement("span");
+  b.onclick=async()=>{ const tok=inp.value.trim(); if(!tok){ inp.focus(); return; } b.disabled=true; m.textContent="กำลังตรวจสอบ…";
+    try{ const repo=await gh("",{},tok); if (!(repo.permissions && repo.permissions.push)) throw new Error("no push");
+      try{ localStorage.setItem(GH_TOKEN_KEY,tok); }catch(e){} location.reload(); }
+    catch(e){ b.disabled=false; m.textContent="รหัสนี้ใช้ไม่ได้ ตรวจว่าเลือก repo "+GH.repo+" และให้สิทธิ์ Contents: Read and write"; } };
+  bar.append(inp,b,m);
+}
+
 async function boot(){
   let loaded=false;
+  if (GH && ghToken()){ try{ const d=await ghLatestCatalog(); if (d && Array.isArray(d.beads)){ catalog=d; loaded=true; } }catch(e){} }
+  if (GH && !loaded){ try{ const r=await fetch("catalog.json?t="+Date.now(),{cache:"no-store"}); if(r.ok){ catalog=await r.json(); loaded=true; } }catch(e){} }
   if (SB){ try{ await sbInit(); const d=await sbLoadCatalog(); if (d && Array.isArray(d.beads)){ catalog=d; loaded=true; } }catch(e){} }
   if (!loaded){
     try{ const r=await fetch("catalog.json",{cache:"no-store"}); if(!r.ok) throw 0; catalog=await r.json(); }
@@ -2255,10 +2301,15 @@ async function boot(){
   cleanMissing(); seedStarter();
   applyProductNames(); renderProductNames();
   renderDrawer(); renderOwnerList(); commit(); resetForm(); renderSaved();
-  if(location.hash==="#owner" && !SB){ enableOwner(); showTab("owner"); }
+  if(location.hash==="#owner" && !SB && !GH){ enableOwner(); showTab("owner"); }
   if (restored){ dirty=true; $("dirty").hidden=false; $("dirty").textContent="รอบันทึก…"; setStatus("พบรายการที่ยังไม่ได้บันทึกขึ้นเว็บ กำลังบันทึกให้","");
     if(!window.claude) setStatus("กู้คืนรายการที่ยังไม่ได้บันทึกจากเครื่องนี้แล้ว",""); }
   if (SB){ await sbBoot(); if (artifactApi && location.hash==="#owner") showTab("owner"); return; }
+  if (GH){
+    if (ghToken()){ artifactApi=ghApi; enableOwner(); ghOwnerBar(true); if (location.hash==="#owner") showTab("owner"); if (dirty) saveNow(true); }
+    else if (location.hash==="#owner") ghOwnerBar(false);
+    return;
+  }
   const c = window.claude;
   if(c && c.use){
     c.use("artifact").then(a=>{ artifactApi=a; if(a && dirty) saveNow(true); }).catch(()=>{});
