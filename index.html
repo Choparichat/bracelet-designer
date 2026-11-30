@@ -1,0 +1,2271 @@
+<!doctype html><html lang="th"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script src="config.js"></script>
+<title>ออกแบบสร้อยลูกปัด</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Mitr:wght@400;500&display=swap">
+<style>
+/* Layout: product picker on top; velvet bead-tray stage left, bead drawer + summary right; stacks on phones */
+:root{
+  --bg:#f6f4f8; --surface:#ffffff; --line:#e3dde9; --fg:#2a2430; --muted:#6f6679;
+  --accent:#8c3b6f; --accent-fg:#ffffff; --accent-soft:#f3e4ee;
+  --velvet:#2b1f33; --velvet-2:#3b2a46; --thread:#d9cbb0; --warn:#b4581d; --ok:#2f7d55;
+  --display:"Mitr","Anuphan",system-ui,sans-serif;
+  --body:"Anuphan","Noto Sans Thai",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17131b; --surface:#211b27; --line:#372e3f; --fg:#efe8f3; --muted:#a99db3;
+  --accent:#e08bbf; --accent-fg:#2a1222; --accent-soft:#3a2234;
+  --velvet:#120d16; --velvet-2:#22182a; --thread:#b8a98c; --warn:#f0a066; --ok:#6fcf9b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17131b; --surface:#211b27; --line:#372e3f; --fg:#efe8f3; --muted:#a99db3;
+  --accent:#e08bbf; --accent-fg:#2a1222; --accent-soft:#3a2234;
+  --velvet:#120d16; --velvet-2:#22182a; --thread:#b8a98c; --warn:#f0a066; --ok:#6fcf9b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+h1{font-family:var(--display);font-weight:500;font-size:1.7rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:2px 0 0}
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:500;padding:6px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-fg)}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:10px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media (max-width:620px){.products{grid-template-columns:minmax(0,1fr)}}
+.prod{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:14px;padding:10px 12px;cursor:pointer}
+.prod svg{width:44px;height:44px;flex:none}
+.prod b{display:block;font-weight:600;font-size:.95rem}
+.prod span{font-size:.8rem;color:var(--muted)}
+.prod[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.panel h2{font-family:var(--display);font-weight:500;font-size:1.1rem;margin:0 0 10px}
+.stage{background:#fff;border:1px solid #ece6ef;border-radius:18px;padding:12px;position:relative;color:#3a2f40}
+.stage svg{display:block;width:100%;max-width:520px;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.zoombar{position:absolute;top:10px;right:10px;display:flex;gap:4px;align-items:center;z-index:2;background:rgba(58,47,64,.07);border-radius:999px;padding:4px}
+.zoombar button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(58,47,64,.18);background:#fff;color:#3a2f40;font-size:1.1rem;line-height:1;cursor:pointer;padding:0}
+.zoombar button:hover{background:#f6eef8}
+.zoombar button:disabled{opacity:.35;cursor:default}
+.zoombar .zl{min-width:44px;text-align:center;font-size:.8rem;color:#5a4d62;font-variant-numeric:tabular-nums}
+.zoombar #z-reset{width:auto;padding:0 10px;font-size:.78rem;border-radius:999px}
+.stage.zoomed svg{cursor:grab}
+.stage.drop-on{outline:3px dashed #d0508a;outline-offset:-3px}
+.bead-card{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.stage .meter{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:.88rem;padding:4px 6px 0;font-variant-numeric:tabular-nums}
+.meter b{font-weight:600}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.8rem;font-weight:600}
+.pill.ok{background:rgba(47,125,85,.12);color:#2f7d55}
+.pill.short{background:rgba(58,47,64,.07);color:#3a2f40}
+.pill.over{background:rgba(180,88,29,.12);color:#b4581d}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.selbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:12px;background:var(--accent-soft)}
+.selbar .lbl{font-weight:600;margin-right:4px}
+.zones{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:4px 12px;cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+label.f input,label.f select{color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;width:100%}
+.hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.sv{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;min-width:0}
+.sv .ph{aspect-ratio:1;background:var(--surface);display:grid;place-items:center;color:var(--muted);font-size:.78rem;cursor:pointer;overflow:hidden}
+.sv .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sv .nm{padding:6px 8px 2px;font-weight:600;font-size:.88rem;overflow-wrap:anywhere}
+.sv .sub{padding:0 8px;font-size:.75rem;color:var(--muted)}
+.sv .acts{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px 8px;margin-top:auto}
+.sv .acts .btn{padding:4px 8px;font-size:.78rem}
+.save-form{display:grid;gap:8px;margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:12px}
+.save-form input[type=text]{width:100%;box-sizing:border-box}
+.photo-view{position:fixed;inset:0;background:rgba(0,0,0,.8);display:grid;place-items:center;z-index:50;padding:16px}
+.photo-view img{max-width:100%;max-height:90vh;border-radius:12px}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.search{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin:0 0 10px;font:inherit}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+@media (min-width:861px){.grid > .panel:first-child{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}}
+.drawer{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.bead-card{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 6px 6px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--fg);position:relative}
+.bead-card:hover{border-color:var(--accent)}
+.bead-card.out{opacity:.45;cursor:not-allowed}
+.tag.stock{top:auto;bottom:auto;position:static;margin-top:2px;background:var(--accent-soft);color:var(--accent);font-size:.68rem}
+.tag.stock.zero{background:var(--line);color:var(--muted)}
+.stockin{width:96px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg)}
+.low{color:var(--warn);font-weight:600}
+.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.swatches button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatches button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.namein{width:100%;font-weight:600;border:1px solid transparent;background:transparent;color:var(--fg);border-radius:8px;padding:2px 6px;margin-left:-6px}
+.namein:hover,.namein:focus{border-color:var(--line);background:var(--surface)}
+.pnames{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.pnames fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pnames legend{font-size:.8rem;color:var(--muted);padding:0 4px}
+.pnames input{color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px;width:100%}
+.bead-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bead-card svg{width:56px;height:56px}
+.bead-card .nm{font-size:.82rem;font-weight:500;line-height:1.25}
+.bead-card .mm{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{position:absolute;top:4px;right:4px;font-size:.62rem;background:var(--line);color:var(--muted);border-radius:6px;padding:0 5px}
+.tag.l{right:auto;left:4px;background:var(--accent-soft);color:var(--accent)}
+.mode-note{font-size:.85rem;color:var(--accent);font-weight:500;margin:0 0 8px;min-height:1.3em}
+table.sum{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}
+table.sum td{padding:5px 4px;border-bottom:1px solid var(--line)}
+table.sum td.n{text-align:right;white-space:nowrap}
+table.sum tr.tot td{font-weight:600;border-bottom:0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid rgba(0,0,0,.15)}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+textarea.copy{position:absolute;left:-9999px}
+/* owner */
+.owner-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+@media (max-width:860px){.owner-grid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:861px){
+  .owner-grid > .panel{position:sticky;top:12px;max-height:calc(100vh - 130px);min-height:320px;overflow-y:auto;padding-bottom:0}
+  .owner-grid > .panel > .toolbar:last-of-type,.owner-grid > .panel > .savebar{position:sticky;bottom:0;background:var(--surface);margin-inline:-16px;padding:10px 16px 14px;border-top:1px solid var(--line);z-index:2}
+}
+.cropbox{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.cropbox canvas{width:240px;max-width:100%;aspect-ratio:1;border-radius:12px;background:repeating-conic-gradient(var(--line) 0 25%,var(--bg) 0 50%) 0 0/16px 16px;touch-action:none;cursor:grab}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.olist{display:flex;flex-direction:column;gap:6px}
+.orow .grip{width:28px;align-self:stretch;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1.25rem;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:8px}
+.orow .grip:hover{background:var(--accent-soft);color:var(--accent)}
+.orow.dragging{box-shadow:0 8px 24px rgba(0,0,0,.25);position:relative;z-index:5;border-color:var(--accent)}
+.orow.drop-before{box-shadow:inset 0 3px 0 var(--accent)} .orow.drop-after{box-shadow:inset 0 -3px 0 var(--accent)}
+.orow{display:grid;grid-template-columns:28px 44px minmax(0,1fr);gap:8px 10px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.orow svg{width:44px;height:44px}
+.orow .meta{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.orow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start;align-items:center;grid-column:1/-1;padding-top:6px;border-top:1px dashed var(--line)}
+@media (max-width:480px){.orow{grid-template-columns:28px 44px minmax(0,1fr)}.orow .acts{grid-column:1/-1}}
+.status{font-size:.88rem;margin-top:10px;min-height:1.3em}
+.status.err{color:var(--warn)} .status.ok{color:var(--ok)}
+.dirty{color:var(--warn);font-weight:600;font-size:.85rem}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>ออกแบบเครื่องประดับลูกปัดของคุณ</h1>
+      <p class="sub">เลือกแบบ เลือกลูกปัดและชาร์ม จัดตำแหน่งเอง แล้วดูผลลัพธ์ได้ทันที</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs" hidden>
+      <button role="tab" id="tab-design" aria-selected="true">ออกแบบ</button>
+      <button role="tab" id="tab-owner" aria-selected="false">จัดการลูกปัด (ร้าน)</button>
+    </div>
+  </header>
+
+  <!-- ===== Customer designer ===== -->
+  <section id="view-design">
+    <div class="products" id="products">
+      <button class="prod" data-p="strung" aria-pressed="true">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="14" fill="none" stroke="currentColor" stroke-opacity=".3"/><g fill="#e9b6c0"><circle cx="22" cy="8" r="4"/><circle cx="36" cy="22" r="4"/><circle cx="22" cy="36" r="4"/><circle cx="8" cy="22" r="4"/></g><g fill="#8a5fb0"><circle cx="32" cy="12" r="4"/><circle cx="32" cy="32" r="4"/><circle cx="12" cy="32" r="4"/><circle cx="12" cy="12" r="4"/></g></svg>
+        <div><b data-pname="strung">สร้อยข้อมือร้อยลูกปัด</b><span data-pdesc="strung">ร้อยลูกปัดเรียงรอบวง</span></div>
+      </button>
+      <button class="prod" data-p="strap" aria-pressed="false">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2c-5 0-5 9 0 12c5-3 5-12 0-12M22 14v16M22 30l-6 10M22 30l6 10" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="22" cy="18" r="3" fill="#c3a2e2"/><circle cx="22" cy="25" r="4" fill="#c9a8e6"/><circle cx="16" cy="40" r="2.5" fill="#f4b2c6"/><path d="M28 38l-3 5h6z" fill="#c3a2e2"/></svg>
+        <div><b data-pname="strap">ชาร์มห้อย</b><span data-pdesc="strap">สายห้อยมือถือ / พวงกุญแจ</span></div>
+      </button>
+      <button class="prod" data-p="chain" aria-pressed="false">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="20" r="12" fill="none" stroke="#b9bec7" stroke-width="1.6" stroke-dasharray="2.5 1.5"/><path d="M8 20l-5 4 3 5z" fill="#a9d9a6"/><path d="M36 20l5 4-3 5z" fill="#a9d9a6"/><circle cx="14" cy="32" r="3.5" fill="#f4b2c6"/><circle cx="30" cy="32" r="3.5" fill="#f3e2a6"/><path d="M22 8v14" stroke="#b9bec7" stroke-width="1.2" stroke-dasharray="1.5 1"/><circle cx="22" cy="25" r="3" fill="#f6bfd0"/></svg>
+        <div><b data-pname="chain">สร้อยข้อมือโซ่ชาร์ม</b><span data-pdesc="chain">โซ่พร้อมตะขอ ห้อยชาร์มรอบวง</span></div>
+      </button>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <div class="stage" id="stage-wrap">
+          <div class="zoombar" aria-label="ซูมภาพ">
+            <button type="button" id="z-out" aria-label="ซูมออก">−</button>
+            <span class="zl" id="z-lbl">100%</span>
+            <button type="button" id="z-in" aria-label="ซูมเข้า">+</button>
+            <button type="button" id="z-reset" hidden>ดูทั้งชิ้น</button>
+          </div>
+          <svg id="stage" viewBox="0 0 400 400" aria-label="ภาพจำลองเครื่องประดับ"></svg>
+          <div class="meter" id="meter"></div>
+        </div>
+        <div class="zones" id="zones" hidden></div>
+        <div class="selbar" id="selbar" hidden>
+          <span class="lbl" id="sel-label"></span>
+          <button class="btn" id="sel-left">◀ เลื่อน</button>
+          <button class="btn" id="sel-right">เลื่อน ▶</button>
+          <button class="btn" id="sel-swap">เปลี่ยนเป็นชิ้นอื่น</button>
+          <button class="btn" id="sel-pair" hidden>แยกเส้นคู่กับเม็ดบน</button>
+          <button class="btn" id="sel-nest" hidden>ซ้อนเข้าในดอก</button>
+          <button class="btn" id="sel-flip" hidden>สลับห้อยซ้าย/ขวา</button>
+          <button class="btn" id="sel-dup">ทำซ้ำ</button>
+          <button class="btn" id="sel-del">ลบ</button>
+          <button class="btn ghost" id="sel-none">ยกเลิกเลือก</button>
+        </div>
+        <div class="toolbar">
+          <button class="btn" id="undo" disabled>ย้อนกลับ</button>
+          <button class="btn" id="fill">เติมลายซ้ำจนครบรอบ</button>
+          <button class="btn" id="reverse">กลับด้าน</button>
+          <button class="btn" id="clear">ล้างทั้งหมด</button>
+        </div>
+        <p class="hint" id="how"></p>
+        <div class="sizes">
+          <label class="f" id="wrist-f">รอบข้อมือ (ซม.)
+            <input id="wrist" type="number" min="10" max="25" step="0.5" value="16">
+          </label>
+          <label class="f" id="ease-f">เผื่อหลวม (ซม.)
+            <input id="ease" type="number" min="0" max="4" step="0.5" value="1">
+          </label>
+          <label class="f">สีสาย
+            <select id="cord"></select>
+          </label>
+        </div>
+        <p class="hint" id="size-hint">วัดรอบข้อมือด้วยสายวัดแบบพอดี แล้วเผื่อ 1–1.5 ซม. เพื่อให้ใส่สบาย</p>
+      </div>
+
+      <div class="stack">
+        <div class="panel">
+          <h2>ลูกปัดและชาร์ม</h2>
+          <input id="q-design" class="search" type="search" placeholder="🔍 ค้นหาชื่อลูกปัด / ชาร์ม" aria-label="ค้นหาชื่อลูกปัดหรือชาร์ม">
+          <div class="filter" id="filter">
+            <button class="chip" data-f="all" aria-pressed="true">ทั้งหมด</button>
+            <button class="chip" data-f="bead" aria-pressed="false">ลูกปัดร้อย</button>
+            <button class="chip" data-f="hang" aria-pressed="false">ชาร์มห้อย</button>
+          </div>
+          <p class="mode-note" id="mode-note"></p>
+          <div class="drawer" id="drawer"></div>
+        </div>
+        <div class="panel">
+          <h2>สรุปรายการ</h2>
+          <div id="summary"></div>
+          <div class="toolbar">
+            <button class="btn primary" id="copy">คัดลอกรายการส่งให้ร้าน</button>
+            <span class="hint" id="copy-msg"></span>
+          </div>
+          <textarea class="copy" id="copy-area" aria-hidden="true" tabindex="-1"></textarea>
+        </div>
+        <div class="panel" id="saved-panel" hidden>
+          <h2>แบบสำเร็จของร้าน</h2>
+          <p class="hint" id="saved-hint">แตะ "ใช้แบบนี้" เพื่อโหลดแบบขึ้นมาแก้ต่อ แตะรูปเพื่อดูภาพจริง</p>
+          <div class="save-form owner-only" id="save-form" hidden>
+            <b>บันทึกแบบที่จัดอยู่ตอนนี้</b>
+            <input type="text" id="sv-name" placeholder="ตั้งชื่อแบบ เช่น ดอกซากุระชมพูเชือก" maxlength="60">
+            <label class="hint" style="margin:0">รูปของจริง (ไม่ใส่ก็ได้) <input type="file" id="sv-photo" accept="image/*"></label>
+            <div><button class="btn primary" id="sv-save">บันทึกแบบนี้</button> <span class="hint" id="sv-msg"></span></div>
+          </div>
+          <div class="saved-list" id="saved-list"></div>
+          <input type="file" id="sv-rephoto" accept="image/*" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Owner catalog ===== -->
+  <section id="view-owner" hidden>
+    <div class="owner-grid">
+      <div class="panel">
+        <h2 id="form-title">เพิ่มลูกปัด / ชาร์มใหม่</h2>
+        <div class="cropbox">
+          <canvas id="crop" width="480" height="480" aria-label="พื้นที่ครอปรูป"></canvas>
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 160px">
+            <label class="btn" style="text-align:center">ถ่ายรูป / เลือกรูป
+              <input id="photo" type="file" accept="image/*" hidden>
+            </label>
+            <label class="f">ซูม
+              <input id="zoom" type="range" min="0.5" max="4" step="0.01" value="1.4">
+            </label>
+            <button class="btn" id="rotate">หมุน 90°</button>
+            <label class="f" id="tol-f" hidden>ความแรงการแยกพื้นหลัง
+              <input id="tol" type="range" min="5" max="120" step="1" value="28">
+            </label>
+            <button class="btn ghost" id="nophoto">ไม่ใช้รูป (ใช้สีอย่างเดียว)</button>
+            <button type="button" class="btn" id="pt-edit">✎ ปรับทรงเอง (ลากจุด)</button>
+            <div id="pts-tools" hidden style="display:flex;flex-direction:column;gap:6px;padding:8px;border:1px dashed var(--line);border-radius:10px">
+              <span class="hint" style="margin:0">ลากจุดสีชมพูบนภาพเพื่อดัดทรง · แตะจุดสองครั้งเพื่อสลับมุมแหลม (สี่เหลี่ยม) / โค้งมน (วงกลม)</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <button type="button" class="btn" id="pt-add">＋ เพิ่มจุด</button>
+                <button type="button" class="btn" id="pt-del">－ ลบจุดที่เลือก</button>
+                <button type="button" class="btn" id="pt-sharp">มุมแหลม / โค้ง</button>
+                <button type="button" class="btn ghost" id="pt-reset">เริ่มใหม่จากทรงเดิม</button>
+                <button type="button" class="btn ghost" id="pt-off">ไม่ปรับ ใช้ทรงมาตรฐาน</button>
+              </div>
+            </div>
+            <p class="hint" style="margin:0" id="crop-hint">แตะบนรูปเพื่อดูดสี · ลากเพื่อเลื่อนรูป · หมุนให้รูอยู่แนวตั้ง (รูห้อยอยู่ด้านบน)</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label class="f" style="grid-column:1/-1">ชื่อ
+            <input id="f-name" type="text" placeholder="เช่น ดอกระฆังชมพู">
+          </label>
+          <label class="f">สไตล์ที่ลูกค้าเห็น
+            <select id="f-style"><option value="cartoon">การ์ตูน (แนะนำ)</option><option value="photo">รูปถ่ายจริง</option></select>
+          </label>
+          <label class="f">เนื้อวัสดุ
+            <select id="f-finish"><option value="">ทึบ</option><option value="clear">ใส (แก้ว / เรซินใส)</option></select>
+          </label>
+          <label class="f">การติด
+            <select id="f-hang"><option value="0">ร้อยผ่านกลาง (ลูกปัด)</option><option value="1">ห้อย ใช้ห่วงเหล็ก (ชาร์ม)</option><option value="2">ห้อย มีก้านรูในตัว ไม่ใช้ห่วง</option><option value="3">ตะขอปิดปลายสาย (ตะขอ T)</option></select>
+          </label>
+          <label class="f" id="f-clasp-f" hidden>ชิ้นนี้คือฝั่งไหนของตะขอ T
+            <select id="f-clasp"><option value="ring">ฝั่งห่วง (ตัวรับ)</option><option value="bar">ฝั่งก้าน (ตัวสอด)</option></select>
+          </label>
+          <label class="f" id="f-pair-f" hidden>ใช้คู่กับ
+            <select id="f-pair"></select>
+          </label>
+          <label class="f">ทรง
+            <select id="f-shape">
+              <option value="round">กลม / รี</option>
+              <option value="tube">ทรงกระบอก / ตัวคั่น</option>
+              <option value="free">ตามรูปทรงในภาพ</option>
+              <option value="flower">ดอกไม้ 5 กลีบ</option>
+              <option value="bell">ดอกระฆัง / ทิวลิป</option>
+              <option value="leaf">ใบไม้</option>
+              <option value="nugget">หิน (ก้อนไม่เรียบ)</option>
+              <option value="custom">ปรับทรงเอง (ลากจุดรอบขอบ)</option>
+              <option value="star">ดาว</option>
+              <option value="heart">หัวใจ</option>
+              <option value="drop">หยดน้ำ</option>
+              <option value="clover">โคลเวอร์ 4 กลีบ</option>
+              <option value="rose">ดอกกุหลาบ</option>
+              <option value="daisy">ดอกเดซี่ 8 กลีบ (ลายเส้นขาว)</option>
+              <option value="sakura">ซากุระ 5 กลีบ (ลายเส้น)</option>
+              <option value="sakura2">ซากุระกลีบแยก</option>
+              <option value="bow">โบว์</option>
+              <option value="wingkey">กุญแจมีปีก</option>
+              <option value="heartlock">แม่กุญแจหัวใจมีปีก</option>
+              <option value="sparkle">ดาวสี่แฉกหางยาว</option>
+              <option value="moonstar">พระจันทร์กับดาว</option>
+              <option value="arrowbar">ไม้ toggle ลูกศร</option>
+              <option value="heartring">หัวใจห่วงตะขอ T (เอียง มีห่วงที่แก้ม)</option>
+              <option value="cupflower">ดอกไม้ถ้วย (หมวกลูกปัด กลีบมน)</option>
+              <option value="plumeria">ดอกลิลลี่ (5 กลีบยาว ปลายมน)</option>
+              <option value="tulip">ทิวลิป</option>
+              <option value="butterfly">ผีเสื้อ</option>
+              <option value="moon">พระจันทร์เสี้ยว</option>
+              <option value="wing">ปีกนางฟ้า</option>
+            </select>
+          </label>
+            <div id="bell-opts" hidden style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border:2px solid var(--accent);background:var(--accent-soft);border-radius:10px">
+              <span class="hint" style="margin:0;grid-column:1/-1"><b>ตั้งค่าทรงดอกระฆัง</b> · ความกว้างแฉกด้านล่าง = ช่อง "ความกว้าง (มม.)"</span>
+              <label class="f">ความกว้างหัว (มม.)<input id="f-bell-top" type="number" min="1" max="60" step="0.5" value="6"></label>
+              <label class="f">จำนวนแฉกด้านล่าง<input id="f-bell-petals" type="number" min="2" max="9" step="1" value="5"></label>
+              <label class="f" style="grid-column:1/-1">ความลึกแฉก <span id="f-bell-depth-v" class="hint" style="margin:0"></span><input id="f-bell-depth" type="range" min="0" max="100" step="1" value="55"></label>
+            </div>
+          <label class="f">ความยาวแนวรู (มม.)
+            <input id="f-along" type="number" min="1" max="60" step="0.5" value="8">
+          </label>
+          <label class="f">ความกว้าง (มม.)
+            <input id="f-across" type="number" min="1" max="60" step="0.5" value="8">
+          </label>
+          <div id="size-warn" hidden style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--warn)">
+            <span>ขนาดนี้เล็กกว่า 3 มม. ใส่เป็นเซนติเมตรหรือเปล่าคะ? (1 ซม. = 10 มม.)</span>
+            <button type="button" class="btn" id="to-mm">เปลี่ยน ซม. เป็น มม. (×10)</button>
+          </div>
+          <label class="f">สีหลัก
+            <input id="f-color" type="color" value="#c9cdd4" style="height:40px;padding:3px">
+            <span class="swatches" id="swatches"><button type="button" data-c="#c9cdd4" aria-label="สีเงิน"></button><button type="button" data-c="#d4b05a" aria-label="สีทอง"></button><button type="button" data-c="#d8a48f" aria-label="สีโรสโกลด์"></button><button type="button" data-c="#2b2a30" aria-label="สีดำ"></button><button type="button" data-c="#f3efe6" aria-label="สีขาวมุก"></button></span>
+            <span id="swatch-name" style="font-size:.75rem">สีเงิน</span>
+          </label>
+          <label class="f">รูตรงกลาง
+            <select id="f-holetype"><option value="">ไม่มี</option><option value="outline">โปร่งตามรูปทรง (แบบกรอบ)</option><option value="round">รูกลม</option></select>
+          </label>
+          <label class="f" id="f-hole-f" hidden><span id="f-hole-lbl">ขนาด (มม.)</span>
+            <input id="f-hole" type="number" min="0" max="20" step="0.5" value="1.5">
+          </label>
+          <label class="f">จำนวนในสต็อก (ชิ้น)
+            <input id="f-stock" type="number" min="0" step="1" placeholder="ไม่จำกัด">
+            <span id="f-stock-at" style="font-size:.75rem"></span>
+          </label>
+          <label class="f">ราคา/ชิ้น (บาท)
+            <input id="f-price" type="number" min="0" step="1" value="10">
+          </label>
+        </div>
+        <p class="hint">ความยาวแนวรู = วัดตามแนวที่เชือกลอด หรือจากรูห้อยลงไปถึงปลายชาร์ม <br>รูตรงกลาง: "โปร่งตามรูปทรง" ใช้กับชาร์มที่เป็นกรอบ เช่น ดาวโปร่ง หัวใจโปร่ง แล้วใส่ความหนาของกรอบ ส่วน "รูกลม" ใส่ความกว้างของรู<br>สไตล์การ์ตูน: เลือกทรงที่ใกล้เคียงแล้วแตะบนรูปเพื่อดูดสี ระบบจะวาดให้เหมือนชิ้นอื่นในเว็บ ถ้าไม่มีทรงที่ตรง เลือก "ตามรูปทรงในภาพ" ระบบจะเกลาขอบให้เรียบแล้วลงสีแบบการ์ตูน</p>
+        <div class="toolbar">
+          <button class="btn primary" id="f-save">เพิ่มลงแค็ตตาล็อก</button>
+          <button class="btn ghost" id="f-cancel" hidden>ยกเลิกการแก้ไข</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h2 style="margin:0">สินค้าในร้าน <span id="o-count" class="hint"></span></h2>
+          <span class="dirty" id="dirty" hidden>มีการเปลี่ยนแปลงที่ยังไม่บันทึก</span>
+        </div>
+        <p class="hint">ระบบบันทึกให้อัตโนมัติทุกครั้งที่เพิ่ม แก้ หรือลบสินค้า และสำรองไว้ในเครื่องนี้ด้วย ถ้าบันทึกไม่ผ่าน ข้อมูลจะไม่หาย</p>
+        <input id="q-owner" class="search" type="search" placeholder="🔍 ค้นหาชื่อสินค้า" aria-label="ค้นหาชื่อสินค้า" style="margin-top:10px">
+        <div class="olist" id="olist"></div>
+        <h2 style="margin:22px 0 4px">ชื่อแบบสินค้า</h2>
+        <p class="hint" style="margin:0 0 10px">ชื่อและคำอธิบายที่ลูกค้าเห็นตรงปุ่มเลือกแบบด้านบน</p>
+        <div class="pnames" id="pnames"></div>
+        <div class="toolbar">
+          <button class="btn primary" id="publish">บันทึกเดี๋ยวนี้</button>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const SVGNS = "http://www.w3.org/2000/svg";
+const LS_DESIGN = "bb-design-v2";
+const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+const FALLBACK = {version:2,beads:[
+  {id:"s-pink8",name:"ลูกแก้วชมพูหวาน",along:8,across:8,shape:"round",color:"#f2b3c4",price:8,hang:false,img:null,sample:true},
+  {id:"s-mint8",name:"ลูกแก้วเขียวมิ้นท์",along:8,across:8,shape:"round",color:"#b9e3c0",price:8,hang:false,img:null,sample:true},
+  {id:"s-flower15",name:"ดอกไม้ชมพู",along:15,across:15,shape:"flower",color:"#f6bfd0",price:20,hang:false,img:null,sample:true},
+  {id:"s-leaf18",name:"ใบไม้ใหญ่",along:20,across:10,shape:"leaf",color:"#a9d9a6",price:12,hang:true,img:null,sample:true},
+  {id:"s-bellp12",name:"ดอกระฆังชมพู",along:12,across:11,shape:"bell",color:"#f4b2c6",price:15,hang:true,img:null,sample:true},
+  {id:"s-star14",name:"ดาวครีม",along:14,across:14,shape:"star",color:"#f3e2a6",price:15,hang:true,img:null,sample:true}
+]};
+const PRODUCTS = {
+  strung:{name:"สร้อยข้อมือร้อยลูกปัด", cords:[["#e6dccb","เอ็นใส / ขาว"],["#2a2a2a","ดำ"],["#b23a48","แดง"],["#8a6a48","น้ำตาล"]]},
+  strap:{name:"ชาร์มห้อย (สายห้อยมือถือ/พวงกุญแจ)", cords:[["#1d1b20","ดำ"],["#efe9df","ขาว"],["#b23a48","แดง"],["#8a6a48","น้ำตาล"],["#7d6aa8","ม่วง"]]},
+  chain:{name:"สร้อยข้อมือโซ่ชาร์ม", cords:[["#c9cdd4","โซ่เงิน"],["#d4b05a","โซ่ทอง"],["#d8a48f","โซ่โรสโกลด์"],["#f7f4ee","สายเชือกสีขาว"],["#f3b4c8","สายเชือกสีชมพู"],["#a8d0ee","สายเชือกสีฟ้า"]]}
+};
+const STRAP_LOOP_MM = 60, KNOT_MM = 0.8, HANG_SPACE_MM = 2.5; // KNOT_MM: bare-cord gap between pieces on the strap
+
+let catalog = {version:2, beads:[]};
+const blobUrls = {};
+let pendingImgs = {}, pendingDel = new Set(), dirty = false;
+
+const saved = lsGet(LS_DESIGN) || {};
+const design = {
+  product: saved.product || "strung",
+  wrist: saved.wrist || 16, ease: saved.ease ?? 1,
+  cord: saved.cord || {},
+  strung: saved.strung || {seq:[]},
+  strap: saved.strap || {main:[], left:[], right:[]},
+  chain: saved.chain || {slots:[], ext:[]}
+};
+let sel = null;          // {zone, i} ; i may be null for an empty chain slot
+let swapMode = false, strapZone = "main", filter = "all";
+const nameMatch=(b,q)=>{ q=(q||"").trim().toLowerCase(); return !q || (b.name||"").toLowerCase().includes(q); };
+const history = [];
+
+const KNOT_ID = "~knot";
+const KNOT = {id:KNOT_ID, name:"ปมเชือก", along:2.6, across:3.4, shape:"round", knot:true, price:0};
+const baseId = (t) => String(t).split("@")[0];
+const isNested = (t) => String(t).split("@")[1]==="in";
+const isPair = (t) => String(t).split("@")[1]==="pair"; // strung beside the bead above on a split second strand
+const plainBead = (b) => b && !b.hang && !b.knot;
+const CUP_SHAPES = {bell:1, tulip:1, cupflower:1};
+const isCup = (b) => b && !b.hang && !b.knot && CUP_SHAPES[b.shape];
+const tokenSide = (t) => { const m=String(t).split("@")[1]; return m==="L" ? -1 : m==="R" ? 1 : 0; };
+const beadById = (id) => { const k=baseId(id); return k===KNOT_ID ? KNOT : catalog.beads.find(b => b.id === k); };
+// toggle clasp (ตะขอ T): a ring piece + a bar piece that close the two ends of the strand, not strung along it
+const isToggle = (b) => !!(b && b.loop==="toggle");
+const claspRole = (b) => b.clasp==="bar" ? "bar" : "ring";
+function togglePartner(b){
+  const opp = catalog.beads.filter(x=>isToggle(x) && claspRole(x)!==claspRole(b));
+  return opp.find(x=>x.id===b.pair || x.pair===b.id) || opp.find(x=>x.color===b.color) || opp[0] || null;
+}
+const claspHome = () => design.product==="strung" ? design.strung : design.product==="chain" ? design.chain : null;
+function claspPair(){
+  const h = claspHome(), b = h && beadById(h.clasp); if (!isToggle(b)) return null;
+  const o = togglePartner(b); return claspRole(b)==="bar" ? {ring:o, bar:b} : {ring:b, bar:o};
+}
+const claspIds = () => { const c=claspPair(); return c ? [c.ring,c.bar].filter(Boolean).map(b=>b.id) : []; };
+const loopVec = (b) => { const l=TOGGLE_LOOP[b.shape]||[0,-0.5]; return [l[0]*b.across, l[1]*b.along]; };
+// mm of the circle the closed clasp takes up between the two strand ends
+function claspMM(c){ if(!c) return 0; let L=0; for (const b of [c.ring,c.bar]) if (b) L+=Math.hypot(...loopVec(b));
+  return L + (c.ring ? 0.3*Math.max(c.ring.across,c.ring.along) : 0); }
+// closed toggle: ring hangs from the left end by its loop, bar lies across the ring with its loop on the right end
+function drawToggle(parent, defs, c, L, R, s){
+  const ux=(R.x-L.x), uy=(R.y-L.y), d=Math.hypot(ux,uy)||1, u=[ux/d,uy/d], out={};
+  const put=(b, P, sign)=>{ const w=b.across*s, h=b.along*s, lv=loopVec(b).map(v=>v*s), m=Math.hypot(...lv);
+    const want=Math.atan2(sign*u[1],sign*u[0]), deg=(want-Math.atan2(lv[1],lv[0]))*180/Math.PI;
+    const cx=P.x-sign*u[0]*m, cy=P.y-sign*u[1]*m;
+    drawItem(el("g",{transform:`translate(${cx} ${cy}) rotate(${deg})`},parent),defs,b,w,h); return {x:cx,y:cy,w,h}; };
+  if (c.ring) out.ring = put(c.ring, L, -1);
+  if (c.bar) out.bar = put(c.bar, R, 1);
+  return out;
+}
+// on the shop's own site (config.js sets SHOP_CONFIG) files live in Supabase Storage; inside Claude they sit next to the page
+const SB = (window.SHOP_CONFIG && window.SHOP_CONFIG.supabaseUrl) ? window.SHOP_CONFIG : null;
+const assetUrl = (p) => !p ? null : (blobUrls[p] || (SB && !/^(https?:|data:|blob:)/.test(p) ? `${SB.supabaseUrl}/storage/v1/object/public/${SB.bucket||"shop"}/${p}` : p));
+const imgSrc = (b) => assetUrl(b.img);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n, d=1) => (Math.round(n*10**d)/10**d).toLocaleString("th-TH");
+const baht = (n) => n.toLocaleString("th-TH") + " บาท";
+const isDark = (hex)=>{ const n=parseInt(String(hex).replace("#",""),16); if(isNaN(n)) return false; return (0.2126*(n>>16&255)+0.7152*(n>>8&255)+0.0722*(n&255))/255 < 0.42; };
+const isLight = (hex)=>{ const n=parseInt(String(hex).replace("#",""),16); if(isNaN(n)) return false; return (0.2126*(n>>16&255)+0.7152*(n>>8&255)+0.0722*(n&255))/255 > 0.68; };
+// draws a cord piece; light cords get a soft dark rim so they stay visible on the white stage
+function cordPiece(tag, attrs, haloG, cordG){
+  if (isLight(attrs.stroke && attrs.stroke!=="none" ? attrs.stroke : attrs.fill)){
+    const h=Object.assign({},attrs);
+    if (attrs.fill && attrs.fill!=="none"){ h.fill="none"; h.stroke="rgba(58,47,64,.45)"; h["stroke-width"]=1.2; }
+    else { h.stroke="rgba(58,47,64,.35)"; h["stroke-width"]=(+attrs["stroke-width"]||2)+2; h["stroke-linecap"]="round"; }
+    el(tag,h,haloG);
+  }
+  return el(tag,attrs,cordG);
+}
+// chain bracelet can be a soft rope instead of a metal chain: charms are tied straight onto it
+const ROPES = {"#f7f4ee":1,"#f3b4c8":1,"#a8d0ee":1};
+const isRope = () => design.product==="chain" && !!ROPES[cordColor()];
+const cordColor = () => design.cord[design.product] || PRODUCTS[design.product].cords[0][0];
+
+/* ---------- shapes (unit box, x across, y along; top = hole end) ---------- */
+function polar(fn, n=120){ let d=""; for(let k=0;k<=n;k++){ const t=k/n*2*Math.PI - Math.PI/2; const r=fn(t); d+=(k?"L":"M")+(r*Math.cos(t)).toFixed(4)+" "+(r*Math.sin(t)).toFixed(4); } return d+"Z"; }
+// write a path with the hole on the left (as photographed) and turn it so the hole is on top
+function swapXY(d){ return d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,a,b)=>`${b} ${a}`); }
+const OUTLINE_EXTRA = {wing:true, moonstar:true, heartring:true};
+// custom outline: points in the unit box joined by a smooth closed curve
+const DEFAULT_PTS = [[-0.36,-0.44],[0.2,-0.48],[0.47,-0.2],[0.46,0.22],[0.3,0.46],[-0.1,0.48],[-0.45,0.28],[-0.48,-0.16]];
+let formPts = null, activePt = -1; // null = use the shape as designed
+// a point is [x, y] (smooth) or [x, y, 1] (sharp corner)
+function ptsPath(pts){
+  const n=pts.length, P=(i)=>pts[(i+n)%n], r=(v)=>Math.round(v*1000)/1000;
+  let d=`M${r(P(0)[0])} ${r(P(0)[1])}`;
+  for (let i=0;i<n;i++){ const p0=P(i-1), p1=P(i), p2=P(i+1), p3=P(i+2);
+    const c1 = p1[2] ? p1 : [p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6];
+    const c2 = p2[2] ? p2 : [p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6];
+    d+=` C${r(c1[0])} ${r(c1[1])} ${r(c2[0])} ${r(c2[1])} ${r(p2[0])} ${r(p2[1])}`; }
+  return d+"Z";
+}
+// turn a built-in shape into editable points: sample the outline, keep the key turns, mark sharp corners
+function shapeToPts(sh){
+  if (sh==="custom") return DEFAULT_PTS.map(q=>q.slice());
+  let d = sh==="bell" ? formBellD() : SHAPES[sh];
+  if (sh==="tube") d="M-0.36 -0.5 L0.36 -0.5 Q0.5 -0.5 0.5 -0.36 L0.5 0.36 Q0.5 0.5 0.36 0.5 L-0.36 0.5 Q-0.5 0.5 -0.5 0.36 L-0.5 -0.36 Q-0.5 -0.5 -0.36 -0.5Z";
+  if (!d) d="M0.5 0 A0.5 0.5 0 1 1 -0.5 0 A0.5 0.5 0 1 1 0.5 0Z";
+  const svg=document.createElementNS(SVGNS,"svg"); svg.style.cssText="position:absolute;width:0;height:0;overflow:hidden"; document.body.appendChild(svg);
+  const pe=el("path",{d},svg), L=pe.getTotalLength(), N=240, raw=[];
+  for (let i=0;i<N;i++){ const q=pe.getPointAtLength(L*i/N); raw.push([q.x,q.y]); }
+  svg.remove();
+  const rdp=(a,eps)=>{ if(a.length<3) return a; const A=a[0],B=a[a.length-1]; let mi=0,md=0;
+    for(let i=1;i<a.length-1;i++){ const dx=B[0]-A[0], dy=B[1]-A[1], len=Math.hypot(dx,dy)||1e-9; const dd=Math.abs(dy*a[i][0]-dx*a[i][1]+B[0]*A[1]-B[1]*A[0])/len; if(dd>md){md=dd;mi=i;} }
+    if (md<=eps) return [A,B]; const l=rdp(a.slice(0,mi+1),eps), r2=rdp(a.slice(mi),eps); return l.slice(0,-1).concat(r2); };
+  let eps=0.008, out;
+  let far=0, fd=0; raw.forEach((q,i)=>{ const d=Math.hypot(q[0]-raw[0][0],q[1]-raw[0][1]); if(d>fd){fd=d;far=i;} });
+  do { const h1=rdp(raw.slice(0,far+1),eps), h2=rdp(raw.slice(far).concat([raw[0]]),eps);
+    out=h1.slice(0,-1).concat(h2.slice(0,-1)); eps*=1.4; } while (out.length>26);
+  const n=out.length;
+  return out.map((q,i)=>{ const a=out[(i-1+n)%n], c=out[(i+1)%n];
+    const v1=[q[0]-a[0],q[1]-a[1]], v2=[c[0]-q[0],c[1]-q[1]];
+    const ang=Math.acos(Math.max(-1,Math.min(1,(v1[0]*v2[0]+v1[1]*v2[1])/((Math.hypot(...v1)*Math.hypot(...v2))||1))));
+    const rr=(v)=>Math.round(v*1000)/1000; return ang>0.75 ? [rr(q[0]),rr(q[1]),1] : [rr(q[0]),rr(q[1])]; });
+}
+// bell built from settings: top width (as a share of the bottom width), number of petals at the rim, petal depth 0..1
+function bellPath(tr, n, dep){
+  // round dome on top, softly flaring walls, rounded scalloped petals at the rim (seen from the front, so side petals look narrower)
+  const r=(v)=>Math.round(v*1000)/1000, t=Math.max(0.1, Math.min(0.5, tr/2));
+  n=Math.max(2, Math.min(9, Math.round(n)||5)); dep=Math.max(0, Math.min(1, dep));
+  const yB=0.5, dh=0.04+dep*0.2, yN=yB-dh;
+  let d=`M${r(-t)} -0.2 C${r(-t)} -0.62 ${r(t)} -0.62 ${r(t)} -0.2 C${r(t+0.04)} 0.04 0.45 ${r(yN-0.16)} 0.5 ${r(yN)}`;
+  const X=(i)=>0.5*Math.cos(Math.PI*i/n);
+  for (let i=0;i<n;i++){
+    const xa=X(i), xb=X(i+1), wi=(xa-xb)*n, lob=dh*1.33*Math.pow(Math.min(1.6,wi),0.6);
+    d+=` C${r(xa-(xa-xb)*0.02)} ${r(yN+lob)} ${r(xb+(xa-xb)*0.02)} ${r(yN+lob)} ${r(xb)} ${r(yN)}`;
+  }
+  return d+` C-0.45 ${r(yN-0.16)} ${r(-t-0.04)} 0.04 ${r(-t)} -0.2Z`;
+}
+const bellD = (bl, across) => bellPath((bl.top||across*0.6)/(across||10), bl.petals||5, bl.depth==null?0.55:bl.depth);
+const formBellD = () => bellD({top:parseFloat($("f-bell-top").value), petals:parseInt($("f-bell-petals").value), depth:parseFloat($("f-bell-depth").value)/100}, parseFloat($("f-across").value)||10);
+const shapeD = (b) => b.pts && b.pts.length>2 ? ptsPath(b.pts) : b.shape==="custom" ? ptsPath(DEFAULT_PTS) : b.shape==="bell" ? bellD(b.bell||{}, b.across) : SHAPES[b.shape];
+const formShapeD = () => { const sh=$("f-shape").value; return formPts ? ptsPath(formPts) : sh==="custom" ? ptsPath(DEFAULT_PTS) : sh==="bell" ? formBellD() : SHAPES[sh]; };
+// ---- building blocks for charms with several parts and cut-outs (paths use only M L C Q Z) ----
+const xf = (d, sx, sy, dx=0, dy=0) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m,a,b)=>`${(+a*sx+dx).toFixed(4)} ${(+b*sy+dy).toFixed(4)}`);
+const circD = (cx, cy, r) => { const k=0.5523*r; return `M${cx+r} ${cy} C${cx+r} ${cy+k} ${cx+k} ${cy+r} ${cx} ${cy+r} C${cx-k} ${cy+r} ${cx-r} ${cy+k} ${cx-r} ${cy} C${cx-r} ${cy-k} ${cx-k} ${cy-r} ${cx} ${cy-r} C${cx+k} ${cy-r} ${cx+r} ${cy-k} ${cx+r} ${cy}Z`; };
+const rectD = (x0, y0, x1, y1) => `M${x0} ${y0} L${x1} ${y0} L${x1} ${y1} L${x0} ${y1}Z`;
+function pathArea(d){ const n=(d.match(/-?[\d.]+/g)||[]).map(Number); let a=0; for(let i=0;i+3<n.length;i+=2) a+=n[i]*n[i+3]-n[i+2]*n[i+1]; if(n.length>=4) a+=n[n.length-2]*n[1]-n[0]*n[n.length-1]; return a/2; }
+function revPath(d){ // reverse one closed subpath made of M/L/C/Q
+  const tok=d.match(/[MLCQZ]|-?[\d.]+/g); let i=0, cur=null; const segs=[]; let start=null;
+  while(i<tok.length){ const c=tok[i++]; if(c==="Z") continue;
+    const k = c==="M"||c==="L" ? 1 : c==="Q" ? 2 : 3, pts=[];
+    for(let j=0;j<k;j++){ pts.push([+tok[i],+tok[i+1]]); i+=2; }
+    if (c==="M"){ start=cur=pts[0]; continue; }
+    segs.push({c, from:cur, ctrl:pts.slice(0,-1), to:pts[pts.length-1]}); cur=pts[pts.length-1]; }
+  const P=(q)=>`${q[0]} ${q[1]}`; let out=`M${P(cur)}`;
+  for (let k=segs.length-1;k>=0;k--){ const sg=segs[k]; out+=` ${sg.c}${sg.ctrl.slice().reverse().map(P).concat([P(sg.from)]).join(" ")}`; }
+  return out+"Z";
+}
+// solids wind one way, cut-outs the other, so the default nonzero fill unions the parts and punches the holes
+const compound = (solids, holes=[]) => solids.map(d=>pathArea(d)<0?revPath(d):d).concat(holes.map(d=>pathArea(d)>0?revPath(d):d)).join(" ");
+// 5 petals with a little notch at each tip (sakura); gap 0..1 = how far the petals are cut apart
+const sakuraD = (gap) => polar(t=>{ let u=2.5*(t+Math.PI/2); u-=Math.round(u/Math.PI)*Math.PI; const c=Math.max(0,Math.cos(u));
+  return 0.5*((0.62-0.52*gap)+(0.38+0.52*gap)*Math.pow(c,0.55+0.15*gap)) - 0.075*Math.exp(-Math.pow(u/0.17,2)); }, 300);
+const HEART_D = "M0 0.47 C-0.6 0.02 -0.52 -0.47 -0.23 -0.47 C-0.08 -0.47 0 -0.37 0 -0.27 C0 -0.37 0.08 -0.47 0.23 -0.47 C0.52 -0.47 0.6 0.02 0 0.47Z";
+const WING_R = "M0 0 C0.06 -0.12 0.14 -0.22 0.27 -0.27 C0.33 -0.29 0.37 -0.24 0.33 -0.2 C0.37 -0.17 0.36 -0.12 0.31 -0.11 C0.33 -0.07 0.3 -0.03 0.25 -0.03 C0.2 0.03 0.1 0.06 0.02 0.08Z"; // a feathered wing starting at 0,0 going right
+// winged key traced from the owner's photo: D-shaped cast loop on top, wide open heart, wings straight out from the heart top, collar, 2-tooth bit on the left, round end
+// feathered wing (right side) drawn in a 0..1 box, base at x=0: a round shoulder, then three stacked feathers with rounded ends
+const KEY_WING_LOCAL = "M0 0.35 C0.05 0 0.25 -0.05 0.35 0.1 C0.55 0.12 0.85 0.15 0.97 0.3 C1.03 0.4 0.98 0.55 0.9 0.55 C0.8 0.56 0.7 0.58 0.62 0.6 C0.75 0.68 0.78 0.8 0.68 0.82 C0.58 0.84 0.5 0.82 0.42 0.8 C0.52 0.9 0.5 1 0.4 1 C0.28 1 0.15 0.85 0 0.75Z";
+const KEY_WING_LINES = "M0.35 0.1 C0.3 0.3 0.3 0.4 0.22 0.5 M0.3 0.45 C0.42 0.52 0.52 0.57 0.62 0.6 M0.25 0.65 C0.32 0.72 0.37 0.77 0.42 0.8";
+const KEY_WING = xf(KEY_WING_LOCAL, 0.33, 0.23, 0.17, -0.38);
+const KEY_HEART = "M0.005 -0.01 C-0.12 -0.1 -0.21 -0.18 -0.2 -0.29 C-0.19 -0.37 -0.12 -0.4 -0.05 -0.38 C-0.02 -0.37 0 -0.35 0.005 -0.33 C0.01 -0.35 0.03 -0.37 0.06 -0.38 C0.13 -0.4 0.21 -0.37 0.215 -0.29 C0.22 -0.18 0.13 -0.1 0.005 -0.01Z";
+const wingKeyD = compound([
+  "M-0.11 -0.36 L-0.11 -0.43 C-0.11 -0.52 0.1 -0.52 0.1 -0.43 L0.1 -0.36Z",   // loop
+  KEY_HEART, KEY_WING, xf(KEY_WING,-1,1),
+  rectD(-0.03,-0.06,0.035,0.46),
+  "M-0.065 0.1 L0.07 0.1 C0.1 0.1 0.1 0.15 0.07 0.15 L-0.065 0.15 C-0.095 0.15 -0.095 0.1 -0.065 0.1Z", // collar
+  "M-0.06 0.42 L0.065 0.42 C0.09 0.42 0.09 0.5 0.065 0.5 L-0.06 0.5 C-0.085 0.5 -0.085 0.42 -0.06 0.42Z", // end knob
+  "M0 0.24 L-0.12 0.24 L-0.12 0.29 L-0.06 0.29 L-0.06 0.34 L-0.12 0.34 L-0.12 0.39 L0 0.39Z"            // bit
+],[ "M-0.06 -0.38 L-0.06 -0.43 C-0.06 -0.47 0.055 -0.47 0.055 -0.43 L0.055 -0.38Z",
+    xf(KEY_HEART,0.68,0.66,0.003,-0.1) ]);
+const heartLockD = compound([
+  "M-0.15 -0.04 L-0.15 -0.33 C-0.15 -0.54 0.15 -0.54 0.15 -0.33 L0.15 -0.04 L0.08 -0.04 L0.08 -0.33 C0.08 -0.44 -0.08 -0.44 -0.08 -0.33 L-0.08 -0.04Z", // shackle
+  rectD(-0.19,-0.14,-0.04,-0.08), rectD(0.04,-0.14,0.19,-0.08),               // shackle collars
+  xf(HEART_D,0.72,0.66,0,0.19),                                                // heart body
+  xf(WING_R,0.6,0.85,0.29,-0.02), xf(WING_R,-0.6,0.85,-0.29,-0.02)            // wings stick out from the sides, only the root tucked behind
+],[ circD(0,0.12,0.05), "M-0.022 0.15 L0.022 0.15 L0.04 0.28 L-0.04 0.28Z" ]);
+const bowD = compound([
+  "M-0.04 -0.33 C-0.26 -0.62 -0.58 -0.46 -0.47 -0.17 C-0.38 0.03 -0.18 -0.14 -0.04 -0.25Z",
+  "M0.04 -0.33 C0.26 -0.62 0.58 -0.46 0.47 -0.17 C0.38 0.03 0.18 -0.14 0.04 -0.25Z",
+  "M0.03 -0.27 C0.15 -0.1 0.27 0.2 0.36 0.49 L0.22 0.5 C0.16 0.26 0.07 0.02 -0.03 -0.19Z",
+  "M-0.03 -0.27 C-0.15 -0.1 -0.27 0.2 -0.36 0.49 L-0.22 0.5 C-0.16 0.26 -0.07 0.02 0.03 -0.19Z",
+  circD(0,-0.29,0.09)
+],[ "M-0.12 -0.32 C-0.25 -0.48 -0.45 -0.38 -0.39 -0.22 C-0.34 -0.12 -0.22 -0.2 -0.12 -0.27Z",
+    "M0.12 -0.32 C0.25 -0.48 0.45 -0.38 0.39 -0.22 C0.34 -0.12 0.22 -0.2 0.12 -0.27Z" ]);
+const sparkleD = compound([ "M0 -0.5 Q0.06 -0.24 0.5 -0.2 Q0.07 -0.13 0 0.5 Q-0.07 -0.13 -0.5 -0.2 Q-0.06 -0.24 0 -0.5Z" ],
+  [ "M0 -0.38 Q0.035 -0.23 0.3 -0.2 Q0.04 -0.15 0 0.02 Q-0.04 -0.15 -0.3 -0.2 Q-0.035 -0.23 0 -0.38Z" ]);
+// open crescent traced from the owner's photo: band centreline, upper horn blunt under the loop, lower horn long and pointed
+const MOON_PX = (px)=>px.map(q=>[+((q[0]-352)/425).toFixed(4), +((q[1]-377)/535).toFixed(4)].concat(q[2]?[1]:[]));
+const crescentD = ptsPath(MOON_PX([[507,224,1],[455,203],[385,198],[300,207],[225,245],[168,315],[141,405],[152,498],[200,575],[285,630],[385,645],[470,627],[528,594],[566,556,1],
+  [505,566],[440,560],[380,528],[340,465],[318,390],[326,312],[365,256],[430,226]]));
+// loop above the upper horn and the solid star on the inner curve (metal, not open)
+const MOON_LOOP = (()=>{ let d=""; for(let k=0;k<=48;k++){ const a=k/48*2*Math.PI; d+=(k?"L":"M")+(0.2+0.088*Math.cos(a)).toFixed(4)+" "+(-0.43+0.07*Math.sin(a)).toFixed(4); } return d+"Z"; })();
+const MOON_STAR = (()=>{ const P=[]; for(let k=0;k<10;k++){ const r=k%2?0.5:1, t=-Math.PI/2+k*Math.PI/5+0.05; P.push([0.035+0.225*r*Math.cos(t), 0.25+0.18*r*Math.sin(t)].concat(k%2?[]:[1])); }
+  return ptsPath(P); })();
+const OUTLINE_FILL = {moonstar: MOON_STAR};
+// charms whose hanging loop is off-centre: shift so the jump ring meets the loop
+const HANG_X = {moonstar: 0.2};
+// toggle-clasp bar (photo): cone tip, plain shaft, grooved end block, collar with a cast loop on top (1 unit = across 24 / along 6 mm)
+const arrowBarD = compound([
+  xf(circD(0,0,1),0.06,0.24,0,-0.24),                                           // cast loop
+  rectD(-0.05,-0.04,0.05,0.5),                                                  // collar under the loop
+  rectD(-0.4,0.15,0.29,0.37),                                                   // shaft
+  rectD(-0.5,0.08,-0.36,0.44),                                                  // end block
+  "M0.26 0.06 L0.5 0.26 L0.26 0.46Z"                                            // cone tip
+],[ xf(circD(0,0,1),0.026,0.11,0,-0.24) ]);
+// toggle-clasp heart ring (photo): open heart tilted, cast loop on its upper-left lobe
+const rotD = (d, deg) => { const a=deg*Math.PI/180, c=Math.cos(a), n=Math.sin(a); return d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>`${(x*c-y*n).toFixed(4)} ${(x*n+y*c).toFixed(4)}`); };
+const heartRingD = xf(rotD(HEART_D,-22),0.98,0.98,0.1,0.04);
+// where the cast loop sits on a clasp piece (unit box); the piece turns so this points at the strand end
+const TOGGLE_LOOP = {heartring:[-0.4,-0.395], arrowbar:[0,-0.24]};
+// clear glass flower bead cap seen from the side: narrow base at the hole, flaring cup, three rounded petals on the rim
+const CUPFLOWER_D = "M-0.2 -0.5 L0.2 -0.5 C0.3 -0.35 0.45 -0.15 0.5 0.15 C0.52 0.42 0.25 0.5 0.17 0.32 C0.17 0.55 -0.17 0.55 -0.17 0.32 C-0.25 0.5 -0.52 0.42 -0.5 0.15 C-0.45 -0.15 -0.3 -0.35 -0.2 -0.5Z";
+// pink glass lily (owner photo): five long separate petals with round tips, slight twist, on a raised centre
+const LILY_PETAL = "M-0.07 -0.06 C-0.13 -0.2 -0.16 -0.36 -0.12 -0.44 C-0.07 -0.53 0.09 -0.52 0.12 -0.43 C0.15 -0.35 0.12 -0.2 0.07 -0.06Z";
+const plumeriaD = compound([circD(0,0,0.14)].concat([0,1,2,3,4].map(k=>rotD(LILY_PETAL,k*72-4))));
+const SHAPES = {
+  nugget: "M-0.36 -0.42 Q-0.1 -0.53 0.22 -0.46 Q0.47 -0.4 0.48 -0.12 Q0.5 0.18 0.4 0.36 Q0.26 0.52 -0.04 0.48 Q-0.36 0.47 -0.46 0.26 Q-0.52 -0.02 -0.48 -0.22 Q-0.46 -0.38 -0.36 -0.42Z",
+  flower: polar(t=>0.5*(0.62+0.38*Math.pow(Math.abs(Math.cos(2.5*(t+Math.PI/2))),0.7))),
+  clover: polar(t=>0.5*(0.5+0.5*Math.pow(Math.abs(Math.sin(2*t+Math.PI/4)),0.55))),
+  star: (()=>{ let d=""; for(let k=0;k<10;k++){ const r=k%2?0.21:0.5, t=-Math.PI/2+k*Math.PI/5; d+=(k?"L":"M")+(r*Math.cos(t)).toFixed(4)+" "+(r*Math.sin(t)+0.03).toFixed(4); } return d+"Z"; })(),
+  heart: "M0 0.47 C-0.6 0.02 -0.52 -0.47 -0.23 -0.47 C-0.08 -0.47 0 -0.37 0 -0.27 C0 -0.37 0.08 -0.47 0.23 -0.47 C0.52 -0.47 0.6 0.02 0 0.47Z",
+  leaf: "M0 -0.47 C0.28 -0.5 0.47 -0.22 0.45 0.04 C0.43 0.28 0.22 0.4 0.08 0.5 C-0.02 0.4 -0.28 0.3 -0.41 0.08 C-0.52 -0.14 -0.3 -0.45 0 -0.47Z",
+  drop: "M0 -0.5 C0.18 -0.22 0.5 0.06 0.5 0.22 C0.5 0.38 0.27 0.5 0 0.5 C-0.27 0.5 -0.5 0.38 -0.5 0.22 C-0.5 0.06 -0.18 -0.22 0 -0.5Z",
+  sakura: sakuraD(0.25), sakura2: sakuraD(1),
+  wingkey: wingKeyD, heartlock: heartLockD, heartring: heartRingD, cupflower: CUPFLOWER_D, plumeria: plumeriaD, bow: bowD, sparkle: sparkleD, arrowbar: arrowBarD,
+  moonstar: null,
+  daisy: polar(t=>0.5*(0.82+0.18*Math.pow(Math.abs(Math.cos(4*(t+Math.PI/2))),0.45)), 200),
+  rose: polar(t=>0.5*(0.88+0.12*Math.pow(Math.abs(Math.cos(2.5*(t+Math.PI/2))),0.6)), 150),
+  tulip: "M-0.42 -0.48 L-0.2 -0.28 L0 -0.5 L0.2 -0.28 L0.42 -0.48 C0.48 0.1 0.32 0.5 0 0.5 C-0.32 0.5 -0.48 0.1 -0.42 -0.48Z",
+  butterfly: "M0 -0.24 C0.12 -0.34 0.3 -0.47 0.44 -0.49 C0.49 -0.5 0.5 -0.47 0.5 -0.42 C0.5 -0.2 0.48 -0.05 0.42 -0.02 C0.36 0 0.28 0.05 0.21 0.07 C0.27 0.12 0.33 0.18 0.36 0.26 C0.38 0.33 0.38 0.45 0.33 0.47 C0.25 0.5 0.13 0.46 0.06 0.38 C0.04 0.33 0.02 0.28 0 0.26 C-0.02 0.28 -0.04 0.33 -0.06 0.38 C-0.13 0.46 -0.25 0.5 -0.33 0.47 C-0.38 0.45 -0.38 0.33 -0.36 0.26 C-0.33 0.18 -0.27 0.12 -0.21 0.07 C-0.28 0.05 -0.36 0 -0.42 -0.02 C-0.48 -0.05 -0.5 -0.2 -0.5 -0.42 C-0.5 -0.47 -0.49 -0.5 -0.44 -0.49 C-0.3 -0.47 -0.12 -0.34 0 -0.24Z M0.07 -0.36 C0.07 -0.3213 0.0387 -0.2900 0 -0.2900 C-0.0387 -0.2900 -0.07 -0.3213 -0.07 -0.36 C-0.07 -0.3987 -0.0387 -0.4300 0 -0.4300 C0.0387 -0.4300 0.07 -0.3987 0.07 -0.36Z", // traced from the owner's open silver butterfly: squared upper wings, small round lower wings, loop in the top dip
+  moon: (()=>{ let d=""; const P=[]; for(let k=0;k<=40;k++){ const t=(285-150*k/40)*Math.PI/180; P.push([0.5*Math.cos(t),0.5*Math.sin(t)]); }
+    for(let k=0;k<=40;k++){ const t=(118+124*k/40)*Math.PI/180; P.push([0.27+0.4*Math.cos(t),0.4*Math.sin(t)]); }
+    P.forEach((q,i)=>{ d+=(i?"L":"M")+q[0].toFixed(4)+" "+q[1].toFixed(4); }); return d+"Z"; })(),
+  wing: swapXY("M-0.42 0.1 C-0.5 -0.1 -0.42 -0.3 -0.25 -0.3 C0 -0.32 0.25 -0.32 0.42 -0.48 C0.5 -0.52 0.53 -0.42 0.49 -0.3 C0.45 -0.12 0.39 0.02 0.3 0.06 C0.33 0.22 0.13 0.27 0.08 0.13 C0.08 0.34 -0.16 0.4 -0.2 0.23 C-0.3 0.38 -0.47 0.3 -0.42 0.1Z"),
+  bell: "M-0.3 -0.32 C-0.3 -0.56 0.3 -0.56 0.3 -0.32 C0.3 -0.05 0.34 0.17 0.5 0.4 L0.32 0.33 L0.22 0.47 L0.1 0.35 L0 0.5 L-0.1 0.35 L-0.22 0.47 L-0.32 0.33 L-0.5 0.4 C-0.34 0.17 -0.3 -0.05 -0.3 -0.32Z"
+};
+SHAPES.moonstar = crescentD;
+const DETAIL = {
+  nugget: "M-0.22 -0.34 L0.08 -0.06 L0.32 -0.3 M0.08 -0.06 L0.04 0.32 M-0.34 0.08 L0.08 -0.06",
+  leaf: (()=>{ // midrib plus herringbone side veins, as moulded into the owner's glass leaves
+    const mx=(y)=>0.06*Math.max(0,(y+0.1)/0.6)**2; let d="M0 -0.42 Q0.01 0.1 0.07 0.45";
+    for (const y of [-0.3,-0.17,-0.04,0.09,0.22]){ const e=0.13, wL=0.36-0.25*Math.max(0,y)/0.3, wR=0.37-0.2*Math.max(0,y)/0.3;
+      d+=` M${mx(y).toFixed(3)} ${y.toFixed(3)} Q${(mx(y)-wL*0.5).toFixed(3)} ${(y+e*0.35).toFixed(3)} ${(mx(y)-wL).toFixed(3)} ${(y+e).toFixed(3)}`;
+      d+=` M${mx(y).toFixed(3)} ${y.toFixed(3)} Q${(mx(y)+wR*0.5).toFixed(3)} ${(y+e*0.35).toFixed(3)} ${(mx(y)+wR).toFixed(3)} ${(y+e).toFixed(3)}`; }
+    return d; })(), flower: "M0.08 0 A0.08 0.08 0 1 1 -0.08 0 A0.08 0.08 0 1 1 0.08 0",
+  sakura: (()=>{ let d="M0.07 0 A0.07 0.07 0 1 1 -0.07 0 A0.07 0.07 0 1 1 0.07 0";
+    for (let p=0;p<5;p++) for (const o of [-0.16,0,0.16]){ const a=-Math.PI/2+p*2*Math.PI/5+o, r0=0.11, r1=o?0.27:0.33;
+      d+=` M${(r0*Math.cos(a)).toFixed(3)} ${(r0*Math.sin(a)).toFixed(3)} L${(r1*Math.cos(a)).toFixed(3)} ${(r1*Math.sin(a)).toFixed(3)}`; } return d; })(),
+  moonstar: MOON_LOOP,
+  cupflower: "M0.17 0.32 C0.2 0.1 0.22 -0.12 0.18 -0.36 M-0.17 0.32 C-0.2 0.1 -0.22 -0.12 -0.18 -0.36 M-0.43 0.02 C-0.2 -0.1 0.2 -0.1 0.43 0.02 M0 0.42 L0 0.18",
+  plumeria: circD(0,0,0.13)+" "+[0,1,2,3,4].map(k=>rotD("M0 -0.15 Q-0.01 -0.3 0.0 -0.43 M-0.07 -0.2 Q-0.1 -0.32 -0.08 -0.4",k*72-4)).join(" "),
+  heartring: circD(-0.4,-0.395,0.1),
+  arrowbar: "M-0.46 0.1 L-0.46 0.42 M-0.41 0.1 L-0.41 0.42 M-0.03 -0.02 L-0.03 0.48 M0.03 -0.02 L0.03 0.48",
+  wingkey: xf(KEY_WING_LINES,0.33,0.23,0.17,-0.38)+" "+xf(KEY_WING_LINES,-0.33,0.23,-0.17,-0.38),
+  heartlock: "M0.37 -0.13 L0.47 -0.19 M0.37 -0.09 L0.48 -0.12 M-0.37 -0.13 L-0.47 -0.19 M-0.37 -0.09 L-0.48 -0.12",
+  daisy: (()=>{ let d="M0.11 0 A0.11 0.11 0 1 1 -0.11 0 A0.11 0.11 0 1 1 0.11 0"; // centre ring + white streaks fanning out
+    for (let k=0;k<16;k++){ const a=k*Math.PI/8+0.1*Math.sin(k*2.3), r0=0.17+0.03*(k%3), r1=0.36-0.04*((k+1)%3);
+      d+=` M${(r0*Math.cos(a)).toFixed(3)} ${(r0*Math.sin(a)).toFixed(3)} L${(r1*Math.cos(a)).toFixed(3)} ${(r1*Math.sin(a)).toFixed(3)}`; } return d; })(),
+  rose: "M0.02 -0.03 C0.09 -0.04 0.09 0.05 0.01 0.06 C-0.08 0.07 -0.1 -0.05 -0.02 -0.1 C0.08 -0.16 0.17 -0.05 0.15 0.06 C0.12 0.17 -0.04 0.21 -0.14 0.12"
+    +" M-0.2 -0.16 C-0.1 -0.28 0.14 -0.29 0.24 -0.15 M0.29 -0.05 C0.33 0.1 0.25 0.25 0.08 0.29 M-0.03 0.3 C-0.2 0.3 -0.31 0.18 -0.31 0.01"
+    +" M-0.36 -0.12 C-0.33 -0.3 -0.16 -0.4 0.04 -0.39 M0.14 -0.38 C0.31 -0.34 0.41 -0.2 0.4 -0.02 M0.38 0.1 C0.35 0.28 0.2 0.39 0.02 0.4 M-0.12 0.38 C-0.3 0.34 -0.41 0.2 -0.4 0.02",
+  wing: swapXY("M-0.2 0.23 C-0.32 0.08 -0.2 -0.08 -0.1 -0.04"),
+  tulip: "M0 -0.3 L0 0.42", butterfly: "M0 -0.32 L0 0.16", bell: "M0 -0.34 L0 0.44 M-0.15 -0.36 C-0.15 -0.02 -0.18 0.2 -0.26 0.4 M0.15 -0.36 C0.15 -0.02 0.18 0.2 0.26 0.4"
+};
+
+let gid = 0;
+function shade(hex, amt){ const n=parseInt((hex||"#cccccc").slice(1),16); let r=n>>16,g=(n>>8)&255,b=n&255; const t=amt<0?0:255,p=Math.abs(amt);
+  r=Math.round((t-r)*p+r); g=Math.round((t-g)*p+g); b=Math.round((t-b)*p+b); return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
+function el(tag, attrs, parent){ const e=document.createElementNS(SVGNS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function shapeEl(b, w, h, attrs, parent){
+  const sh = b.shape||"round";
+  if (sh === "tube" && !(b.pts && b.pts.length>2)) return el("rect", Object.assign({x:-w/2,y:-h/2,width:w,height:h,rx:Math.min(w,h)*0.28}, attrs), parent);
+  const sd = shapeD(b); if (sd) return el("path", Object.assign({d:sd, transform:`scale(${w} ${h})`}, attrs), parent);
+  return el("ellipse", Object.assign({cx:0,cy:0,rx:w/2,ry:h/2}, attrs), parent);
+}
+// item centred at 0,0, w across (x), h along (y)
+// a hanging charm with a round hole has it drilled near its top end (y<0), not in the middle
+const topHoleY = (h, hr) => -h/2 + hr + Math.max(h*0.13, hr*1.1);
+const roundHoleR = (b, w, h) => Math.min(b.hole/2*(w/b.across), w*0.42, h*0.42);
+// built-in loop: a small stem in the charm's own material with a hole the cord goes through.
+// Local coords: hole centre at 0,0, stem runs toward +y; returns the stem length.
+const SELF_L = 1.6; // mm from the loop's centre to where the charm body starts
+function drawSelfTab(parent, b, k){
+  const c=b.color||"#cccccc", R=1.25*k, hr=0.6*k, L=SELF_L*k;
+  const gid2="t"+(gid++), defs=parent.ownerSVGElement ? parent.ownerSVGElement.querySelector("defs") : null;
+  let fill=c;
+  if (defs){ const lg=el("linearGradient",{id:gid2,x1:"0",y1:"0",x2:"1",y2:"0"},defs);
+    el("stop",{offset:"0%","stop-color":shade(c,0.35)},lg); el("stop",{offset:"55%","stop-color":c},lg); el("stop",{offset:"100%","stop-color":shade(c,-0.3)},lg); fill=`url(#${gid2})`; }
+  const st={fill,stroke:shade(c,-0.4),"stroke-width":Math.max(0.5,0.12*k),"stroke-opacity":"0.7"};
+  if (b.shape==="leaf"){ // leaves have a short moulded tube stem; the cord passes through its end
+    const tw=0.95*k, t0=-1.05*k, t1=L+0.5*k;
+    el("rect",Object.assign({x:-tw,y:t0,width:2*tw,height:t1-t0,rx:tw*0.55},st),parent);
+    el("ellipse",{cx:0,cy:0,rx:0.5*k,ry:0.42*k,fill:shade(c,-0.45),"fill-opacity":"0.75"},parent);
+    el("line",{x1:-tw*0.45,y1:t0+0.4*k,x2:-tw*0.45,y2:t1-0.3*k,stroke:"#fff","stroke-opacity":"0.5","stroke-width":Math.max(0.4,0.12*k),"stroke-linecap":"round"},parent);
+    return L;
+  }
+  el("path",Object.assign({d:`M${R} 0 A${R} ${R} 0 1 0 ${-R} 0 A${R} ${R} 0 1 0 ${R} 0 Z M${hr} 0 A${hr} ${hr} 0 1 0 ${-hr} 0 A${hr} ${hr} 0 1 0 ${hr} 0 Z`,"fill-rule":"evenodd"},st),parent); // round loop with the hole
+  return L;
+}
+// rose seen from above: rings of cupped petals, each with a light curled lip and a shadow under it, darker toward the bud
+function drawRosePetals(g, c, w, h){
+  const r3=(v)=>Math.round(v*10000)/10000, rings=[[0.37,5,0.3,-0.02],[0.28,4,1.0,-0.08],[0.19,3,1.9,-0.15],[0.11,2,0.4,-0.24]];
+  const G = el("g",{transform:`scale(${w} ${h})`,"pointer-events":"none"},g);
+  for (const [R,n,off,dk] of rings){
+    const span = 2*Math.PI/n*1.18;
+    for (let k=0;k<n;k++){
+      const a0 = off + k*2*Math.PI/n, N=14; let outer="", inner="", lip="";
+      for (let q=0;q<=N;q++){ const a=a0+span*q/N, bul=R*(1+0.1*Math.sin(Math.PI*q/N));
+        const p=`${r3(bul*Math.cos(a))} ${r3(bul*Math.sin(a))}`; outer+=(q?" L":"M")+p; lip+=(q?" L":"M")+p; }
+      for (let q=N;q>=0;q--){ const a=a0+span*q/N, ri=R*0.62; inner+=` L${r3(ri*Math.cos(a))} ${r3(ri*Math.sin(a))}`; }
+      el("path",{d:outer+inner+"Z",fill:shade(c,dk),"fill-opacity":"0.9",stroke:shade(c,dk-0.22),"stroke-opacity":"0.55","stroke-width":0.8,"vector-effect":"non-scaling-stroke","stroke-linejoin":"round"},G);
+      el("path",{d:lip,fill:"none",stroke:shade(c,0.45),"stroke-opacity":"0.8","stroke-width":1.3,"stroke-linecap":"round","vector-effect":"non-scaling-stroke"},G);
+    }
+  }
+  el("path",{d:"M0.02 -0.02 C0.06 -0.03 0.06 0.03 0.01 0.04 C-0.05 0.05 -0.06 -0.04 0 -0.06",fill:"none",stroke:shade(c,-0.4),"stroke-opacity":"0.7","stroke-width":1,"stroke-linecap":"round","vector-effect":"non-scaling-stroke"},G);
+}
+const holeType = (b) => !(b.hole>0) ? "" : (b.holeType || "round");
+function drawItem(g0, defs, b, w, h){
+  const id = "b"+(gid++);
+  let g = g0;
+  const ht = holeType(b);
+  if (ht==="outline" && !imgSrc(b)){ // open frame charm: one even-width band that follows the shape
+    const t=Math.min(Math.max(0.8, b.hole*(w/b.across)), Math.min(w,h)*0.18), c=b.color||"#cccccc";
+    const lg=el("linearGradient",{id:id+"o",x1:"0",y1:"0",x2:"1",y2:"1"},defs);
+    el("stop",{offset:"0%","stop-color":shade(c,0.55)},lg); el("stop",{offset:"50%","stop-color":c},lg); el("stop",{offset:"100%","stop-color":shade(c,-0.35)},lg);
+    const base={"stroke-linejoin":"round","vector-effect":"non-scaling-stroke"};
+    shapeEl(b,w-t,h-t,Object.assign({fill:"rgba(0,0,0,0)",stroke:shade(c,-0.45),"stroke-width":t+1},base),g0);
+    shapeEl(b,w-t,h-t,Object.assign({fill:"none",stroke:`url(#${id}o)`,"stroke-width":t},base),g0);
+    shapeEl(b,w-t,h-t,Object.assign({fill:"none",stroke:"#fff","stroke-opacity":"0.35","stroke-width":Math.max(0.6,t*0.3)},base),g0);
+    if (OUTLINE_EXTRA[b.shape] && DETAIL[b.shape]){ // inner curl is part of the metal frame
+      const ex=(a)=>el("path",Object.assign({d:DETAIL[b.shape],transform:`scale(${w-t} ${h-t})`,fill:"none","stroke-linecap":"round"},base,a),g0);
+      ex({stroke:shade(c,-0.45),"stroke-width":t+1}); ex({stroke:`url(#${id}o)`,"stroke-width":t}); ex({stroke:"#fff","stroke-opacity":"0.35","stroke-width":Math.max(0.6,t*0.3)});
+    }
+    if (OUTLINE_FILL[b.shape]){ // solid metal piece set into the frame
+      el("path",Object.assign({d:OUTLINE_FILL[b.shape],transform:`scale(${w-t} ${h-t})`,fill:`url(#${id}o)`,stroke:shade(c,-0.45),"stroke-width":1},base),g0);
+    }
+    return;
+  }
+  if (ht){ // see-through centre: the cord or velvet behind shows through
+    const m = el("mask",{id:id+"m",maskUnits:"userSpaceOnUse",x:-w,y:-h,width:2*w,height:2*h},defs);
+    el("rect",{x:-w,y:-h,width:2*w,height:2*h,fill:"#fff"},m);
+    if (ht==="round"){ const hr=roundHoleR(b,w,h); el("circle",{cx:0,cy:b.hang&&!isToggle(b)?topHoleY(h,hr):0,r:hr,fill:"#000"},m); }
+    else { const t=Math.max(0.8, b.hole*(w/b.across)); shapeEl(b, Math.max(1,w-2*t), Math.max(1,h-2*t), {fill:"#000"}, m); }
+    g = el("g",{mask:`url(#${id}m)`},g0);
+  }
+  const src = imgSrc(b);
+  if (src && b.shape === "free"){
+    el("image",{href:src,x:-w/2,y:-h/2,width:w,height:h,preserveAspectRatio:"xMidYMid meet"},g);
+    return;
+  }
+  if (src){
+    const cp = el("clipPath",{id:id+"c"},defs); shapeEl(b,w,h,{},cp);
+    el("image",{href:src,x:-w/2,y:-h/2,width:w,height:h,preserveAspectRatio:"xMidYMid slice","clip-path":`url(#${id}c)`},g);
+    const rg = el("radialGradient",{id:id+"e",cx:"50%",cy:"50%",r:"55%"},defs);
+    el("stop",{offset:"70%","stop-color":"#000","stop-opacity":"0"},rg);
+    el("stop",{offset:"100%","stop-color":"#000","stop-opacity":"0.25"},rg);
+    shapeEl(b,w,h,{fill:`url(#${id}e)`},g);
+  } else {
+    const c = b.color || "#cccccc";
+    const rg = el("radialGradient",{id:id+"f",cx:"38%",cy:"35%",r:"70%"},defs);
+    el("stop",{offset:"0%","stop-color":shade(c,0.5)},rg);
+    el("stop",{offset:"55%","stop-color":c},rg);
+    el("stop",{offset:"100%","stop-color":shade(c,-0.35)},rg);
+    const glassy = shapeD(b) || b.clear;
+    shapeEl(b,w,h,{fill:`url(#${id}f)`,"fill-opacity":b.clear?"0.42":glassy?"0.94":"1",stroke:glassy?shade(c,b.clear?-0.35:-0.25):"none","stroke-width":glassy?(b.clear?1.2:1.2/Math.max(w,h)):0,"stroke-opacity":b.clear?"0.85":"0.6","vector-effect":"non-scaling-stroke"},g);
+    const roseArt = b.shape==="rose" && !(b.pts && b.pts.length>2);
+    if (roseArt) drawRosePetals(g, c, w, h);
+    if (b.shape==="leaf" && !(b.pts && b.pts.length>2)){ // engraved veins: dark groove with a light edge
+      el("path",{d:DETAIL.leaf,transform:`scale(${w} ${h})`,fill:"none",stroke:shade(c,-0.35),"stroke-opacity":"0.55","stroke-width":1.1,"stroke-linecap":"round","vector-effect":"non-scaling-stroke","pointer-events":"none"},g);
+      el("path",{d:DETAIL.leaf,transform:`translate(${-Math.min(w,h)*0.02} ${-Math.min(w,h)*0.02}) scale(${w} ${h})`,fill:"none",stroke:"#fff","stroke-opacity":"0.6","stroke-width":0.8,"stroke-linecap":"round","vector-effect":"non-scaling-stroke","pointer-events":"none"},g);
+    }
+    else if ((b.shape==="daisy"||b.shape==="sakura") && !(b.pts && b.pts.length>2)){ // painted white streaks and a carved centre ring
+      el("path",{d:DETAIL[b.shape],transform:`scale(${w} ${h})`,fill:"none",stroke:"#fff","stroke-opacity":"0.85","stroke-width":Math.max(1,Math.min(w,h)*0.035),"stroke-linecap":"round","vector-effect":"non-scaling-stroke","pointer-events":"none"},g);
+      el("circle",{cx:0,cy:0,r:Math.min(w,h)*(b.shape==="sakura"?0.07:0.11),fill:"none",stroke:shade(c,-0.3),"stroke-opacity":"0.6","stroke-width":1,"pointer-events":"none"},g);
+    }
+    else if (DETAIL[b.shape] && !roseArt) el("path",{d:DETAIL[b.shape],transform:`scale(${w} ${h})`,fill:"none",stroke:shade(c,-0.3),"stroke-opacity":b.shape==="rose"?"0.75":"0.5","vector-effect":"non-scaling-stroke","stroke-width":b.shape==="rose"?1.2:1,"stroke-linecap":"round"},g);
+  }
+  const hlA={cx:-w*0.16,cy:-h*0.18,rx:Math.max(w*0.12,0.6),ry:Math.max(h*0.08,0.4),fill:"#fff","fill-opacity":"0.5","pointer-events":"none"};
+  if (shapeD(b)){ const hc=el("clipPath",{id:id+"h"},defs); shapeEl(b,w,h,{},hc); hlA["clip-path"]=`url(#${id}h)`; }
+  el("ellipse",hlA,g);
+  if (!src && Math.min(w,h) > 6){ // a small sharp glint and a soft bounce light at the bottom make beads read as glossy
+    const cl = hlA["clip-path"] ? {"clip-path":hlA["clip-path"]} : {};
+    el("ellipse",Object.assign({cx:-w*0.2,cy:-h*0.22,rx:Math.max(w*0.035,0.5),ry:Math.max(h*0.03,0.45),fill:"#fff","fill-opacity":"0.95","pointer-events":"none"},cl),g);
+    if (!shapeD(b) || b.shape==="nugget" || b.shape==="drop") el("ellipse",Object.assign({cx:w*0.08,cy:h*0.33,rx:w*0.22,ry:Math.max(h*0.05,0.4),fill:"#fff","fill-opacity":"0.22","pointer-events":"none"},cl),g);
+  }
+  if (ht==="round"){ const hr=roundHoleR(b,w,h); el("circle",{cx:0,cy:b.hang&&!isToggle(b)?topHoleY(h,hr):0,r:hr+0.6,fill:"none",stroke:shade(b.color||"#cccccc",-0.4),"stroke-width":1.2,"stroke-opacity":"0.7"},g); }
+  else if (ht==="outline"){ const t=Math.max(0.8, b.hole*(w/b.across)); shapeEl(b, Math.max(1,w-2*t), Math.max(1,h-2*t), {fill:"none",stroke:shade(b.color||"#cccccc",-0.4),"stroke-width":1,"stroke-opacity":"0.6","vector-effect":"non-scaling-stroke"}, g); }
+}
+function beadIcon(b, size=56){
+  const s = document.createElementNS(SVGNS,"svg"); s.setAttribute("viewBox",`-${size/2} -${size/2} ${size} ${size}`);
+  const defs = el("defs",{},s);
+  const extra = b.hang && !(isToggle(b) && TOGGLE_LOOP[b.shape]) ? 0.16 : 0;
+  const k = (size*(0.8-extra))/Math.max(b.along,b.across);
+  const w=b.across*k, h=b.along*k;
+  if (!extra && b.hang){ drawItem(el("g",{},s),defs,b,w,h); } // clasp piece with its own cast loop
+  else if (b.hang){
+    const top = -h/2 + size*0.07;
+    if (b.loop==="self"){ const L=SELF_L*k; drawSelfTab(el("g",{transform:`translate(0 ${top-L+0.4*k})`},s),b,k); }
+    else el("circle",{cx:0,cy:top-size*0.1,r:size*0.07,fill:"none",stroke:"#b9bec7","stroke-width":1.4},s);
+    const g=el("g",{transform:`translate(0 ${size*0.07})`},s); drawItem(g,defs,b,w,h);
+  } else {
+    el("line",{x1:0,y1:-size/2,x2:0,y2:size/2,stroke:"currentColor","stroke-opacity":"0.25","stroke-width":1},s);
+    const g = el("g",{},s); drawItem(g,defs,b,w,h);
+  }
+  return s;
+}
+
+/* ---------- design model ---------- */
+const stage = $("stage");
+let hits = [];   // [{zone,i,x,y}] item centres in svg coords
+let slotPos = []; // chain slots [{x,y,ang}]
+let extPos = null;
+
+function targetMM(){ return (Number(design.wrist)||0)*10 + (Number(design.ease)||0)*10; }
+function chainSlotCount(){ const n=design.chain.nSlots; if (isRope() && n>=3) return Math.min(60, Math.round(n)); // owner/customer typed a count
+  return Math.max(5, Math.round((targetMM()-18)/(isRope()?5.5:11))); } // rope gets twice as many tie points
+function ensureChainSlots(){
+  const n = chainSlotCount(), s = design.chain.slots;
+  while (s.length < n) s.push([]);
+  while (s.length > n){ const extra = s.pop(); s[s.length-1].push(...extra); }
+}
+function zoneArr(z){
+  if (design.product==="strung") return design.strung.seq;
+  if (design.product==="strap") return design.strap[z];
+  if (z==="ext") return design.chain.ext;
+  return design.chain.slots[+z.slice(1)];
+}
+function allIds(){
+  if (design.product==="strung") return design.strung.seq.slice();
+  if (design.product==="strap") return [...design.strap.main,...design.strap.left,...design.strap.right];
+  return [...design.chain.slots.flat(), ...design.chain.ext];
+}
+const space = (b) => b.hang ? (design.product==="strap" ? Math.max(3, b.across*0.6) : HANG_SPACE_MM) : b.along;
+function cordLen(ids){ return ids.map(beadById).filter(Boolean).reduce((s,b)=>s+space(b),0); }
+
+function snapshot(){ return JSON.stringify(design[design.product]); }
+function pushHistory(){ history.push({p:design.product, s:snapshot()}); if(history.length>60) history.shift(); $("undo").disabled=false; }
+function cleanMissing(){
+  const ok = (id)=>!!beadById(id);
+  design.strung.seq = design.strung.seq.filter(ok);
+  for (const z of ["main","left","right"]) design.strap[z] = design.strap[z].filter(ok);
+  design.chain.slots = design.chain.slots.map(a=>a.filter(ok)); design.chain.ext = design.chain.ext.filter(ok);
+  for (const h of [design.strung, design.chain]) if (h.clasp && !isToggle(beadById(h.clasp))) delete h.clasp;
+}
+function commit(){ cleanMissing(); ensureChainSlots(); lsSet(LS_DESIGN, design); renderDesign(); }
+
+/* ---------- drawing per product ---------- */
+function hangAt(parent, defs, b, ax, ay, dirDeg, s, metal, z, i, bare){ // bare: tied in behind a flower, no stem tab or ring shown
+  const d = dirDeg*Math.PI/180, ux=Math.cos(d), uy=Math.sin(d);
+  const w=b.across*s, h=b.along*s;
+  const g = el("g",{class:"item","data-z":z,"data-i":i,style:"cursor:grab"},parent);
+  const self = b.hang && b.loop==="self" && !bare;
+  const ringR = 1.5*s, ring = {cx:ax+ux*1.6*s,cy:ay+uy*1.6*s,r:ringR,fill:"none",stroke:metal,"stroke-width":Math.max(1,0.45*s)};
+  let tabL = 0;
+  if (self){ const tg=el("g",{transform:`translate(${ax} ${ay}) rotate(${dirDeg-90})`},g); tabL=drawSelfTab(tg,b,s); }
+  else if (!bare) el("circle",ring,g);
+  const drilled = !self && !bare && b.hang && holeType(b)==="round";
+  const hy = drilled ? topHoleY(h, roundHoleR(b,w,h)) : 0;
+  const off = bare ? h/2 : self ? tabL + h/2 - 0.4*s : drilled ? 1.6*s + ringR*0.8 - hy : b.hang ? 3.1*s + h/2 : 3.4*s + h/2;
+  const cx = ax+ux*off, cy = ay+uy*off;
+  if (!b.hang){ // headpin through the bead
+    el("line",{x1:ax+ux*3*s,y1:ay+uy*3*s,x2:cx+ux*(h/2+1.2*s),y2:cy+uy*(h/2+1.2*s),stroke:metal,"stroke-width":Math.max(1,0.35*s)},g);
+    el("circle",{cx:cx+ux*(h/2+1.3*s),cy:cy+uy*(h/2+1.3*s),r:Math.max(1.2,0.7*s),fill:metal},g);
+  }
+  const ig = el("g",{transform:`translate(${cx} ${cy}) rotate(${dirDeg-90})`+(b.hang&&!self&&HANG_X[b.shape]?` translate(${-HANG_X[b.shape]*w} 0)`:"")},g);
+  drawItem(ig,defs,b,w,h);
+  if (drilled){ // front half of the ring passes over the charm, so it reads as going through the hole
+    const r=ringR, a0=dirDeg*Math.PI/180;
+    const p1={x:ring.cx+r*Math.cos(a0-1.1),y:ring.cy+r*Math.sin(a0-1.1)}, p2={x:ring.cx+r*Math.cos(a0+1.1),y:ring.cy+r*Math.sin(a0+1.1)};
+    el("path",{d:`M${p1.x} ${p1.y} A${r} ${r} 0 0 1 ${p2.x} ${p2.y}`,fill:"none",stroke:metal,"stroke-width":ring["stroke-width"],"stroke-linecap":"round"},g);
+  }
+  if (sel && sel.zone===z && sel.i===i) shapeEl(b.shape==="free"?{shape:"round"}:b,w+6,h+6,{fill:"none",stroke:"#d0508a","stroke-width":2,"stroke-dasharray":"3 2","vector-effect":"non-scaling-stroke"},ig);
+  hits.push({zone:z,i,x:cx,y:cy});
+}
+function inlineAt(parent, defs, b, x, y, rotDeg, s, z, i){
+  const w=b.across*s, h=b.along*s;
+  const g = el("g",{class:"item","data-z":z,"data-i":i,style:"cursor:grab"},parent);
+  const ig = el("g",{transform:`translate(${x} ${y}) rotate(${rotDeg})`},g);
+  drawItem(ig,defs,b,w,h*0.985);
+  if (sel && sel.zone===z && sel.i===i) shapeEl(b.shape==="free"?{shape:"round"}:b,w+6,h+6,{fill:"none",stroke:"#d0508a","stroke-width":2,"stroke-dasharray":"3 2","vector-effect":"non-scaling-stroke"},ig);
+  hits.push({zone:z,i,x,y});
+}
+// which way a charm on the strap points: its own choice, else tails point outward, main alternates
+function charmSide(tok, zone, nthHang){ return tokenSide(tok) || (zone==="left" ? -1 : zone==="right" ? 1 : (nthHang%2 ? 1 : -1)); }
+function knotAt(parent, x, y, s, cord, z, i, rotDeg){
+  const g0 = el("g",{class:"item","data-z":z,"data-i":i,style:"cursor:grab"},parent);
+  const g = rotDeg==null ? g0 : el("g",{transform:`rotate(${rotDeg} ${x} ${y})`},g0);
+  const rx=KNOT.across*s/2, ry=KNOT.along*s/2;
+  el("ellipse",{cx:x,cy:y,rx:rx+2,ry:ry+2,fill:"transparent"},g); // easier to tap
+  el("ellipse",{cx:x,cy:y,rx,ry,fill:cord,stroke:shade(cord,-0.3),"stroke-width":0.8},g);
+  el("path",{d:`M${x-rx*0.75} ${y-ry*0.15} Q${x} ${y+ry*0.55} ${x+rx*0.75} ${y-ry*0.15}`,fill:"none",stroke:isLight(cord)?"rgba(58,47,64,.35)":"rgba(255,255,255,.35)","stroke-width":Math.max(0.8,0.25*s)},g);
+  if (sel && sel.zone===z && sel.i===i) el("ellipse",{cx:x,cy:y,rx:rx+3,ry:ry+3,fill:"none",stroke:"#d0508a","stroke-width":2,"stroke-dasharray":"3 2"},g);
+  hits.push({zone:z,i,x,y});
+}
+function centreText(x,y,big,small,size=30){
+  const t = el("text",{x,y:y-6,"text-anchor":"middle",fill:"#3a2f40","font-size":size,"font-family":"Mitr, sans-serif","pointer-events":"none"},stage); t.textContent=big;
+  const t2 = el("text",{x,y:y+18,"text-anchor":"middle",fill:"#7a6c83","font-size":13,"font-family":"Anuphan, sans-serif","pointer-events":"none"},stage); t2.textContent=small;
+}
+
+let ringL = 1; const RING = {cx:200,cy:200,r:132};
+function renderStrung(){
+  stage.setAttribute("viewBox","0 0 400 400");
+  const defs = el("defs",{},stage);
+  const seq = design.strung.seq, beads = seq.map(beadById);
+  const cl = claspPair(), clMM = claspMM(cl);
+  const total = cordLen(seq) + clMM, target = targetMM();
+  ringL = Math.max(target, total, 1);
+  const s = (2*Math.PI*RING.r)/ringL, g = Math.PI*clMM/ringL;
+  const arcP = (t)=>({x:RING.cx+RING.r*Math.cos(t), y:RING.cy+RING.r*Math.sin(t)});
+  if (cl){ const A=arcP(-Math.PI/2+g), B=arcP(1.5*Math.PI-g);
+    cordPiece("path",{d:`M${A.x} ${A.y} A${RING.r} ${RING.r} 0 1 1 ${B.x} ${B.y}`,fill:"none",stroke:cordColor(),"stroke-width":1.6,"stroke-opacity":"0.9"},stage,stage); }
+  else cordPiece("circle",{cx:RING.cx,cy:RING.cy,r:RING.r,fill:"none",stroke:cordColor(),"stroke-width":1.6,"stroke-opacity":"0.9"},stage,stage);
+  if (total < target){
+    const a0 = -Math.PI/2 + 2*Math.PI*(total-clMM/2)/ringL, a1 = 1.5*Math.PI - g;
+    el("path",{d:`M${RING.cx+RING.r*Math.cos(a0)} ${RING.cy+RING.r*Math.sin(a0)} A${RING.r} ${RING.r} 0 ${(a1-a0)>Math.PI?1:0} 1 ${RING.cx} ${RING.cy-RING.r}`,fill:"none",stroke:"#8a7d92","stroke-opacity":"0.5","stroke-width":5,"stroke-dasharray":"2 7","stroke-linecap":"round"},stage);
+  }
+  const hangLayer = el("g",{},stage), beadLayer = el("g",{},stage);
+  if (cl) drawToggle(el("g",{},stage), defs, cl, arcP(1.5*Math.PI-g), arcP(-Math.PI/2+g), s);
+  let pos = clMM/2;
+  beads.forEach((b,i)=>{
+    const sp = space(b); const c = pos + sp/2; pos += sp;
+    const ang = -Math.PI/2 + 2*Math.PI*c/ringL;
+    const x = RING.cx+RING.r*Math.cos(ang), y = RING.cy+RING.r*Math.sin(ang);
+    if (b.hang) hangAt(hangLayer, defs, b, x, y, ang*180/Math.PI, s*0.9, "#c9cdd4", "ring", i);
+    else inlineAt(beadLayer, defs, b, x, y, ang*180/Math.PI, s, "ring", i);
+    hits[hits.length-1].pos = c;
+  });
+  centreText(RING.cx, RING.cy, beads.length?`${beads.length} ชิ้น`:"เริ่มเลือกลูกปัด", beads.length?`ยาว ${fmt(total/10)} / ${fmt(target/10)} ซม.${cl?" รวมตะขอ":""}`:"แตะลูกปัดด้านขวาเพื่อร้อยเข้าวง", beads.length?30:20);
+}
+
+// real length (mm) of a strap strand as drawn: nested beads add nothing, split pairs sit side by side
+function strandLen(arr){
+  let y = KNOT_MM, cup = null;
+  for (let i=0;i<arr.length;i++){
+    const tok=arr[i], b=beadById(tok); if (!b) continue;
+    const nx=arr[i+1], b2 = nx!=null && isPair(nx) ? beadById(nx) : null;
+    if (plainBead(b) && !isNested(tok) && plainBead(b2)){ y += Math.max(b.along, b.along*0.55+b2.along) + KNOT_MM; i++; cup=null; continue; }
+    if (cup && isNested(tok) && plainBead(b)){ y = Math.max(y, cup.cy + b.along/2 + KNOT_MM); cup=null; continue; }
+    const sp = space(b); cup = isCup(b) ? {cy: y + sp/2} : null; y += sp + KNOT_MM;
+  }
+  return y;
+}
+const STRAP = {cx:200, top:24}, TAIL_LEAD_MM = 14;
+let strapGeo = null;
+function renderStrap(){
+  const defs = el("defs",{},stage);
+  const z = design.strap;
+  const mainL = strandLen(z.main);
+  const tailL = Math.max(strandLen(z.left), strandLen(z.right), 25);
+  const loopPx = 110;
+  const H = 620;
+  const s = Math.min(5.2, (H - STRAP.top - loopPx - 50) / (mainL + tailL + TAIL_LEAD_MM + 18));
+  stage.setAttribute("viewBox",`0 0 400 ${H}`);
+  const cord = cordColor(), cx = STRAP.cx;
+  const y0 = STRAP.top + loopPx;
+  const haloG = el("g",{},stage), cordG = el("g",{},stage);
+  const C = (tag,attrs)=>cordPiece(tag,attrs,haloG,cordG);
+  // loop
+  C("path",{d:`M${cx-4} ${y0} C${cx-34} ${y0-40} ${cx-30} ${STRAP.top} ${cx} ${STRAP.top} C${cx+30} ${STRAP.top} ${cx+34} ${y0-40} ${cx+4} ${y0}`,fill:"none",stroke:cord,"stroke-width":2.4});
+  C("ellipse",{cx,cy:y0,rx:5,ry:4,fill:cord});
+  const ySplit = y0 + mainL*s + 1;
+  C("line",{x1:cx,y1:y0,x2:cx,y2:ySplit,stroke:cord,"stroke-width":2.2});
+  // the two tails are straight cords from the split knot, opening in a narrow V; each is drawn straight down and turned about the knot
+  const TAIL_DEG = 15, bend = TAIL_LEAD_MM*s; // bare cord before the first tail piece, so the two tails have room to part
+  const tailEndOf = (side) => { const a = side<0 ? z.left : z.right; return ySplit + bend + (a.length ? strandLen(a) : 25)*s; };
+  const tailG = {}, tailHalo = {};
+  for (const side of [-1,1]){
+    const rot = `rotate(${-side*TAIL_DEG} ${cx} ${ySplit})`;
+    tailHalo[side] = el("g",{transform:rot},haloG); tailG[side] = el("g",{transform:rot},cordG);
+    cordPiece("line",{x1:cx,y1:ySplit,x2:cx,y2:tailEndOf(side),stroke:cord,"stroke-width":2,"stroke-linecap":"round"},tailHalo[side],tailG[side]);
+    cordPiece("ellipse",{cx,cy:tailEndOf(side)+1.5,rx:3.6,ry:3,fill:cord},tailHalo[side],tailG[side]);
+  }
+  C("ellipse",{cx,cy:ySplit,rx:4.5,ry:3.6,fill:cord});
+  strapGeo = {y0, ySplit, tailTop:ySplit+bend, s};
+  const mkLayers = (parent) => [el("g",{},parent), el("g",{},parent), el("g",{},parent), el("g",{},parent)];
+  const place = (arr, zone, x, yStart, sideDefault, parent=stage) => {
+    const [splitL, hangL, backL, beadL] = mkLayers(parent);
+    let y = yStart + KNOT_MM*s, nh = 0, cup = null, skip = -1;
+    arr.forEach((tok,i)=>{
+      if (i===skip) return;
+      const b = beadById(tok); if (!b) return;
+      const sp = space(b)*s;
+      const nx = arr[i+1], b2 = nx!=null && isPair(nx) ? beadById(nx) : null;
+      if (plainBead(b) && !isNested(tok) && plainBead(b2)){ // cord splits in two, one bead on each strand, staggered
+        const h1=b.along*s, w1=b.across*s, h2=b2.along*s, w2=b2.across*s, top=y;
+        const lx=x-w1*0.42, rx=x+w2*0.42, ly=top+h1/2, ry=top+h1*0.55+h2/2;
+        const bottom=Math.max(ly+h1/2, ry+h2/2), sT=top-KNOT_MM*s*0.5, sB=bottom+KNOT_MM*s*0.5;
+        el("rect",{x:x-3.5,y:sT,width:7,height:sB-sT,fill:"#fff"},splitL); // hide the single strand here
+        for (const [px,py] of [[lx,ly],[rx,ry]])
+          cordPiece("path",{d:`M${x} ${sT} Q${px} ${sT} ${px} ${py} Q${px} ${sB} ${x} ${sB}`,fill:"none",stroke:cord,"stroke-width":2},splitL,splitL);
+        inlineAt(beadL, defs, b, lx, ly, 0, s, zone, i);
+        inlineAt(beadL, defs, b2, rx, ry, 0, s, zone, i+1);
+        y = bottom + KNOT_MM*s; skip = i+1; cup = null; return;
+      }
+      if (cup && isNested(tok) && !b.hang && !b.knot){ // sits in the middle of the flower
+        const bh = b.along*s, ncy = cup.cy;
+        inlineAt(backL, defs, b, x, ncy, 0, s, zone, i);
+        y = Math.max(y, ncy + bh/2 + KNOT_MM*s); cup = null; return;
+      }
+      const cy = y + sp/2;
+      cup = isCup(b) ? {cy, bottom: cy + b.along*s/2} : null;
+      if (b.knot) knotAt(beadL, x, cy, s, cord, zone, i);
+      else if (b.hang){
+        const side = charmSide(tok, zone, nh++);
+        hangAt(hangL, defs, b, x, cy, 90 - side*38, s, cord, zone, i);
+        if (b.loop!=="self") el("ellipse",{cx:x,cy,rx:2.6,ry:2.2,fill:cord},beadL);
+      } else inlineAt(beadL, defs, b, x, cy, 0, s, zone, i);
+      y += sp + KNOT_MM*s;
+    });
+  };
+  place(z.main,"main",cx,y0,0);
+  for (const side of [-1,1]){
+    const g = el("g",{transform:`rotate(${-side*TAIL_DEG} ${cx} ${ySplit})`},stage), h0 = hits.length;
+    place(side<0?z.left:z.right, side<0?"left":"right", cx, ySplit+bend, side, g);
+    const a = -side*TAIL_DEG*Math.PI/180, co=Math.cos(a), si=Math.sin(a);
+    for (let k=h0;k<hits.length;k++){ const h=hits[k], dx=h.x-cx, dy=h.y-ySplit; h.x = cx + dx*co - dy*si; h.y = ySplit + dx*si + dy*co; }
+  }
+  if (!allIds().length){
+    const t = el("text",{x:cx,y:ySplit+120,"text-anchor":"middle",fill:"#cbbfd3","font-size":15,"font-family":"Anuphan, sans-serif"},stage);
+    t.textContent="แตะลูกปัดด้านขวาเพื่อร้อยลงสาย";
+  }
+}
+
+const CH = {cx:280, cy:270, r:128};
+let chainArc = {a0:0, a1:0};
+// rope: dragging a piece along the cord slides its whole tie point (cluster, knots, leaves) to where it is dropped
+// spread the filled tie points evenly round the cord (keeping their order), empty points fill the gaps between
+function spreadRope(n){
+  const S=design.chain.slots; n = n || S.length; const ang=(k)=>slotPos[k] ? slotPos[k].ang : k;
+  const full=S.map((a,k)=>({a,k})).filter(o=>o.a.length).sort((x,y)=>ang(x.k)-ang(y.k));
+  const out=Array.from({length:n},()=>[]), m=full.length;
+  full.forEach((o,j)=>{ out[Math.min(n-1, Math.floor((j+0.5)*n/m))].push(...o.a); });
+  design.chain.slots=out; delete design.chain.pos; sel=null;
+}
+function freeMove(z, i, start, p){
+  if (design.product!=="chain" || !isRope() || !z || z[0]!=="s") return false;
+  const k=+z.slice(1), sp=slotPos[k]; if (!sp) return false;
+  const x=sp.x+(p.x-start.x), y=sp.y+(p.y-start.y);
+  if (Math.abs(Math.hypot(x-CH.cx,y-CH.cy)-CH.r) > 45) return false;           // dropped well off the cord
+  if (slotPos.some((s2,j)=>j!==k && Math.hypot(s2.x-p.x,s2.y-p.y)<9)) return false; // onto another point: join that cluster
+  let a=Math.atan2(y-CH.cy,x-CH.cx); while (a<chainArc.a0) a+=2*Math.PI; if (a>chainArc.a1) return false;
+  pushHistory(); design.chain.pos = design.chain.pos || {}; design.chain.pos[k]=a; sel={zone:z,i:i}; return true;
+}
+function renderChain(){
+  stage.setAttribute("viewBox","0 0 560 560");
+  const defs = el("defs",{},stage);
+  ensureChainSlots();
+  const metal = shade(cordColor(), -0.22), target = targetMM();
+  const s = (2*Math.PI*CH.r)/target;
+  const rope = isRope(), rc = cordColor(), cl = claspPair();
+  const gap = cl ? Math.max(0.08, claspMM(cl)*s/(2*CH.r)) : 0.16; // radians each side of top for clasp
+  const a0 = -Math.PI/2 + gap, a1 = 1.5*Math.PI - gap;
+  const chainG = el("g",{},stage);
+  if (rope){ // soft cord round the wrist, tied at the top with a knot and two short tails
+    const haloG = el("g",{},chainG), cg = el("g",{},chainG);
+    const ar = (x)=>[CH.cx+CH.r*Math.cos(x), CH.cy+CH.r*Math.sin(x)];
+    const [sx,sy]=ar(cl ? a0 : -Math.PI/2+0.05), [ex2,ey2]=ar(cl ? a1 : 1.5*Math.PI-0.05);
+    cordPiece("path",{d:`M${sx} ${sy} A${CH.r} ${CH.r} 0 1 1 ${ex2} ${ey2}`,fill:"none",stroke:rc,"stroke-width":4,"stroke-linecap":"round"},haloG,cg);
+    el("path",{d:`M${sx} ${sy} A${CH.r} ${CH.r} 0 1 1 ${ex2} ${ey2}`,fill:"none",stroke:shade(rc,-0.25),"stroke-opacity":"0.55","stroke-width":4,"stroke-dasharray":"1.2 2.6"},cg); // knotted / braided texture
+    const kx=CH.cx, ky=CH.cy-CH.r;
+    if (cl){ for (const t of [a0,a1]){ const [x,y]=ar(t); cordPiece("ellipse",{cx:x,cy:y,rx:3.2,ry:2.8,fill:rc},haloG,cg); } } // cord ends knotted onto the clasp loops
+    else {
+    for (const sd of [-1,1]) cordPiece("path",{d:`M${kx} ${ky} q${sd*6} -14 ${sd*12} -30`,fill:"none",stroke:rc,"stroke-width":2.6,"stroke-linecap":"round"},haloG,cg);
+    cordPiece("ellipse",{cx:kx,cy:ky,rx:6,ry:4.6,fill:rc},haloG,cg);
+    for (const sd of [-1,1]) cordPiece("ellipse",{cx:kx+sd*12,cy:ky-31,rx:2.6,ry:2.2,fill:rc},haloG,cg);
+    extPos = {x:kx+12, y:ky-33};
+    }
+  }
+  // chain links
+  const links = rope ? -1 : Math.round((a1-a0)*CH.r/5.2);
+  for (let k=0;k<=links;k++){
+    const a = a0 + (a1-a0)*k/links, x=CH.cx+CH.r*Math.cos(a), y=CH.cy+CH.r*Math.sin(a);
+    el("ellipse",{cx:x,cy:y,rx:k%2?3.6:3.2,ry:k%2?1.6:2.6,transform:`rotate(${a*180/Math.PI+90} ${x} ${y})`,fill:"none",stroke:metal,"stroke-width":1.3},chainG);
+  }
+  if (cl){ // toggle clasp closes the chain or cord; extra charms can hang from its ring
+    const P=(t)=>({x:CH.cx+CH.r*Math.cos(t), y:CH.cy+CH.r*Math.sin(t)});
+    const t = drawToggle(el("g",{},stage), defs, cl, P(a1), P(a0), s);
+    extPos = t.ring ? {x:t.ring.x, y:t.ring.y + Math.max(t.ring.w,t.ring.h)*0.45} : P(a1);
+  }
+  if (!rope && !cl){
+  // clasp (left end) and extender (right end)
+  const lx = CH.cx+CH.r*Math.cos(a0-0.02), ly = CH.cy+CH.r*Math.sin(a0-0.02);
+  const rx = CH.cx+CH.r*Math.cos(a1+0.02), ry = CH.cy+CH.r*Math.sin(a1+0.02);
+  el("path",{d:`M${rx} ${ry} c-10 -4 -18 -2 -22 6 c-4 9 2 18 11 17 c7 -1 10 -7 9 -12`,fill:"none",stroke:metal,"stroke-width":3},chainG);
+  el("circle",{cx:lx,cy:ly,r:4.5,fill:"none",stroke:metal,"stroke-width":1.8},chainG);
+  // extender hangs from the left ring toward the centre
+  const extLinks = 9; let ex=lx, ey=ly;
+  for (let k=1;k<=extLinks;k++){ ex = lx + (CH.cx-12-lx)*k/extLinks*0.5; ey = ly + k*7.2;
+    el("ellipse",{cx:ex,cy:ey,rx:k%2?2:3.2,ry:k%2?3.4:2,fill:"none",stroke:metal,"stroke-width":1.3},chainG); }
+  extPos = {x:ex, y:ey+3};
+  }
+  const metalOrCord = rope ? shade(rc,-0.08) : metal;
+  const hangL = el("g",{},stage);
+  // slots
+  slotPos = [];
+  const n = design.chain.slots.length;
+  for (let k=0;k<n;k++){
+    const fp = rope && design.chain.pos && design.chain.pos[k];
+    const a = fp!=null && fp>=a0 && fp<=a1 ? fp : a0 + (a1-a0)*(k+0.5)/n; // on a cord the owner can slide each tie point freely
+    const x = CH.cx+CH.r*Math.cos(a), y = CH.cy+CH.r*Math.sin(a);
+    slotPos.push({x,y,ang:a});
+    const isSel = sel && sel.zone==="s"+k && sel.i==null;
+    el("circle",{cx:x,cy:y,r:11,fill:"rgba(0,0,0,0)",class:"slot","data-z":"s"+k,style:"cursor:pointer"},stage); // bigger tap target, the whole circle counts
+    el("circle",{cx:x,cy:y,r:isSel?7:4.2,fill:isSel?"rgba(208,80,138,.15)":"rgba(0,0,0,0)",stroke:isSel?"#d0508a":metal,"stroke-width":isSel?2:1.4,class:"slot","data-z":"s"+k,style:"cursor:pointer"},stage);
+  }
+  chainArc = {a0, a1};
+  const fan = (cnt, j) => (j-(cnt-1)/2)*24;
+  const tiedL = el("g",{},stage);
+  design.chain.slots.forEach((arr,k)=>{
+    const p = slotPos[k];
+    if (rope){ // tied straight onto the cord: beads sit on it, stacked biggest first so a small seed bead ends up on top; charms tied beside
+      const list = arr.map((id,j)=>({b:beadById(id),j})).filter(o=>o.b);
+      const knots = list.filter(o=>o.b.knot);
+      const flat = list.filter(o=>!o.b.hang && !o.b.knot).sort((a,c)=>Math.max(c.b.along,c.b.across)-Math.max(a.b.along,a.b.across));
+      const hung = list.filter(o=>o.b.hang);
+      // a charm marked left/right lies along the cord to that side of the cluster, otherwise they fan outward
+      const R0 = flat.length ? Math.max(...flat.map(o=>Math.max(o.b.along,o.b.across)))*s*0.42 : 0;
+      hung.forEach((o,n)=>{ const sd=tokenSide(arr[o.j]);
+        if (!sd) return hangAt(hangL, defs, o.b, p.x, p.y, p.ang*180/Math.PI + fan(hung.length,n)*1.6, s, shade(rc,-0.08), "s"+k, o.j);
+        // left = points into the ring, right = points out; tied just under the edge of the cluster so it peeks out from behind
+        const ux=Math.cos(p.ang), uy=Math.sin(p.ang), d=sd*R0*0.3; // leaf base tucked under the middle of the flower so it grows out from under the petals
+        hangAt(hangL, defs, o.b, p.x+ux*d, p.y+uy*d, p.ang*180/Math.PI + (sd<0 ? 180 : 0), s, shade(rc,-0.08), "s"+k, o.j, true); });
+      flat.forEach((o,n)=>inlineAt(tiedL, defs, o.b, p.x, p.y, p.ang*180/Math.PI + n*17, s, "s"+k, o.j));
+      if (list.length > knots.length) cordPiece("ellipse",{cx:p.x,cy:p.y,rx:2.2,ry:2,fill:rc},hangL,hangL);
+      // extra knots sit on the cord either side of the cluster (they hold it in place), or in a row when the point has no beads
+      const R = flat.length ? Math.max(...flat.map(o=>Math.max(o.b.along,o.b.across)))*s/2 : 0, kw = KNOT.across*s*1.25;
+      knots.forEach((o,n)=>{ const d = flat.length ? (n%2?1:-1)*(R + kw*(0.55+Math.floor(n/2))) : (n-(knots.length-1)/2)*kw;
+        const t = p.ang + d/CH.r; knotAt(tiedL, CH.cx+CH.r*Math.cos(t), CH.cy+CH.r*Math.sin(t), s, rc, "s"+k, o.j, t*180/Math.PI+180); });
+      return;
+    }
+    arr.forEach((id,j)=>{ const b=beadById(id); if(!b) return;
+      hangAt(hangL, defs, b, p.x, p.y, p.ang*180/Math.PI + fan(arr.length,j), s, metalOrCord, "s"+k, j); });
+  });
+  const isExtSel = sel && sel.zone==="ext" && sel.i==null;
+  el("circle",{cx:extPos.x,cy:extPos.y,r:10,fill:"rgba(0,0,0,0)",class:"slot","data-z":"ext",style:"cursor:pointer"},stage);
+  el("circle",{cx:extPos.x,cy:extPos.y,r:isExtSel?7:3.6,fill:isExtSel?"rgba(208,80,138,.15)":"rgba(0,0,0,0)",stroke:isExtSel?"#d0508a":metal,"stroke-width":isExtSel?2:1.4,class:"slot","data-z":"ext",style:"cursor:pointer"},stage);
+  design.chain.ext.forEach((id,j)=>{ const b=beadById(id); if(!b) return; hangAt(hangL, defs, b, extPos.x, extPos.y, 90 + fan(design.chain.ext.length,j)*0.7, s, metalOrCord, "ext", j); });
+  if (!allIds().length) centreText(CH.cx, CH.cy+20, "เริ่มเลือกชาร์ม", "แตะชาร์มด้านขวา ระบบจะกระจายรอบโซ่ให้", 20);
+}
+
+function renderStage(){
+  gid = 0; hits = []; stage.textContent = "";
+  if (design.product==="strung") renderStrung();
+  else if (design.product==="strap") renderStrap();
+  else renderChain();
+  const base = stage.getAttribute("viewBox");
+  if (base !== zoomBase){ zoomBase = base; Z.k = 1; Z.fx = 0.5; Z.fy = 0.5; }
+  applyZoom();
+}
+/* ---------- zoom & pan on the preview ---------- */
+let zoomBase = null; const Z = {k:1, fx:0.5, fy:0.5}, ZMAX = 5;
+function baseBox(){ const [x,y,w,h] = (zoomBase||"0 0 400 400").split(/\s+/).map(Number); return {x,y,w,h}; }
+function applyZoom(){
+  const b = baseBox(); Z.k = Math.min(ZMAX, Math.max(1, Z.k));
+  const w = b.w/Z.k, h = b.h/Z.k;
+  let x = b.x + Z.fx*b.w - w/2, y = b.y + Z.fy*b.h - h/2;
+  x = Math.min(Math.max(x, b.x), b.x+b.w-w); y = Math.min(Math.max(y, b.y), b.y+b.h-h);
+  Z.fx = (x + w/2 - b.x)/b.w; Z.fy = (y + h/2 - b.y)/b.h;
+  stage.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+  $("z-lbl").textContent = Math.round(Z.k*100) + "%";
+  $("z-out").disabled = Z.k <= 1.001; $("z-in").disabled = Z.k >= ZMAX - 0.001;
+  $("z-reset").hidden = Z.k <= 1.001;
+  $("stage-wrap").classList.toggle("zoomed", Z.k > 1.001);
+}
+// zoom to k keeping the point under (clientX, clientY) fixed; no point = keep centre
+function zoomTo(k, clientX, clientY){
+  const b = baseBox(), r = stage.getBoundingClientRect(), vb = stage.viewBox.baseVal;
+  k = Math.min(ZMAX, Math.max(1, k));
+  const sx = clientX==null ? 0.5 : (clientX - r.left)/r.width, sy = clientY==null ? 0.5 : (clientY - r.top)/r.height;
+  const px = vb.x + sx*vb.width, py = vb.y + sy*vb.height;
+  const w = b.w/k, h = b.h/k;
+  Z.k = k; Z.fx = (px - sx*w + w/2 - b.x)/b.w; Z.fy = (py - sy*h + h/2 - b.y)/b.h;
+  applyZoom();
+}
+
+function renderMeter(){
+  const ids = allIds();
+  if (design.product==="strung"){
+    const total = cordLen(ids) + claspMM(claspPair()), target = targetMM(), diff = target-total;
+    let pill;
+    if (Math.abs(diff) <= 2) pill = `<span class="pill ok">พอดีรอบข้อมือ</span>`;
+    else if (diff > 0){ const bs=ids.map(beadById).filter(b=>!b.hang); const avg = bs.length ? bs.reduce((s,b)=>s+b.along,0)/bs.length : 8;
+      pill = `<span class="pill short">ขาดอีก ${fmt(diff/10)} ซม. (~${Math.ceil(diff/avg)} เม็ด)</span>`; }
+    else pill = `<span class="pill over">ยาวเกิน ${fmt(-diff/10)} ซม.</span>`;
+    $("meter").innerHTML = `<span>ความยาวลูกปัด${claspPair()?"รวมตะขอ":""} <b>${fmt(total/10)}</b> ซม. · เป้าหมาย <b>${fmt(target/10)}</b> ซม.</span>${pill}`;
+  } else if (design.product==="strap"){
+    const z=design.strap;
+    const m = strandLen(z.main), t = Math.max(strandLen(z.left), strandLen(z.right), 25) + TAIL_LEAD_MM;
+    $("meter").innerHTML = `<span>ความยาวรวมโดยประมาณ <b>${fmt((STRAP_LOOP_MM/2+m+t)/10)}</b> ซม.</span><span class="pill short">ห่วง ${STRAP_LOOP_MM/20} · สายหลัก ${fmt(m/10)} · หาง ${fmt(t/10)} ซม.</span>`;
+  } else {
+    const used = design.chain.slots.filter(a=>a.length).length;
+    $("meter").innerHTML = isRope()
+      ? `<span>สายเชือกยาว <b>${fmt(targetMM()/10)}</b> ซม. ${claspPair()?"ปิดด้วยตะขอ T":"ผูกปรับขนาดได้"}</span><span class="pill short">${ids.filter(t=>baseId(t)!==KNOT_ID).length} ชิ้น${ids.some(t=>baseId(t)===KNOT_ID)?` · ปม ${ids.filter(t=>baseId(t)===KNOT_ID).length}`:""} · ใช้ ${used}/${design.chain.slots.length} จุดมัด</span>`
+      : `<span>โซ่ยาว <b>${fmt(targetMM()/10)}</b> ซม. ${claspPair()?"ปิดด้วยตะขอ T":"+ สายต่อ 5 ซม."}</span><span class="pill short">ชาร์ม ${ids.length} ชิ้น · ใช้ ${used}/${design.chain.slots.length} จุดห้อย</span>`;
+  }
+}
+
+function zoneLabel(z){
+  if (design.product==="strung") return "";
+  if (design.product==="strap") return {main:"สายหลัก",left:"หางซ้าย",right:"หางขวา"}[z];
+  return z==="ext" ? "ปลายสายต่อ" : `จุดห้อยที่ ${+z.slice(1)+1}`;
+}
+function renderControls(){
+  const p = design.product;
+  document.querySelectorAll(".prod").forEach(b=>b.setAttribute("aria-pressed", b.dataset.p===p));
+  $("wrist-f").hidden = $("ease-f").hidden = $("size-hint").hidden = p==="strap";
+  $("fill").hidden = p!=="strung"; $("reverse").hidden = p==="chain";
+  const cs = $("cord"); cs.textContent="";
+  PRODUCTS[p].cords.forEach(([v,l])=>{ const o=document.createElement("option"); o.value=v; o.textContent=l; cs.appendChild(o); });
+  cs.value = cordColor();
+  $("how").textContent = p==="strung" ? "แตะชิ้นในวงเพื่อเลือก ลากไปตามวงเพื่อย้ายตำแหน่ง ชาร์มแบบห้อยจะห้อยออกด้านนอก"
+    : p==="strap" ? "เลือกว่าจะเพิ่มลงสายหลักหรือหางซ้าย/ขวา แตะชิ้นเพื่อเลือก ลากไปวางตำแหน่งใหม่ได้ (บน = ใกล้ห่วง)"
+    : isRope() ? "ลากลูกปัดหรือจุดกลมว่างไปตามเชือกเพื่อเลื่อนไปวางตรงไหนก็ได้ กด \"จัดระยะให้เท่ากัน\" ให้กลุ่มดอกห่างเท่ากันทั้งวง ลากไปทับจุดอื่นเพื่อย้ายเข้ากลุ่มนั้น เลือกใบไม้แล้วกด \"สลับห้อยซ้าย/ขวา\" ซ้าย = ชี้เข้าในวง ขวา = ชี้ออกนอกวง"
+    : "แตะชาร์มเพื่อเพิ่ม ระบบจะกระจายรอบโซ่ให้ แตะจุดวงกลมบนโซ่เพื่อเลือกจุดห้อยเอง หรือลากชาร์มไปจุดอื่น";
+  const zs = $("zones");
+  if (p==="chain" && isRope()){
+    zs.hidden=false; zs.textContent="";
+    const k=document.createElement("button"); k.className="btn"; k.textContent="＋ เพิ่มปมเชือก";
+    k.onclick=()=>addItem(KNOT_ID); zs.appendChild(k);
+    if (design.chain.slots.filter(a=>a.length).length>1 || (design.chain.pos && Object.keys(design.chain.pos).length)){ const r=document.createElement("button"); r.className="btn ghost"; r.textContent="จัดระยะให้เท่ากัน"; r.style.marginLeft="6px";
+      r.onclick=()=>{ pushHistory(); spreadRope(); commit(); }; zs.appendChild(r); }
+    const nl=document.createElement("label"); nl.style.cssText="margin-left:8px;display:inline-flex;align-items:center;gap:4px;font-size:13px";
+    nl.textContent="จุดมัด"; const ni=document.createElement("input"); ni.type="number"; ni.min=3; ni.max=60; ni.value=design.chain.slots.length; ni.id="rope-n"; ni.style.width="56px";
+    ni.onchange=()=>{ const v=Math.round(+ni.value); if (!(v>=3 && v<=60)){ ni.value=design.chain.slots.length; return; }
+      if (v===design.chain.slots.length) return; pushHistory(); spreadRope(v); design.chain.nSlots=v; commit(); };
+    nl.appendChild(ni); nl.append("จุด"); zs.appendChild(nl);
+    const t=document.createElement("span"); t.className="hint"; t.style.margin="0 0 0 8px"; t.textContent=sel?`ปมจะไปที่${zoneLabel(sel.zone)} ขนาบข้างลูกปัด`:"แตะจุดบนเชือกก่อน ปมจะขนาบข้างลูกปัดจุดนั้น"; zs.appendChild(t);
+  } else if (p==="strap"){
+    zs.hidden=false; zs.textContent="เพิ่มไปที่:";
+    for (const [z,l] of [["main","สายหลัก"],["left","หางซ้าย"],["right","หางขวา"]]){
+      const c=document.createElement("button"); c.className="chip"; c.textContent=l; c.setAttribute("aria-pressed", strapZone===z);
+      c.onclick=()=>{ strapZone=z; sel=null; swapMode=false; renderDesign(); }; zs.appendChild(c);
+    }
+    const k=document.createElement("button"); k.className="btn"; k.textContent="＋ เพิ่มปมเชือก"; k.style.marginLeft="6px";
+    k.onclick=()=>addItem(KNOT_ID); zs.appendChild(k);
+  } else zs.hidden=true;
+}
+
+function renderSelbar(){
+  const bar = $("selbar");
+  const hasItem = sel && sel.i!=null && zoneArr(sel.zone) && zoneArr(sel.zone)[sel.i];
+  if (!hasItem){ swapMode=false; bar.hidden=true; if (sel && sel.i!=null) sel=null; }
+  else {
+    bar.hidden=false;
+    const b = beadById(zoneArr(sel.zone)[sel.i]);
+    const where = design.product==="strung" ? `ชิ้นที่ ${sel.i+1}` : `${zoneLabel(sel.zone)}`;
+    $("sel-label").textContent = `${where}: ${b.name}`;
+    $("sel-swap").classList.toggle("primary", swapMode);
+    const p=design.product;
+    $("sel-left").textContent = p==="strap" ? "▲ ขึ้น" : p==="chain" ? "◀ จุดก่อนหน้า" : "◀ เลื่อน";
+    $("sel-right").textContent = p==="strap" ? "ลง ▼" : p==="chain" ? "จุดถัดไป ▶" : "เลื่อน ▶";
+    $("sel-left").hidden = $("sel-right").hidden = sel.zone==="ext";
+    $("sel-flip").hidden = !((p==="strap" || (p==="chain" && isRope() && sel.zone!=="ext")) && b.hang);
+    const prevB = sel.i>0 ? beadById(zoneArr(sel.zone)[sel.i-1]) : null, curT = zoneArr(sel.zone)[sel.i];
+    $("sel-nest").hidden = !(p==="strap" && !b.hang && !b.knot && isCup(prevB));
+    const prevT = sel.i>0 ? zoneArr(sel.zone)[sel.i-1] : null;
+    $("sel-pair").hidden = !(p==="strap" && plainBead(b) && plainBead(prevB) && !isNested(prevT) && !isPair(prevT) && !isCup(prevB) || isPair(curT));
+    $("sel-pair").textContent = isPair(curT) ? "รวมกลับเป็นเส้นเดียว" : "แยกเส้นคู่กับเม็ดบน";
+    $("sel-nest").textContent = isNested(curT) ? "เอาออกจากดอก" : `ซ้อนเข้าใน${prevB ? prevB.name : "ดอก"}`;
+    $("sel-swap").hidden = !!b.knot;
+  }
+  let note;
+  if (swapMode) note = "แตะชิ้นด้านล่างเพื่อเปลี่ยนชิ้นที่เลือก";
+  else if (design.product==="chain"){
+    note = isRope() ? (sel ? `ชิ้นที่แตะจะมัดซ้อนที่${zoneLabel(sel.zone)}` : "แตะเพื่อมัดลงจุดที่ว่างที่สุด · แตะจุดบนเชือกก่อนแล้วเลือกหลายชิ้นจะซ้อนกันเป็นช่อ")
+      : sel ? `ชิ้นที่แตะจะห้อยที่${zoneLabel(sel.zone)}` : "แตะเพื่อห้อยในจุดที่ว่างที่สุด";
+  } else if (design.product==="strap"){
+    note = hasItem ? `ชิ้นที่แตะจะต่อใต้ชิ้นที่เลือกใน${zoneLabel(sel.zone)}` : `ชิ้นที่แตะจะต่อท้าย${zoneLabel(strapZone)}`;
+  } else note = hasItem ? `ชิ้นที่แตะจะต่อหลังชิ้นที่ ${sel.i+1}` : "แตะเพื่อร้อยต่อท้าย";
+  $("mode-note").textContent = note;
+}
+
+function renderDrawer(){
+  const d = $("drawer"); d.textContent="";
+  const q = $("q-design").value;
+  const items = catalog.beads.filter(b=> (filter==="all" || (filter==="hang") === !!b.hang) && nameMatch(b,q));
+  if (!items.length){ d.innerHTML = q.trim() ? `<p class="hint">ไม่พบชื่อที่ค้นหา</p>` : `<p class="hint">ยังไม่มีสินค้าในหมวดนี้</p>`; return; }
+  items.forEach(b=>{
+    const btn = document.createElement("button"); btn.className="bead-card"; btn.type="button";
+    btn.appendChild(beadIcon(b));
+    const nm=document.createElement("span"); nm.className="nm"; nm.textContent=b.name; btn.appendChild(nm);
+    const mm=document.createElement("span"); mm.className="mm"; mm.textContent=`${fmt(b.across)}×${fmt(b.along)} มม.${b.price?` · ฿${b.price}`:""}`; btn.appendChild(mm);
+    if (b.sample){ const t=document.createElement("span"); t.className="tag"; t.textContent="ตัวอย่าง"; btn.appendChild(t); }
+    if (isToggle(b)){ const t=document.createElement("span"); t.className="tag l"; t.textContent=claspIds().includes(b.id)?"ตะขอ T ✓":"ตะขอ T"; btn.appendChild(t); }
+    else if (b.hang){ const t=document.createElement("span"); t.className="tag l"; t.textContent="ห้อย"; btn.appendChild(t); }
+    const left = stockLeft(b);
+    if (left!=null && left<=0){ btn.classList.add("out"); btn.setAttribute("aria-disabled","true"); const t=document.createElement("span"); t.className="tag stock zero"; t.textContent="หมด"; btn.appendChild(t); }
+    else if (left!=null && left<=10){ const t=document.createElement("span"); t.className="tag stock"; t.textContent=`เหลือ ${left} ชิ้น`; btn.appendChild(t); }
+    btn.addEventListener("click",()=>{ if (btn.dataset.dragged){ delete btn.dataset.dragged; return; } addItem(b.id); });
+    cardDrag(btn, b);
+    d.appendChild(btn);
+  });
+}
+
+/* ---------- drag a card from the bead list straight onto the piece ---------- */
+let cardDragState = null;
+function stagePoint(cx, cy){ const r=stage.getBoundingClientRect(), vb=stage.viewBox.baseVal;
+  if (cx<r.left||cx>r.right||cy<r.top||cy>r.bottom) return null;
+  return {x:vb.x+(cx-r.left)*vb.width/r.width, y:vb.y+(cy-r.top)*vb.height/r.height}; }
+function dropNewAt(id, q){
+  if (isToggle(beadById(id))) return setClasp(id);
+  if (stockBlocked(id)) return;
+  const b = beadById(id);
+  if (design.product==="strap" && strapGeo && plainBead(b)){ // onto a strung bell/tulip: goes inside
+    const k=strapGeo.s, h=hits.find(h=>{ const c=beadById(zoneArr(h.zone)[h.i]); return isCup(c) && Math.abs(q.x-h.x)<c.across*k*0.55 && Math.abs(q.y-h.y)<c.along*k*0.55; });
+    if (h){ pushHistory(); const to=zoneArr(h.zone); if (to[h.i+1] && isNested(to[h.i+1])) to[h.i+1]=baseId(to[h.i+1]);
+      to.splice(h.i+1,0,id+"@in"); sel=null; commit(); return; }
+  }
+  const t = dropTarget(q.x, q.y); if (!t.zone) return;
+  pushHistory(); const to=zoneArr(t.zone); to.splice(Math.min(t.index,to.length),0,id);
+  if (design.product==="strap") strapZone=t.zone;
+  sel=null; swapMode=false; commit();
+}
+function cardDrag(btn, b){
+  let st=null;
+  const begin=(e)=>{ st.on=true; btn.dataset.dragged="1";
+    const g=btn.querySelector("svg").cloneNode(true); g.style.cssText="position:fixed;width:56px;height:56px;pointer-events:none;z-index:50;transform:translate(-50%,-50%) scale(1.15);filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))";
+    document.body.appendChild(g); st.ghost=g; move(e); };
+  const move=(e)=>{ if(!st||!st.on) return; st.ghost.style.left=e.clientX+"px"; st.ghost.style.top=e.clientY+"px";
+    $("stage-wrap").classList.toggle("drop-on", !!stagePoint(e.clientX,e.clientY)); };
+  const end=(e)=>{ if(!st) return; clearTimeout(st.t);
+    if (st.on){ st.ghost.remove(); $("stage-wrap").classList.remove("drop-on"); const q=stagePoint(e.clientX,e.clientY); if (q) dropNewAt(b.id,q);
+      setTimeout(()=>{ delete btn.dataset.dragged; }, 50); }
+    st=null; };
+  btn.addEventListener("pointerdown",(e)=>{ if (e.button>0 || btn.classList.contains("out")) return;
+    st={x:e.clientX,y:e.clientY,on:false,touch:e.pointerType!=="mouse",id:e.pointerId};
+    if (st.touch) st.t=setTimeout(()=>{ if(st && !st.on){ btn.setPointerCapture(st.id); begin({clientX:st.x,clientY:st.y}); } }, 280); // long-press on touch
+  });
+  btn.addEventListener("pointermove",(e)=>{ if(!st) return;
+    if (!st.on){ const d=Math.hypot(e.clientX-st.x,e.clientY-st.y);
+      if (st.touch){ if (d>10){ clearTimeout(st.t); st=null; } return; } // finger moved first: it's a scroll
+      if (d>6){ btn.setPointerCapture(e.pointerId); begin(e); } return; }
+    move(e); });
+  btn.addEventListener("pointerup",end);
+  btn.addEventListener("pointercancel",()=>{ if(st){ clearTimeout(st.t); if(st.ghost) st.ghost.remove(); $("stage-wrap").classList.remove("drop-on"); } st=null; });
+  btn.addEventListener("touchmove",(e)=>{ if (st && st.on) e.preventDefault(); },{passive:false});
+  btn.addEventListener("contextmenu",(e)=>{ if (st) e.preventDefault(); });
+}
+function priceRows(){
+  const ids = allIds().filter(t=>{ const b=beadById(t); return b && !b.knot; }).map(baseId).concat(claspIds());
+  const counts = new Map(); ids.forEach(id=>counts.set(id,(counts.get(id)||0)+1));
+  let price=0; const rows=[];
+  counts.forEach((n,id)=>{ const b=beadById(id); const p=(b.price||0)*n; price+=p; rows.push({b,n,p}); });
+  return {rows, price, count:ids.length};
+}
+function renderSummary(){
+  const {rows, price, count} = priceRows();
+  if (!count){ $("summary").innerHTML = `<p class="hint">ยังไม่มีชิ้นใดในงานนี้</p>`; return; }
+  let h = rows.map(({b,n,p})=>`<tr><td><span class="dot" style="background:${esc(b.color||"#ccc")}"></span>${esc(b.name)} <span class="hint">${fmt(b.across)}×${fmt(b.along)} มม.</span></td><td class="n">× ${n}</td><td class="n">${baht(p)}</td></tr>`).join("");
+  h += `<tr class="tot"><td>${esc(PRODUCTS[design.product].name)} · ${count} ชิ้น</td><td></td><td class="n">${baht(price)}</td></tr>`;
+  $("summary").innerHTML = `<table class="sum">${h}</table>`;
+}
+function summaryText(){
+  const {rows, price, count} = priceRows(); if(!count) return "";
+  const nm = (ids)=> ids.map(beadById).filter(Boolean).map(b=>b.name).join(", ") || "-";
+  const cordName = (PRODUCTS[design.product].cords.find(c=>c[0]===cordColor())||[,""])[1];
+  const L = [`แบบ: ${PRODUCTS[design.product].name}`, `สีสาย: ${cordName}`];
+  if (design.product!=="strap") L.push(`รอบข้อมือ ${design.wrist} ซม. (+เผื่อ ${design.ease} ซม.)`);
+  rows.forEach(({b,n})=>L.push(`- ${b.name} (${b.across}x${b.along} มม.) x ${n}`));
+  { const c=claspPair(); if (c) L.push(`ตะขอปิดปลายสาย: ${[c.ring,c.bar].filter(Boolean).map(b=>b.name).join(" + ")}`); }
+  if (design.product==="strung") L.push(`ลำดับ: ${design.strung.seq.map(beadById).filter(Boolean).map((b,i)=>`${i+1}.${b.name}`).join(", ")}`);
+  else if (design.product==="strap"){
+    const nmS = (ids)=> ids.map(t=>{ const b=beadById(t); if(!b) return null; const sd=b.hang&&tokenSide(t); return b.name + (sd ? (sd<0?" (ห้อยซ้าย)":" (ห้อยขวา)") : "") + (isNested(t) ? " (ซ้อนในดอกด้านบน)" : "") + (isPair(t) ? " (แยกเส้นคู่กับเม็ดก่อนหน้า)" : ""); }).filter(Boolean).join(", ") || "-";
+    L.push(`สายหลัก (บนลงล่าง): ${nmS(design.strap.main)}`, `หางซ้าย: ${nmS(design.strap.left)}`, `หางขวา: ${nmS(design.strap.right)}`);
+    const kn = allIds().filter(t=>baseId(t)===KNOT_ID).length; if (kn) L.push(`ปมเชือก ${kn} ปม`);
+  }
+  else { design.chain.slots.forEach((a,k)=>{ if(a.length) L.push(`จุดห้อย ${k+1}: ${nm(a)}`); }); if(design.chain.ext.length) L.push(`ปลายสายต่อ: ${nm(design.chain.ext)}`); }
+  L.push(`รวม ${count} ชิ้น ราคาชิ้นส่วนประมาณ ${price.toLocaleString("th-TH")} บาท`);
+  return L.join("\n");
+}
+
+function renderDesign(){ renderDrawer(); renderControls(); renderStage(); renderMeter(); renderSelbar(); renderSummary(); }
+
+/* ---------- editing actions ---------- */
+const hasStock = (b) => b && b.stock!=null && b.stock!=="" && !isNaN(b.stock);
+function usedCount(id){ return allIds().concat(claspIds()).filter(x=>baseId(x)===id).length; }
+function stockLeft(b){ return hasStock(b) ? Math.max(0, b.stock - usedCount(b.id)) : null; }
+function stockBlocked(id, replacing){
+  const b=beadById(id); if(!hasStock(b)) return false;
+  if (replacing && baseId(replacing)===b.id) return false;
+  if (usedCount(b.id) < b.stock) return false;
+  $("mode-note").textContent = b.stock>0 ? `"${b.name}" มีในร้านแค่ ${b.stock} ชิ้น ใช้ครบแล้ว` : `"${b.name}" หมดสต็อก`;
+  return true;
+}
+function setClasp(id){
+  const h = claspHome();
+  if (!h){ $("mode-note").textContent = "ตะขอ T ใช้ปิดปลายสายของสร้อยข้อมือ ส่วนสายห้อยมือถือใช้ห่วงผูกอยู่แล้ว"; return; }
+  const on = claspIds().includes(id);
+  if (!on && stockBlocked(id)) return;
+  pushHistory(); if (on) delete h.clasp; else h.clasp = id; sel=null; swapMode=false; commit();
+}
+function addItem(id){
+  if (isToggle(beadById(id))) return setClasp(id);
+  const replacing = (swapMode && sel && sel.i!=null) ? zoneArr(sel.zone)[sel.i] : null;
+  if (stockBlocked(id, replacing)) return;
+  pushHistory();
+  const p = design.product;
+  if (swapMode && sel && sel.i!=null){ zoneArr(sel.zone)[sel.i]=id; swapMode=false; commit(); return; }
+  if (p==="strung"){
+    const a=design.strung.seq;
+    if (sel && sel.i!=null){ a.splice(sel.i+1,0,id); sel.i++; } else a.push(id);
+  } else if (p==="strap"){
+    if (sel && sel.i!=null){ const a=zoneArr(sel.zone); a.splice(sel.i+1,0,id); sel.i++; }
+    else design.strap[strapZone].push(id);
+  } else {
+    ensureChainSlots();
+    let z;
+    if (sel) z = sel.zone;
+    else { // emptiest slot, spreading evenly from the bottom outward
+      const sl=design.chain.slots, n=sl.length; let best=0, bestScore=Infinity;
+      const order=[...Array(n).keys()].sort((a,b)=>Math.abs(a-(n-1)/2)-Math.abs(b-(n-1)/2));
+      order.forEach(k=>{ const sc=sl[k].length*100 + (sl[k-1]?sl[k-1].length:0)+(sl[k+1]?sl[k+1].length:0); if(sc<bestScore){bestScore=sc;best=k;} });
+      z = "s"+best;
+    }
+    zoneArr(z).push(id);
+  }
+  commit();
+}
+function moveSel(dir){
+  if (!sel || sel.i==null) return;
+  const p=design.product, a=zoneArr(sel.zone);
+  pushHistory();
+  if (p==="chain"){
+    if (sel.zone==="ext") return;
+    const n=design.chain.slots.length, k=+sel.zone.slice(1), k2=(k+dir+n)%n;
+    const [id]=a.splice(sel.i,1); design.chain.slots[k2].push(id); sel={zone:"s"+k2,i:design.chain.slots[k2].length-1};
+  } else {
+    const n=a.length; if(n<2) return;
+    let j=sel.i+dir;
+    if (p==="strung") j=(j+n)%n; else if (j<0||j>=n) return;
+    [a[sel.i],a[j]]=[a[j],a[sel.i]]; sel.i=j;
+  }
+  commit();
+}
+$("sel-left").onclick=()=>moveSel(-1);
+$("sel-right").onclick=()=>moveSel(1);
+$("sel-swap").onclick=()=>{ swapMode=!swapMode; renderSelbar(); };
+$("sel-pair").onclick=()=>{ if(!sel||sel.i==null) return; const a=zoneArr(sel.zone), t=a[sel.i]; pushHistory(); a[sel.i] = isPair(t) ? baseId(t) : baseId(t)+"@pair"; commit(); };
+$("sel-nest").onclick=()=>{ if(!sel||sel.i==null) return; const a=zoneArr(sel.zone), t=a[sel.i]; pushHistory(); a[sel.i] = isNested(t) ? baseId(t) : baseId(t)+"@in"; commit(); };
+$("sel-flip").onclick=()=>{ if(!sel||sel.i==null) return; const a=zoneArr(sel.zone), t=a[sel.i], b=beadById(t); if(!b||!b.hang) return;
+  const nh = a.slice(0,sel.i).filter(x=>{ const y=beadById(x); return y && y.hang && !y.knot; }).length;
+  const cur = design.product==="chain" ? (tokenSide(t)||1) : charmSide(t, sel.zone, nh); pushHistory(); a[sel.i] = baseId(t) + (cur<0 ? "@R" : "@L"); commit(); };
+$("sel-dup").onclick=()=>{ if(!sel||sel.i==null) return; if(stockBlocked(zoneArr(sel.zone)[sel.i])) return; pushHistory(); const a=zoneArr(sel.zone); a.splice(sel.i+1,0,a[sel.i]); sel.i++; commit(); };
+$("sel-del").onclick=()=>{ if(!sel||sel.i==null) return; pushHistory(); const a=zoneArr(sel.zone); a.splice(sel.i,1);
+  if (design.product==="chain") sel={zone:sel.zone,i:null}; else sel = a.length ? {zone:sel.zone,i:Math.min(sel.i,a.length-1)} : null; commit(); };
+$("sel-none").onclick=()=>{ sel=null; swapMode=false; renderDesign(); };
+// keyboard: Backspace/Delete removes the selected piece (or the last one added), Ctrl/Cmd+Z undoes, Esc deselects
+document.addEventListener("keydown",(e)=>{
+  if ($("view-design").hidden) return;
+  const t=e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if ((e.ctrlKey||e.metaKey) && !e.shiftKey && e.key.toLowerCase()==="z"){ e.preventDefault(); if(!$("undo").disabled) $("undo").click(); return; }
+  if (e.key==="Escape"){ if(sel){ sel=null; swapMode=false; renderDesign(); } return; }
+  if (e.key!=="Backspace" && e.key!=="Delete") return;
+  e.preventDefault();
+  if (sel && sel.i!=null){ const a=zoneArr(sel.zone); if(!a || a[sel.i]==null) return; pushHistory(); a.splice(sel.i,1);
+    if (design.product==="chain") sel={zone:sel.zone,i:null};
+    else sel = a.length ? {zone:sel.zone,i:e.key==="Backspace" ? Math.max(0,sel.i-1) : Math.min(sel.i,a.length-1)} : null;
+    commit(); return; }
+  const a = design.product==="strung" ? design.strung.seq : design.product==="strap" ? design.strap[strapZone] : (sel && sel.zone ? zoneArr(sel.zone) : null);
+  if (a && a.length){ pushHistory(); a.pop(); commit(); }
+});
+$("undo").onclick=()=>{
+  const h=history.pop();
+  if (h){ design.product=h.p; design[h.p]=JSON.parse(h.s); sel=null; swapMode=false; commit(); }
+  $("undo").disabled=!history.length;
+};
+$("clear").onclick=()=>{ if(!allIds().length) return; pushHistory();
+  if(design.product==="strung") design.strung.seq=[]; else if(design.product==="strap") design.strap={main:[],left:[],right:[]}; else design.chain={slots:[],ext:[]};
+  sel=null; commit(); };
+$("reverse").onclick=()=>{ pushHistory();
+  if(design.product==="strung") design.strung.seq.reverse(); else { const z=design.strap; z.main.reverse(); [z.left,z.right]=[z.right,z.left]; }
+  sel=null; commit(); };
+$("fill").onclick=()=>{
+  const pat = design.strung.seq.slice(); if(!pat.length) return;
+  const target = targetMM(); let total = cordLen(pat); let i=0, guard=0; const add=[];
+  while (guard++<500){ const b=beadById(pat[i%pat.length]); if(total + space(b) > target + 1) break; add.push(b.id); total+=space(b); i++; }
+  if(!add.length) return; pushHistory(); design.strung.seq.push(...add); commit();
+};
+["wrist","ease"].forEach(k=>{ const inp=$(k); inp.value=design[k]; inp.addEventListener("input",()=>{ design[k]=parseFloat(inp.value)||0; commit(); }); });
+$("cord").addEventListener("change",()=>{ design.cord[design.product]=$("cord").value; commit(); });
+document.querySelectorAll(".prod").forEach(b=>b.addEventListener("click",()=>{ design.product=b.dataset.p; sel=null; swapMode=false; seedStarter(); commit(); }));
+$("q-design").addEventListener("input",()=>renderDrawer());
+$("q-owner").addEventListener("input",()=>renderOwnerList());
+document.querySelectorAll("#filter .chip").forEach(c=>c.addEventListener("click",()=>{ filter=c.dataset.f;
+  document.querySelectorAll("#filter .chip").forEach(x=>x.setAttribute("aria-pressed",x===c)); renderDrawer(); }));
+
+$("copy").onclick=()=>{
+  const txt = summaryText(); const msg=$("copy-msg");
+  if(!txt){ msg.textContent="ยังไม่มีรายการให้คัดลอก"; return; }
+  const done=()=>{ msg.textContent="คัดลอกแล้ว วางในแชทของร้านได้เลย"; };
+  const fallback=()=>{ const a=$("copy-area"); a.value=txt; a.select(); try{ document.execCommand("copy"); done(); }catch(e){ msg.textContent="คัดลอกไม่ได้ในเบราว์เซอร์นี้"; } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+};
+
+/* ---------- drag on stage ---------- */
+function dropTarget(x,y){
+  const p=design.product;
+  if (p==="strung"){
+    let a=Math.atan2(y-RING.cy,x-RING.cx)+Math.PI/2; if(a<0) a+=2*Math.PI;
+    const mm=a/(2*Math.PI)*ringL; let k=0;
+    hits.forEach(h=>{ if(!(drag && h.zone===drag.z && h.i===drag.i) && h.pos<mm) k++; });
+    return {zone:"ring", index:k};
+  }
+  if (p==="strap"){
+    let zone;
+    if (y < strapGeo.ySplit + 10) zone="main"; else zone = x < STRAP.cx ? "left" : "right";
+    let k=0; hits.forEach(h=>{ if(h.zone===zone && !(drag && h.zone===drag.z && h.i===drag.i) && h.y<y) k++; });
+    return {zone, index:k};
+  }
+  // chain: nearest slot or extender
+  let best=null, bd=Infinity;
+  slotPos.forEach((s,k)=>{ const d=Math.hypot(s.x-x,s.y-y); if(d<bd){bd=d;best="s"+k;} });
+  if (extPos && Math.hypot(extPos.x-x,extPos.y-y) < bd) best="ext";
+  // also consider angle when pointer is outside the ring
+  if (best!=="ext"){ let a=Math.atan2(y-CH.cy,x-CH.cx); let bestA=Infinity;
+    slotPos.forEach((s,k)=>{ let d=Math.abs(Math.atan2(Math.sin(a-s.ang),Math.cos(a-s.ang))); if(d<bestA){bestA=d;best="s"+k;} });
+    if (extPos && Math.hypot(extPos.x-x,extPos.y-y) < 40) best="ext"; }
+  return {zone:best, index:Infinity};
+}
+// strap: a bead dropped onto a strung bell/tulip goes inside it
+function nestDrop(z, i, p){
+  const tok = zoneArr(z)[i], b = beadById(tok); if (!b || b.hang || b.knot || !strapGeo) return false;
+  const k = strapGeo.s;
+  const h = hits.find(h=>{ if (h.zone===z && h.i===i) return false; const c=beadById(zoneArr(h.zone)[h.i]);
+    return isCup(c) && Math.abs(p.x-h.x) < c.across*k*0.55 && Math.abs(p.y-h.y) < c.along*k*0.55; });
+  if (!h) return false;
+  pushHistory();
+  const from = zoneArr(z); from.splice(i,1);
+  const to = zoneArr(h.zone); let ci = h.i; if (h.zone===z && i < ci) ci--;
+  if (to[ci+1] && isNested(to[ci+1])) to[ci+1] = baseId(to[ci+1]); // only one bead per flower
+  to.splice(ci+1, 0, baseId(tok)+"@in"); sel = {zone:h.zone, i:ci+1}; strapZone = h.zone;
+  return true;
+}
+let drag=null;
+(function(){
+  const toSvg=(e)=>{ const r=stage.getBoundingClientRect(), vb=stage.viewBox.baseVal; return {x:vb.x+(e.clientX-r.left)*vb.width/r.width, y:vb.y+(e.clientY-r.top)*vb.height/r.height}; };
+  const pts = new Map(); let pan=null, pinch=null;
+  stage.addEventListener("pointerdown",(e)=>{
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if (pts.size===2){ // two fingers: pinch zoom, cancel any bead drag
+      if (drag){ if (drag.g){ drag.g.removeAttribute("transform"); drag.g.style.opacity=""; } drag=null; renderDesign(); }
+      const [a,b2]=[...pts.values()]; pinch={d:Math.hypot(a.x-b2.x,a.y-b2.y)||1, k:Z.k}; pan=null;
+      stage.setPointerCapture(e.pointerId); e.preventDefault(); return;
+    }
+    const t = e.target.closest ? e.target : null; if(!t) return;
+    if (Z.k>1.001 && !t.closest(".item") && !t.closest(".slot")){
+      const vb=stage.viewBox.baseVal, r=stage.getBoundingClientRect();
+      pan={sx:e.clientX, sy:e.clientY, fx:Z.fx, fy:Z.fy, ux:vb.width/r.width/baseBox().w, uy:vb.height/r.height/baseBox().h};
+      stage.setPointerCapture(e.pointerId); e.preventDefault(); return;
+    }
+    const g = t.closest(".item"), slot = t.closest(".slot");
+    if (g){ drag={z:g.dataset.z, i:+g.dataset.i, g, sx:e.clientX, sy:e.clientY, start:toSvg(e), moved:false};
+      stage.setPointerCapture(e.pointerId); e.preventDefault(); }
+    else if (slot && isRope() && slot.dataset.z[0]==="s"){ // an empty tie point on a cord can be slid along it
+      const z=slot.dataset.z; drag={z, i:null, dot:[...stage.querySelectorAll(`.slot[data-z="${z}"]`)], sx:e.clientX, sy:e.clientY, start:toSvg(e), moved:false};
+      stage.setPointerCapture(e.pointerId); e.preventDefault(); }
+    else if (slot){ const z=slot.dataset.z; sel = (sel && sel.zone===z && sel.i==null) ? null : {zone:z,i:null}; swapMode=false; renderDesign(); }
+  });
+  stage.addEventListener("pointermove",(e)=>{
+    if (pts.has(e.pointerId)) pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if (pinch && pts.size>=2){ const [a,b2]=[...pts.values()];
+      zoomTo(pinch.k*Math.hypot(a.x-b2.x,a.y-b2.y)/pinch.d, (a.x+b2.x)/2, (a.y+b2.y)/2); return; }
+    if (pan){ Z.fx = pan.fx - (e.clientX-pan.sx)*pan.ux; Z.fy = pan.fy - (e.clientY-pan.sy)*pan.uy; applyZoom(); return; }
+    if(!drag) return;
+    if(!drag.moved && Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6) return;
+    drag.moved=true; const p=toSvg(e);
+    if (drag.dot){ drag.dot.forEach(c=>c.setAttribute("transform",`translate(${p.x-drag.start.x} ${p.y-drag.start.y})`)); return; }
+    drag.g.setAttribute("transform",`translate(${p.x-drag.start.x} ${p.y-drag.start.y})`);
+    drag.g.style.opacity="0.85"; stage.appendChild(drag.g);
+  });
+  const end=(e)=>{
+    pts.delete(e.pointerId);
+    if (pinch){ if (pts.size<2) pinch=null; return; }
+    if (pan){ pan=null; return; }
+    if(!drag) return;
+    if (drag.dot){ const z=drag.z;
+      if (!drag.moved){ sel = (sel && sel.zone===z && sel.i==null) ? null : {zone:z,i:null}; swapMode=false; drag=null; renderDesign(); return; }
+      const ok=freeMove(z, null, drag.start, toSvg(e)); drag=null; if (ok) commit(); else renderDesign(); return; }
+    if(!drag.moved){ const same = sel && sel.zone===drag.z && sel.i===drag.i; sel = same ? null : {zone:drag.z,i:drag.i}; swapMode=false;
+      if (sel && design.product==="strap") strapZone=sel.zone; drag=null; renderDesign(); return; }
+    const p=toSvg(e);
+    if (design.product==="strap" && nestDrop(drag.z, drag.i, p)){ drag=null; commit(); return; }
+    if (freeMove(drag.z, drag.i, drag.start, p)){ drag=null; commit(); return; }
+    const t=dropTarget(p.x,p.y);
+    if (t.zone){
+      pushHistory();
+      const from=zoneArr(drag.z); let [id]=from.splice(drag.i,1); id = tokenSide(id) ? id : baseId(id);
+      const to=zoneArr(t.zone); let k=Math.min(t.index,to.length);
+      to.splice(k,0,id); sel={zone:t.zone,i:k};
+      if (design.product==="strap") strapZone=t.zone;
+    }
+    drag=null; commit();
+  };
+  stage.addEventListener("pointerup",end);
+  stage.addEventListener("pointercancel",(e)=>{ pts.delete(e.pointerId); pinch=null; pan=null; drag=null; renderDesign(); });
+  // trackpad pinch / ctrl + wheel zooms; a plain wheel still scrolls the page
+  stage.addEventListener("wheel",(e)=>{ if(!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoomTo(Z.k*Math.exp(-e.deltaY*0.01), e.clientX, e.clientY); },{passive:false});
+  stage.addEventListener("dblclick",(e)=>{ if(e.target.closest && e.target.closest(".item")) return; zoomTo(Z.k>1.001 ? 1 : 2.5, e.clientX, e.clientY); });
+  $("z-in").onclick=()=>zoomTo(Z.k*1.5);
+  $("z-out").onclick=()=>zoomTo(Z.k/1.5);
+  $("z-reset").onclick=()=>zoomTo(1);
+})();
+
+/* ---------- starter examples so a new view isn't empty ---------- */
+function seedStarter(){
+  const has=(id)=>!!beadById(id);
+  const pickBy=(pred)=>catalog.beads.filter(pred).map(b=>b.id);
+  const ids=catalog.beads.map(b=>b.id); if(ids.length<3) return;
+  if (design.product==="strung" && !design.strung.seq.length){
+    const r=pickBy(b=>!b.hang&&b.shape==="round"), sp=pickBy(b=>b.shape==="tube");
+    const a=r[0]||ids[0], b=r[1]||ids[1], c=r[2]||a, g=sp[0]||c;
+    design.strung.seq=[a,g,b,g,a,c,a,g,b,g,a,c];
+  }
+  if (design.product==="strap" && !allIds().length){
+    const want=(id,alt)=>has(id)?id:alt;
+    const r=pickBy(b=>!b.hang&&b.shape==="round"), h=pickBy(b=>b.hang), fl=pickBy(b=>!b.hang&&b.shape!=="round"&&b.shape!=="tube");
+    const R1=want("s-lav6",r[0]), R2=want("s-pink8",r[1]||r[0]), F=want("s-flowerp12",fl[0]||r[0]), F2=want("s-flower15",fl[1]||F);
+    const BELL=want("s-bellv10",h[0]), LEAF=want("s-leaf9",h[1]||h[0]);
+    const K=KNOT_ID;
+    design.strap={main:[K,BELL,LEAF,K,R1,R1,K,F,K,R2,LEAF,K,R1,F2,K].filter(Boolean), left:[LEAF,R1,K].filter(Boolean), right:[LEAF,BELL,K].filter(Boolean)};
+  }
+  if (design.product==="chain" && !allIds().length){
+    ensureChainSlots();
+    const pastel=["s-pink8","s-mint8","s-lav6","s-flower15","s-clover12","s-flowerp12"].filter(has);
+    const h=pickBy(b=>b.hang), r=pastel.length?pastel:pickBy(b=>!b.hang);
+    const pool=[...h, ...r]; const n=design.chain.slots.length;
+    for (let k=0;k<n;k++){ design.chain.slots[k]=[pool[(k*2)%pool.length], pool[(k*2+3)%pool.length]].filter(Boolean); if(k%2) design.chain.slots[k].pop(); }
+    const fl=pickBy(b=>b.shape==="flower"); design.chain.ext=[fl[0]||pool[0]];
+  }
+}
+
+/* ---------- owner: crop editor ---------- */
+const crop = $("crop"), cx2 = crop.getContext("2d");
+let variantOf=null, srcImg=null, rot=0, panX=0, panY=0, editingId=null, imgTouched=false, keepImg=true;
+function frameRect(){
+  const a=parseFloat($("f-along").value)||8, c=parseFloat($("f-across").value)||8;
+  const M=380; let w,h; if(c>=a){w=M;h=M*a/c;} else {h=M;w=M*c/a;}
+  return {x:(480-w)/2,y:(480-h)/2,w,h};
+}
+function drawImageTo(ctx){
+  const z=parseFloat($("zoom").value);
+  ctx.save(); ctx.translate(240+panX,240+panY); ctx.rotate(rot*Math.PI/2);
+  const k=480/Math.max(srcImg.width,srcImg.height)*z;
+  ctx.drawImage(srcImg,-srcImg.width*k/2,-srcImg.height*k/2,srcImg.width*k,srcImg.height*k);
+  ctx.restore();
+}
+function framePath(f){
+  const shape=$("f-shape").value, p=new Path2D();
+  if (shape==="tube" && !formPts) p.roundRect(f.x,f.y,f.w,f.h,Math.min(f.w,f.h)*0.28);
+  else if (formShapeD()){ const m=new DOMMatrix().translate(240,240).scale(f.w,f.h); p.addPath(new Path2D(formShapeD()),m); }
+  else p.ellipse(240,240,f.w/2,f.h/2,0,0,Math.PI*2);
+  return p;
+}
+// render the framed region (scaled to fit OUT px) — with background removed for "free"
+function renderFrame(OUT, bgWhite){
+  const f=frameRect(), k=OUT/Math.max(f.w,f.h);
+  const W=Math.max(1,Math.round(f.w*k)), H=Math.max(1,Math.round(f.h*k));
+  const c=document.createElement("canvas"); c.width=W; c.height=H; const ctx=c.getContext("2d",{willReadFrequently:true});
+  if (bgWhite){ ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H); }
+  ctx.save(); ctx.scale(k,k); ctx.translate(-f.x,-f.y); drawImageTo(ctx); ctx.restore();
+  if ($("f-shape").value==="free") removeBg(ctx,W,H,parseFloat($("tol").value));
+  return c;
+}
+function removeBg(ctx,W,H,tol){
+  const im=ctx.getImageData(0,0,W,H), d=im.data;
+  let r=0,g=0,b=0,n=0; const border=[];
+  for(let x=0;x<W;x++){ border.push(x, (H-1)*W+x); } for(let y=0;y<H;y++){ border.push(y*W, y*W+W-1); }
+  border.forEach(p=>{ r+=d[p*4]; g+=d[p*4+1]; b+=d[p*4+2]; n++; }); r/=n; g/=n; b/=n;
+  // grow the background from every border pixel, comparing against that pixel's own colour
+  const t2=tol*tol, seen=new Uint8Array(W*H), seed=new Int32Array(W*H), stack=[];
+  const src=new Uint8ClampedArray(d);
+  const near=(q,s0)=>{ if(src[q*4+3]<10) return true; const dr=src[q*4]-src[s0*4], dg=src[q*4+1]-src[s0*4+1], db=src[q*4+2]-src[s0*4+2]; return dr*dr+dg*dg+db*db<=t2; };
+  border.forEach(p=>{ if(!seen[p]){ seen[p]=1; seed[p]=p; stack.push(p); } });
+  while(stack.length){ const p=stack.pop(); d[p*4+3]=0; const s0=seed[p], x=p%W, y=(p/W)|0;
+    const tryq=(q)=>{ if(!seen[q]&&near(q,s0)){seen[q]=1;seed[q]=s0;stack.push(q);} };
+    if(x>0) tryq(p-1); if(x<W-1) tryq(p+1); if(y>0) tryq(p-W); if(y<H-1) tryq(p+W); }
+  for(let p=0;p<W*H;p++){ if(!seen[p] && d[p*4+3]>0){ const x=p%W,y=(p/W)|0;
+    if((x>0&&seen[p-1])||(x<W-1&&seen[p+1])||(y>0&&seen[p-W])||(y<H-1&&seen[p+W])) d[p*4+3]=Math.min(d[p*4+3],150); } }
+  ctx.putImageData(im,0,0);
+}
+function trim(c){
+  const ctx=c.getContext("2d"), d=ctx.getImageData(0,0,c.width,c.height).data;
+  let x0=c.width,y0=c.height,x1=-1,y1=-1;
+  for(let y=0;y<c.height;y++) for(let x=0;x<c.width;x++){ if(d[(y*c.width+x)*4+3]>20){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  if(x1<0) return c;
+  const o=document.createElement("canvas"); o.width=x1-x0+1; o.height=y1-y0+1; o.getContext("2d").drawImage(c,-x0,-y0); return o;
+}
+$("f-finish").addEventListener("input",()=>drawCrop());
+const isCartoon=()=>$("f-style").value==="cartoon";
+function boxBlur(m,W,H,r){
+  const t=new Float32Array(W*H), o=new Float32Array(W*H), n=2*r+1;
+  for(let y=0;y<H;y++){ let acc=0; for(let x=-r;x<=r;x++) acc+=m[y*W+Math.min(W-1,Math.max(0,x))];
+    for(let x=0;x<W;x++){ t[y*W+x]=acc/n; acc+=m[y*W+Math.min(W-1,x+r+1)]-m[y*W+Math.max(0,x-r)]; } }
+  for(let x=0;x<W;x++){ let acc=0; for(let y=-r;y<=r;y++) acc+=t[Math.min(H-1,Math.max(0,y))*W+x];
+    for(let y=0;y<H;y++){ o[y*W+x]=acc/n; acc+=t[Math.min(H-1,y+r+1)*W+x]-t[Math.max(0,y-r)*W+x]; } }
+  return o;
+}
+function paintCartoon(ctx,W,H,color){ // fill current alpha with glossy cartoon colour
+  ctx.save(); ctx.globalCompositeOperation="source-in";
+  const g=ctx.createRadialGradient(W*0.38,H*0.32,0,W*0.38,H*0.32,Math.max(W,H)*0.78);
+  g.addColorStop(0,shade(color,0.55)); g.addColorStop(0.55,color); g.addColorStop(1,shade(color,-0.28));
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation="source-atop"; ctx.fillStyle="rgba(255,255,255,.5)";
+  ctx.beginPath(); ctx.ellipse(W*0.33,H*0.27,Math.max(2,W*0.1),Math.max(1.5,H*0.06),-0.4,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+// turn a cut-out (alpha) into a smooth cartoon silhouette with a soft outline
+function cartoonize(src,color){
+  const W=src.width,H=src.height, a=src.getContext("2d").getImageData(0,0,W,H).data;
+  let m=new Float32Array(W*H); for(let p=0;p<W*H;p++) m[p]=a[p*4+3]/255;
+  // keep only the largest solid piece so stray specks disappear
+  const lab=new Int32Array(W*H); let best=0, bestN=0, cur=0;
+  for(let p0=0;p0<W*H;p0++){ if(lab[p0]||m[p0]<0.5) continue; cur++; let cnt=0; const st=[p0]; lab[p0]=cur;
+    while(st.length){ const p=st.pop(); cnt++; const x=p%W;
+      for(const q of [x>0?p-1:-1, x<W-1?p+1:-1, p-W, p+W]) if(q>=0&&q<W*H&&!lab[q]&&m[q]>=0.5){ lab[q]=cur; st.push(q); } }
+    if(cnt>bestN){ bestN=cnt; best=cur; } }
+  if(best) for(let p=0;p<W*H;p++) if(lab[p]!==best) m[p]=0;
+  const r=Math.max(2,Math.round(Math.max(W,H)/40)); m=boxBlur(boxBlur(m,W,H,r),W,H,r);
+  const clamp=(v)=>v<0?0:v>1?1:v;
+  const mk=(th)=>{ const c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d"); const im=x.createImageData(W,H);
+    for(let p=0;p<W*H;p++){ im.data[p*4]=im.data[p*4+1]=im.data[p*4+2]=255; im.data[p*4+3]=Math.round(clamp((m[p]-th)*10+0.5)*255); }
+    x.putImageData(im,0,0); return c; };
+  const outer=mk(0.45), inner=mk(0.6);
+  const ox=outer.getContext("2d"); ox.save(); ox.globalCompositeOperation="source-in"; ox.fillStyle=shade(color,-0.3); ox.fillRect(0,0,W,H); ox.restore();
+  paintCartoon(inner.getContext("2d"),W,H,color);
+  ox.drawImage(inner,0,0);
+  return outer;
+}
+function templateCanvas(f,color){ // the chosen template shape drawn cartoon-style at frame size
+  const W=Math.round(f.w),H=Math.round(f.h), c=document.createElement("canvas"); c.width=W; c.height=H;
+  const x=c.getContext("2d"); x.translate(-f.x,-f.y); x.fillStyle="#fff"; x.fill(framePath(f)); x.setTransform(1,0,0,1,0,0);
+  paintCartoon(x,W,H,color);
+  const hole=parseFloat($("f-hole").value)||0, across=parseFloat($("f-across").value)||8, ht=$("f-holetype").value;
+  if (ht==="outline" && hole>0){ const t=Math.min(hole*W/across, Math.min(W,H)*0.18);
+    x.clearRect(0,0,W,H);
+    const inset=framePath({x:f.x+t/2,y:f.y+t/2,w:Math.max(1,f.w-t),h:Math.max(1,f.h-t)});
+    const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,shade(color,0.55)); g.addColorStop(0.5,color); g.addColorStop(1,shade(color,-0.35));
+    x.save(); x.translate(-f.x,-f.y); x.lineJoin="round";
+    x.lineWidth=t+2; x.strokeStyle=shade(color,-0.45); x.stroke(inset);
+    x.lineWidth=t; x.strokeStyle=g; x.stroke(inset);
+    x.lineWidth=Math.max(1,t*0.3); x.strokeStyle="rgba(255,255,255,.35)"; x.stroke(inset);
+    const shx=$("f-shape").value;
+    if (OUTLINE_EXTRA[shx] && DETAIL[shx]){ const ep=new Path2D(); ep.addPath(new Path2D(DETAIL[shx]), new DOMMatrix().translate(240,240).scale(f.w-t,f.h-t)); x.lineCap="round";
+      x.lineWidth=t+2; x.strokeStyle=shade(color,-0.45); x.stroke(ep); x.lineWidth=t; x.strokeStyle=g; x.stroke(ep); x.lineWidth=Math.max(1,t*0.3); x.strokeStyle="rgba(255,255,255,.35)"; x.stroke(ep); }
+    if (OUTLINE_FILL[shx]){ const fp=new Path2D(); fp.addPath(new Path2D(OUTLINE_FILL[shx]), new DOMMatrix().translate(240,240).scale(f.w-t,f.h-t));
+      x.fillStyle=g; x.fill(fp); x.lineWidth=2; x.strokeStyle=shade(color,-0.45); x.stroke(fp); }
+    x.restore();
+    return c; }
+  if (ht==="round" && hole>0){ const hr=Math.min(hole/2*W/across, W*0.42, H*0.42);
+    const hcy = $("f-hang").value==="1" ? H/2 + topHoleY(f.h, hr) : H/2;
+    x.save(); x.globalCompositeOperation="destination-out"; x.beginPath(); x.arc(W/2,hcy,hr,0,Math.PI*2); x.fill(); x.restore();
+    x.beginPath(); x.arc(W/2,hcy,hr+1,0,Math.PI*2); x.strokeStyle=shade(color,-0.4); x.globalAlpha=0.7; x.lineWidth=2; x.stroke(); x.globalAlpha=1; }
+  const sh=$("f-shape").value;
+  if (DETAIL[sh]){ x.save(); x.translate(W/2,H/2); x.scale(W,H); x.lineWidth=1.2/Math.max(W,H); x.strokeStyle=shade(color,-0.3); x.globalAlpha=0.55; x.stroke(new Path2D(DETAIL[sh])); x.restore(); }
+  return c;
+}
+function photoCanvas(){ const c=document.createElement("canvas"); c.width=c.height=480; const x=c.getContext("2d",{willReadFrequently:true}); drawImageTo(x); return c; }
+// photos come out greyish; push the picked colour toward a clean cartoon tone
+function vivid(r,g,b){
+  r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b); let h=0, s=0, l=(mx+mn)/2, d=mx-mn;
+  if(d){ s=l>0.5?d/(2-mx-mn):d/(mx+mn); h = mx===r?((g-b)/d+(g<b?6:0)) : mx===g?((b-r)/d+2) : ((r-g)/d+4); h/=6; }
+  if (s>0.06){ s=Math.min(1, s*1.6+0.12); } l=Math.min(0.8,Math.max(0.35,l));
+  const f=(n)=>{ const k=(n+h*12)%12, a=s*Math.min(l,1-l); return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))); };
+  return "#"+[f(0),f(8),f(4)].map(v=>v.toString(16).padStart(2,"0")).join("");
+}
+function pickColorAt(px,py){
+  const d=photoCanvas().getContext("2d").getImageData(Math.max(0,Math.round(px)-4),Math.max(0,Math.round(py)-4),9,9).data;
+  let r=0,g=0,b=0,n=0; for(let i=0;i<d.length;i+=4){ if(d[i+3]<128) continue; r+=d[i];g+=d[i+1];b+=d[i+2];n++; }
+  if(!n) return; $("f-color").value=vivid(r/n,g/n,b/n);
+  imgTouched=true;
+}
+function drawCrop(){
+  cx2.clearRect(0,0,480,480);
+  const f=frameRect(), path=framePath(f), free=$("f-shape").value==="free", cartoon=isCartoon(), color=$("f-color").value;
+  $("tol-f").hidden=!(free && srcImg);
+  if(srcImg){
+    drawImageTo(cx2);
+    if (!cartoon || free){ cx2.save(); cx2.fillStyle="rgba(20,10,25,.6)"; cx2.fillRect(0,0,480,480); cx2.restore(); }
+    if (free){ cx2.clearRect(f.x,f.y,f.w,f.h); let cut=renderFrame(200,false); if(cartoon) cut=cartoonize(cut,color); cx2.drawImage(cut,f.x,f.y,f.w,f.h); }
+    else if (cartoon){ cx2.save(); cx2.globalAlpha=0.92; cx2.drawImage(templateCanvas(f,color),f.x,f.y); cx2.restore(); }
+    else { cx2.save(); cx2.clip(path); drawImageTo(cx2); cx2.restore(); }
+  } else if (!free) { cx2.drawImage(templateCanvas(f,color),f.x,f.y); }
+  cx2.save(); cx2.strokeStyle="#fff"; cx2.lineWidth=2; cx2.setLineDash([6,5]);
+  if (free) cx2.strokeRect(f.x,f.y,f.w,f.h); else cx2.stroke(path);
+  cx2.beginPath(); cx2.moveTo(240,0); cx2.lineTo(240,480); cx2.strokeStyle="rgba(255,255,255,.35)"; cx2.setLineDash([3,6]); cx2.stroke(); cx2.restore();
+  $("bell-opts").hidden = $("f-shape").value!=="bell";
+  $("f-bell-depth-v").textContent = $("f-bell-depth").value + "%";
+  const editing = !!formPts && !free; $("pts-tools").hidden = !editing; $("pt-edit").hidden = editing || free;
+  if (editing){ cx2.save();
+    formPts.forEach((q,i)=>{ const X=240+q[0]*f.w, Y=240+q[1]*f.h, R=i===activePt?16:12; cx2.beginPath();
+      if (q[2]) cx2.rect(X-R*0.85,Y-R*0.85,R*1.7,R*1.7); else cx2.arc(X,Y,R,0,Math.PI*2);
+      cx2.fillStyle=i===activePt?"#d0508a":"rgba(208,80,138,.85)"; cx2.fill(); cx2.lineWidth=3; cx2.strokeStyle="#fff"; cx2.setLineDash([]); cx2.stroke(); });
+    cx2.restore(); }
+}
+function exportCrop(){
+  const free=$("f-shape").value==="free", cartoon=isCartoon();
+  let c;
+  if (cartoon) c=trim(cartoonize(renderFrame(360,false),$("f-color").value));
+  else { c=renderFrame(free?360:320, !free); if (free) c=trim(c); }
+  const ctx=c.getContext("2d"), d=ctx.getImageData(0,0,c.width,c.height).data;
+  let r=0,g=0,b=0,n=0; for(let i=0;i<d.length;i+=16){ if(d[i+3]<128) continue; r+=d[i];g+=d[i+1];b+=d[i+2];n++; }
+  n=n||1; const color=cartoon?$("f-color").value:"#"+[r,g,b].map(v=>Math.round(v/n).toString(16).padStart(2,"0")).join("");
+  const png=free||cartoon;
+  return new Promise(res=>c.toBlob(blob=>res({blob,color,ext:png?"png":"jpg"}), png?"image/png":"image/jpeg", 0.86));
+}
+$("photo").addEventListener("change",(e)=>{
+  const file=e.target.files[0]; if(!file) return;
+  const url=URL.createObjectURL(file); const im=new Image();
+  im.onload=()=>{ srcImg=im; rot=0; panX=0; panY=0; imgTouched=true; keepImg=true; $("zoom").value=1.4; drawCrop(); };
+  im.onerror=()=>setStatus("เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG","err");
+  im.src=url; e.target.value="";
+});
+$("zoom").addEventListener("input",()=>{ imgTouched=true; drawCrop(); });
+$("tol").addEventListener("input",()=>{ imgTouched=true; drawCrop(); });
+function checkSize(){ const a=parseFloat($("f-along").value), c=parseFloat($("f-across").value); $("size-warn").hidden=!((a>0&&a<3)||(c>0&&c<3)); }
+["f-along","f-across"].forEach(id=>$(id).addEventListener("input",()=>{ checkSize(); drawCrop(); }));
+$("to-mm").onclick=()=>{ for(const id of ["f-along","f-across"]){ const v=parseFloat($(id).value); if(v>0) $(id).value=Math.round(v*100)/10; } checkSize(); drawCrop(); };
+$("f-color").addEventListener("input",()=>{ imgTouched=true; drawCrop(); });
+["f-shape","f-style"].forEach(id=>$(id).addEventListener("input",()=>{ imgTouched=true; drawCrop(); }));
+$("f-shape").addEventListener("input",()=>{ formPts = $("f-shape").value==="custom" ? DEFAULT_PTS.map(q=>q.slice()) : null; activePt=-1; drawCrop(); });
+$("f-hang").addEventListener("input",drawCrop);
+function syncClasp(){ const on=$("f-hang").value==="3"; $("f-clasp-f").hidden=$("f-pair-f").hidden=!on; if(!on) return;
+  const role=$("f-clasp").value, keep=$("f-pair").value, sel=$("f-pair"); sel.textContent="";
+  sel.add(new Option("อัตโนมัติ (ชิ้นอีกฝั่งที่สีเดียวกัน)",""));
+  catalog.beads.filter(x=>isToggle(x) && claspRole(x)!==role && x.id!==editingId).forEach(x=>sel.add(new Option(x.name,x.id)));
+  sel.value=[...sel.options].some(o=>o.value===keep)?keep:""; }
+$("f-hang").addEventListener("input",syncClasp); $("f-clasp").addEventListener("input",syncClasp);
+["f-bell-top","f-bell-petals","f-bell-depth"].forEach(id=>$(id).addEventListener("input",()=>{ imgTouched=true; formPts=null; activePt=-1; drawCrop(); }));
+$("f-shape").addEventListener("input",()=>{ if ($("f-shape").value==="bell") $("f-bell-top").value = Math.round((parseFloat($("f-across").value)||10)*0.6*2)/2; });
+$("f-hole").addEventListener("input",drawCrop);
+const SWNAMES={"#c9cdd4":"สีเงิน","#d4b05a":"สีทอง","#d8a48f":"สีโรสโกลด์","#2b2a30":"สีดำ","#f3efe6":"สีขาวมุก"};
+function syncSwatch(){ const v=$("f-color").value.toLowerCase(); document.querySelectorAll("#swatches button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.c===v)); $("swatch-name").textContent=SWNAMES[v]||"สีที่เลือกเอง"; }
+document.querySelectorAll("#swatches button").forEach(b=>{ b.style.background=`radial-gradient(circle at 35% 30%, ${shade(b.dataset.c,0.5)}, ${b.dataset.c} 55%, ${shade(b.dataset.c,-0.35)})`;
+  b.addEventListener("click",()=>{ $("f-color").value=b.dataset.c; imgTouched=true; syncSwatch(); drawCrop(); }); });
+$("f-color").addEventListener("input",syncSwatch);
+function syncHole(){ const t=$("f-holetype").value; $("f-hole-f").hidden=!t; $("f-hole-lbl").textContent = t==="outline" ? "ความหนากรอบ (มม.)" : "ความกว้างรู (มม.)"; }
+$("f-holetype").addEventListener("input",()=>{ syncHole(); drawCrop(); });
+$("rotate").onclick=()=>{ if(!srcImg) return; rot=(rot+1)%4; imgTouched=true; drawCrop(); };
+$("nophoto").onclick=()=>{ srcImg=null; keepImg=false; if($("f-shape").value==="free") $("f-shape").value="round"; drawCrop(); };
+(function(){ let p=null;
+  const pt=(e)=>{ const r=crop.getBoundingClientRect(), k=480/r.width; return {k, x:(e.clientX-r.left)*k, y:(e.clientY-r.top)*k}; };
+  let hp=null, lastTap={i:-1,t:0}; // dragging a shape point
+  crop.addEventListener("pointerdown",e=>{
+    if (formPts && $("f-shape").value!=="free"){ const q=pt(e), f=frameRect(); let best=-1, bd=40;
+      formPts.forEach((v,i)=>{ const d=Math.hypot(240+v[0]*f.w-q.x, 240+v[1]*f.h-q.y); if(d<bd){bd=d;best=i;} });
+      if (best>=0){ const now=Date.now();
+        if (lastTap.i===best && now-lastTap.t<380){ toggleSharp(best); lastTap={i:-1,t:0}; return; }
+        lastTap={i:best,t:now}; hp={i:best,f}; activePt=best; crop.setPointerCapture(e.pointerId); e.preventDefault(); drawCrop(); return; } }
+    if(!srcImg) return; p={x:e.clientX,y:e.clientY,px:panX,py:panY,moved:false}; crop.setPointerCapture(e.pointerId); });
+  crop.addEventListener("pointermove",e=>{
+    if (hp){ const q=pt(e), cl=(v)=>Math.max(-0.5,Math.min(0.5,v)); const old=formPts[hp.i]; formPts[hp.i]=[cl((q.x-240)/hp.f.w), cl((q.y-240)/hp.f.h)].concat(old[2]?[1]:[]); imgTouched=true; drawCrop(); return; }
+    if(!p) return; if(!p.moved && Math.hypot(e.clientX-p.x,e.clientY-p.y)<5) return; p.moved=true;
+    const k=pt(e).k; panX=p.px+(e.clientX-p.x)*k; panY=p.py+(e.clientY-p.y)*k; imgTouched=true; drawCrop(); });
+  crop.addEventListener("pointerup",e=>{ if (hp){ hp=null; return; } if(p && !p.moved){ const q=pt(e); pickColorAt(q.x,q.y); drawCrop(); } p=null; });
+  crop.addEventListener("pointercancel",()=>{p=null; hp=null;});
+  $("pt-add").onclick=()=>{ // split the longest edge
+    let best=0, bl=-1; formPts.forEach((a,i)=>{ const b=formPts[(i+1)%formPts.length], l=Math.hypot(a[0]-b[0],a[1]-b[1]); if(l>bl){bl=l;best=i;} });
+    const a=formPts[best], b=formPts[(best+1)%formPts.length]; formPts.splice(best+1,0,[Math.round((a[0]+b[0])*500)/1000,Math.round((a[1]+b[1])*500)/1000]); activePt=best+1; imgTouched=true; drawCrop(); };
+  $("pt-del").onclick=()=>{ if (formPts.length<=4) return; const i = activePt>=0 ? activePt : formPts.length-1; formPts.splice(i,1); activePt=-1; imgTouched=true; drawCrop(); };
+  $("pt-reset").onclick=()=>{ formPts=shapeToPts($("f-shape").value); activePt=-1; imgTouched=true; drawCrop(); };
+  $("pt-edit").onclick=()=>{ formPts=shapeToPts($("f-shape").value); activePt=-1; imgTouched=true; drawCrop(); };
+  $("pt-off").onclick=()=>{ if ($("f-shape").value==="custom") return; formPts=null; activePt=-1; imgTouched=true; drawCrop(); };
+  $("pt-sharp").onclick=()=>{ if (activePt>=0) toggleSharp(activePt); };
+  function toggleSharp(i){ const q=formPts[i]; formPts[i] = q[2] ? [q[0],q[1]] : [q[0],q[1],1]; activePt=i; imgTouched=true; drawCrop(); }
+})();
+
+function resetForm(){
+  editingId=null; variantOf=null; srcImg=null; rot=0; panX=0; panY=0; imgTouched=false; keepImg=true;
+  $("f-finish").value=""; formPts=null; activePt=-1; $("f-bell-top").value=6; $("f-bell-petals").value=5; $("f-bell-depth").value=55;
+  $("f-name").value=""; $("f-along").value=8; $("f-across").value=8; $("f-shape").value="round"; $("f-style").value="cartoon"; $("f-hang").value="0"; syncClasp(); $("f-holetype").value=""; $("f-hole").value=1.5; syncHole(); $("f-stock").value=""; $("f-stock-at").textContent=""; $("f-price").value=10; $("f-color").value="#c9cdd4"; syncSwatch();
+  checkSize();
+  $("form-title").textContent="เพิ่มลูกปัด / ชาร์มใหม่"; $("f-save").textContent="เพิ่มลงแค็ตตาล็อก"; $("f-cancel").hidden=true; drawCrop();
+}
+$("f-cancel").onclick=resetForm;
+$("f-save").onclick=async()=>{
+  const name=$("f-name").value.trim(); const along=parseFloat($("f-along").value), across=parseFloat($("f-across").value);
+  if(!name){ setStatus("ใส่ชื่อก่อน","err"); $("f-name").focus(); return; }
+  if(!(along>0)||!(across>0)){ setStatus("ใส่ขนาดเป็นมิลลิเมตรที่มากกว่า 0","err"); return; }
+  const shape=$("f-shape").value, style=$("f-style").value;
+  const existing = editingId ? beadById(editingId) : null;
+  if (shape==="free" && !srcImg && !(existing && existing.img && keepImg)){ setStatus("ทรง \"ตามรูปทรงในภาพ\" ต้องมีรูป เลือกรูปก่อน หรือเปลี่ยนเป็นทรงอื่น","err"); return; }
+  const id = existing ? existing.id : "b"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  const bead = {id,name,along,across,shape,style,pts:(formPts && shape!=="free")?formPts.map(q=>[Math.round(q[0]*1000)/1000,Math.round(q[1]*1000)/1000].concat(q[2]?[1]:[])):undefined,bell:shape==="bell"?{top:parseFloat($("f-bell-top").value)||undefined, petals:parseInt($("f-bell-petals").value)||5, depth:(parseFloat($("f-bell-depth").value)||0)/100}:undefined,hang:$("f-hang").value!=="0",clear:$("f-finish").value==="clear"||undefined,loop:$("f-hang").value==="2"?"self":$("f-hang").value==="3"?"toggle":undefined,clasp:$("f-hang").value==="3"?$("f-clasp").value:undefined,pair:($("f-hang").value==="3"&&$("f-pair").value)||undefined,hole:$("f-holetype").value?(parseFloat($("f-hole").value)||0):0,holeType:$("f-holetype").value||undefined,color:$("f-color").value,price:parseFloat($("f-price").value)||0,img: existing?existing.img:null};
+  if (style==="cartoon" && shape!=="free"){ if (bead.img) markDelete(bead.img); bead.img=null; }
+  else if (srcImg && (imgTouched || !existing || !existing.img)){
+    const {blob,color,ext}=await exportCrop();
+    const path=`beads/${id}-${Date.now().toString(36)}.${ext}`;
+    if (bead.img) markDelete(bead.img);
+    pendingImgs[path]=blob; blobUrls[path]=URL.createObjectURL(blob); bead.img=path; bead.color=color;
+  } else if (existing && existing.img && !keepImg){ markDelete(existing.img); bead.img=null; }
+  const newStock = $("f-stock").value===""?null:Math.max(0,parseInt($("f-stock").value,10)||0);
+  if (existing){ delete existing.sample; Object.assign(existing,bead); }
+  else { const vi = variantOf ? catalog.beads.findIndex(x=>x.id===variantOf) : -1; // a new colour sits right after the item it came from
+    if (vi>=0){ let k=vi+1; while (k<catalog.beads.length && catalog.beads[k].variantOf===variantOf) k++; bead.variantOf=variantOf; catalog.beads.splice(k,0,bead); } else catalog.beads.push(bead); }
+  setStock(existing||bead, newStock);
+  setDirty(true); setStatus(existing?"แก้ไขแล้ว อย่าลืมกดบันทึก":"เพิ่มแล้ว อย่าลืมกดบันทึก","ok");
+  resetForm(); renderAllCatalog();
+};
+function markDelete(path){ if(pendingImgs[path]) delete pendingImgs[path]; else pendingDel.add(path); }
+
+function editBead(id){
+  const b=beadById(id); editingId=id; keepImg=true; imgTouched=false;
+  $("f-finish").value=b.clear?"clear":"";
+  { const bl=b.bell||{}; $("f-bell-top").value = bl.top || Math.round((b.across||10)*0.6*2)/2; $("f-bell-petals").value = bl.petals||5; $("f-bell-depth").value = Math.round((bl.depth==null?0.55:bl.depth)*100); }
+  formPts = b.pts && b.pts.length>2 ? b.pts.map(q=>q.slice()) : b.shape==="custom" ? DEFAULT_PTS.map(q=>q.slice()) : null; activePt=-1;
+  $("f-name").value=b.name; $("f-along").value=b.along; $("f-across").value=b.across; $("f-shape").value=b.shape||"round"; $("f-style").value=b.style||(b.img?"photo":"cartoon"); $("f-hang").value=b.loop==="toggle"?"3":b.hang?(b.loop==="self"?"2":"1"):"0"; $("f-clasp").value=b.clasp==="bar"?"bar":"ring"; syncClasp(); $("f-pair").value=b.pair||""; $("f-holetype").value=holeType(b); $("f-hole").value=b.hole||1.5; syncHole(); $("f-stock").value=hasStock(b)?b.stock:""; $("f-stock-at").textContent=b.stockAt?`กรอกล่าสุด ${thDate(b.stockAt)}`:""; $("f-price").value=b.price||0; $("f-color").value=b.color||"#cccccc"; syncSwatch();
+  checkSize();
+  $("form-title").textContent=`แก้ไข: ${b.name}`; $("f-save").textContent="บันทึกการแก้ไข"; $("f-cancel").hidden=false;
+  srcImg=null; rot=0; panX=0; panY=0;
+  const src=imgSrc(b);
+  if(src){ const im=new Image(); im.onload=()=>{ srcImg=im; const f=frameRect(); $("zoom").value=Math.max(f.w,f.h)/480; drawCrop(); }; im.src=src; }
+  drawCrop(); $("form-title").scrollIntoView({behavior:"smooth",block:"start"});
+}
+// same shape, size and settings as an existing item, saved as a new item in another colour
+function variantBead(id){
+  editBead(id); const b=beadById(id);
+  editingId=null; variantOf=id; keepImg=false;
+  $("f-name").value = b.name.replace(/ ?สีใหม่$/,"") + " สีใหม่";
+  $("f-stock").value=""; $("f-stock-at").textContent="";
+  $("form-title").textContent=`เพิ่มสีใหม่ของ: ${b.name}`; $("f-save").textContent="เพิ่มลงแค็ตตาล็อก"; $("f-cancel").hidden=false;
+  setStatus("เปลี่ยนสีกับชื่อ แล้วกด \"เพิ่มลงแค็ตตาล็อก\" ได้เลย ทรงและขนาดเหมือนเดิม","ok");
+  setTimeout(()=>{ $("f-name").focus(); $("f-name").select(); }, 350);
+}
+const confirmDel = new Set();
+const SHAPE_NAMES = {custom:"ทรงที่ปรับเอง",nugget:"หิน",round:"กลม/รี",tube:"ทรงกระบอก",free:"ตามรูป",flower:"ดอกไม้",bell:"ดอกระฆัง",leaf:"ใบไม้",star:"ดาว",heart:"หัวใจ",drop:"หยดน้ำ",clover:"โคลเวอร์",rose:"กุหลาบ",daisy:"ดอกเดซี่",sakura:"ซากุระ",sakura2:"ซากุระกลีบแยก",bow:"โบว์",wingkey:"กุญแจมีปีก",heartlock:"แม่กุญแจหัวใจ",sparkle:"ดาวสี่แฉก",moonstar:"พระจันทร์กับดาว",arrowbar:"ไม้ toggle",heartring:"หัวใจห่วงตะขอ T",cupflower:"ดอกไม้ถ้วย",plumeria:"ดอกลิลลี่",tulip:"ทิวลิป",butterfly:"ผีเสื้อ",moon:"พระจันทร์",wing:"ปีกนางฟ้า"};
+const PDEFAULT = {strung:["สร้อยข้อมือร้อยลูกปัด","ร้อยลูกปัดเรียงรอบวง"], strap:["ชาร์มห้อย","สายห้อยมือถือ / พวงกุญแจ"], chain:["สร้อยข้อมือโซ่ชาร์ม","โซ่พร้อมตะขอ ห้อยชาร์มรอบวง"]};
+function pName(p){ return (catalog.products && catalog.products[p] && catalog.products[p].name) || PDEFAULT[p][0]; }
+function pDesc(p){ return (catalog.products && catalog.products[p] && catalog.products[p].desc) || PDEFAULT[p][1]; }
+function applyProductNames(){
+  for (const p in PDEFAULT){ document.querySelector(`[data-pname="${p}"]`).textContent=pName(p); document.querySelector(`[data-pdesc="${p}"]`).textContent=pDesc(p); PRODUCTS[p].name=pName(p); }
+}
+function renderProductNames(){
+  const box=$("pnames"); box.textContent="";
+  for (const p in PDEFAULT){
+    const fs=document.createElement("fieldset"); const lg=document.createElement("legend"); lg.textContent=PDEFAULT[p][0]; fs.appendChild(lg);
+    const n=document.createElement("input"); n.value=pName(p); n.setAttribute("aria-label",`ชื่อแบบ ${PDEFAULT[p][0]}`);
+    const d=document.createElement("input"); d.value=pDesc(p); d.setAttribute("aria-label",`คำอธิบายแบบ ${PDEFAULT[p][0]}`);
+    const save=()=>{ catalog.products=catalog.products||{}; catalog.products[p]={name:n.value.trim()||PDEFAULT[p][0], desc:d.value.trim()}; applyProductNames(); renderSummary(); setDirty(true); };
+    n.addEventListener("change",save); d.addEventListener("change",save);
+    fs.append(n,d); box.appendChild(fs);
+  }
+}
+function thDate(iso){ const d=new Date(iso); if(isNaN(d)) return ""; return d.toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"})+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" น."; }
+function setStock(b, val){
+  const prev = hasStock(b) ? b.stock : null;
+  if (prev === val && b.stockAt) return;
+  if (prev === val && val === null) return;
+  const at = new Date().toISOString();
+  b.stock = val; b.stockAt = at;
+  b.stockLog = (b.stockLog||[]).concat([{at, qty:val, prev: b.stockLog&&b.stockLog.length||hasStock({stock:prev})?prev:undefined}]).slice(-30);
+}
+// drag a catalogue row by its grip to a new place in the list
+function scrollParent(el){ for (let p=el.parentElement;p;p=p.parentElement){ const o=getComputedStyle(p).overflowY; if((o==="auto"||o==="scroll") && p.scrollHeight>p.clientHeight) return p; } return null; }
+function rowDragStart(e, row, id){
+  if (e.button>0) return; e.preventDefault();
+  const grip=e.currentTarget; try{ grip.setPointerCapture(e.pointerId); }catch(_){}
+  const sp=scrollParent(row), list=$("olist");
+  let lastY=e.clientY, startY=e.clientY, startScroll=sp?sp.scrollTop:window.scrollY, target=null, after=false, timer=null;
+  row.classList.add("dragging");
+  const scrollNow=()=>sp?sp.scrollTop:window.scrollY;
+  const update=()=>{
+    row.style.transform=`translateY(${lastY-startY+scrollNow()-startScroll}px)`;
+    const rows=[...list.querySelectorAll(".orow:not([hidden])")].filter(r=>r!==row);
+    rows.forEach(r=>r.classList.remove("drop-before","drop-after")); target=null;
+    for (const r of rows){ const bb=r.getBoundingClientRect(); if (lastY < bb.top+bb.height/2){ target=r; after=false; break; } }
+    if (!target && rows.length){ target=rows[rows.length-1]; after=true; }
+    if (target) target.classList.add(after?"drop-after":"drop-before");
+  };
+  const edge=()=>{ const top=sp?sp.getBoundingClientRect().top:0, bot=sp?sp.getBoundingClientRect().bottom:window.innerHeight;
+    const d = lastY<top+60 ? -12 : lastY>bot-60 ? 12 : 0; if(d){ if(sp) sp.scrollTop+=d; else window.scrollBy(0,d); update(); } };
+  timer=setInterval(edge,30);
+  const move=(ev)=>{ lastY=ev.clientY; update(); };
+  const end=()=>{
+    clearInterval(timer); grip.removeEventListener("pointermove",move); grip.removeEventListener("pointerup",end); grip.removeEventListener("pointercancel",end);
+    row.classList.remove("dragging"); row.style.transform="";
+    list.querySelectorAll(".drop-before,.drop-after").forEach(r=>r.classList.remove("drop-before","drop-after"));
+    if (!target || Math.abs(lastY-startY)<4) return;
+    const from=catalog.beads.findIndex(x=>x.id===id); const [it]=catalog.beads.splice(from,1);
+    let to=catalog.beads.findIndex(x=>x.id===target.dataset.id); if (after) to++;
+    catalog.beads.splice(to,0,it); setDirty(true); renderAllCatalog();
+  };
+  grip.addEventListener("pointermove",move); grip.addEventListener("pointerup",end); grip.addEventListener("pointercancel",end);
+  update();
+}
+function renderOwnerList(){
+  const list=$("olist"); list.textContent="";
+  $("o-count").textContent=`(${catalog.beads.length} แบบ)`;
+  catalog.beads.forEach((b,idx)=>{
+    const row=document.createElement("div"); row.className="orow"; row.dataset.id=b.id;
+    const grip=document.createElement("div"); grip.className="grip"; grip.textContent="⠿"; grip.title="กดค้างแล้วลากเพื่อจัดลำดับ"; grip.setAttribute("aria-label",`ลากเพื่อย้าย ${b.name}`);
+    grip.addEventListener("pointerdown",(e)=>rowDragStart(e,row,b.id));
+    row.appendChild(grip);
+    row.appendChild(beadIcon(b,44));
+    const info=document.createElement("div"); info.style.minWidth="0";
+    const nm=document.createElement("input"); nm.type="text"; nm.className="namein"; nm.value=b.name; nm.title="แตะเพื่อเปลี่ยนชื่อ";
+    nm.setAttribute("aria-label",`ชื่อสินค้า ${b.name}`);
+    nm.addEventListener("change",()=>{ const v=nm.value.trim(); if(!v){ nm.value=b.name; return; } b.name=v; delete b.sample; setDirty(true); renderOwnerList(); renderDrawer(); renderSummary(); });
+    nm.addEventListener("keydown",e=>{ if(e.key==="Enter") nm.blur(); });
+    info.appendChild(nm);
+    const mt=document.createElement("div"); mt.className="meta"; mt.textContent=`${fmt(b.across)}×${fmt(b.along)} มม. · ${b.hang?"ห้อย":"ร้อย"} · ${SHAPE_NAMES[b.shape]||"กลม/รี"} · ${b.price||0} บาท${hasStock(b)?(b.stock<=5?` · สต็อกใกล้หมด (${b.stock})`:` · สต็อก ${b.stock}`):""}${b.img?(b.style==="photo"?" · รูปถ่าย":" · การ์ตูนจากรูป"):""}`; info.appendChild(mt);
+    if (Math.max(b.along,b.across) < 3){ const w=document.createElement("div"); w.className="meta low"; w.textContent="ขนาดเล็กผิดปกติ กดแก้ไขแล้วใส่เป็น มม."; info.appendChild(w); }
+    if (b.stockAt){
+      const det=document.createElement("details"); det.className="meta"; det.style.marginTop="2px";
+      const sm=document.createElement("summary"); sm.style.cursor="pointer"; sm.textContent=`กรอกสต็อกล่าสุด ${thDate(b.stockAt)}`; det.appendChild(sm);
+      const ul=document.createElement("ul"); ul.style.margin="4px 0 0"; ul.style.paddingLeft="18px";
+      (b.stockLog||[]).slice().reverse().forEach(e=>{ const li=document.createElement("li");
+        const q=(v)=>v==null?"ไม่จำกัด":`${v} ชิ้น`;
+        li.textContent=`${thDate(e.at)} · ${e.prev===undefined?"":q(e.prev)+" → "}${q(e.qty)}`; ul.appendChild(li); });
+      det.appendChild(ul); info.appendChild(det);
+    }
+    row.appendChild(info);
+    const acts=document.createElement("div"); acts.className="acts";
+    const up=document.createElement("button"); up.className="btn"; up.textContent="↑"; up.title="เลื่อนขึ้น"; up.disabled=idx===0;
+    up.onclick=()=>{ [catalog.beads[idx-1],catalog.beads[idx]]=[catalog.beads[idx],catalog.beads[idx-1]]; setDirty(true); renderAllCatalog(); };
+    const ed=document.createElement("button"); ed.className="btn"; ed.textContent="แก้ไข"; ed.onclick=()=>editBead(b.id);
+    const del=document.createElement("button"); del.className="btn"; del.textContent=confirmDel.has(b.id)?"ยืนยันลบ":"ลบ";
+    if(confirmDel.has(b.id)) del.classList.add("primary");
+    del.onclick=()=>{
+      if(!confirmDel.has(b.id)){ confirmDel.add(b.id); renderOwnerList(); setTimeout(()=>{ if(confirmDel.delete(b.id)) renderOwnerList(); },4000); return; }
+      confirmDel.delete(b.id); if(b.img) markDelete(b.img);
+      catalog.beads=catalog.beads.filter(x=>x.id!==b.id); if(editingId===b.id) resetForm();
+      setDirty(true); renderAllCatalog();
+    };
+    const st=document.createElement("input"); st.type="number"; st.min="0"; st.step="1"; st.className="stockin"; st.placeholder="ไม่จำกัด";
+    st.title="จำนวนในสต็อก"; st.setAttribute("aria-label",`จำนวนในสต็อก ${b.name}`); st.value=hasStock(b)?b.stock:"";
+    st.addEventListener("change",()=>{ setStock(b, st.value===""?null:Math.max(0,parseInt(st.value,10)||0)); setDirty(true); renderOwnerList(); renderDrawer(); });
+    const stl=document.createElement("span"); stl.className="meta"; stl.textContent="สต็อก"; stl.style.alignSelf="center";
+    const va=document.createElement("button"); va.className="btn"; va.textContent="＋ สีอื่น"; va.title="เพิ่มชิ้นทรงเดียวกันแต่สีใหม่"; va.onclick=()=>variantBead(b.id);
+    acts.append(stl,st,up,ed,va,del); row.appendChild(acts); if(!nameMatch(b,$("q-owner").value)) row.hidden=true; list.appendChild(row);
+  });
+}
+const LS_DRAFT="bb-owner-draft-v1";
+const dataUrls={};
+const blobToDataUrl=(blob)=>new Promise(res=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>res(null); r.readAsDataURL(blob); });
+async function saveDraft(){
+  const imgs={};
+  for (const p in pendingImgs){ if(!dataUrls[p]) dataUrls[p]=await blobToDataUrl(pendingImgs[p]); if(dataUrls[p]) imgs[p]=dataUrls[p]; }
+  try{ localStorage.setItem(LS_DRAFT, JSON.stringify({at:Date.now(), catalog, imgs, del:[...pendingDel]})); }
+  catch(e){ setStatus("เครื่องนี้เก็บสำรองไม่ได้ (พื้นที่เต็มหรือโหมดส่วนตัว) แต่ยังบันทึกขึ้นเว็บได้ตามปกติ","err"); }
+}
+function dataUrlToBlob(u){ const [h,b64]=u.split(","); const mime=(h.match(/data:([^;]+)/)||[,"image/png"])[1]; const bin=atob(b64); const arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i); return new Blob([arr],{type:mime}); }
+function clearDraft(){ try{ localStorage.removeItem(LS_DRAFT); }catch(e){} }
+async function restoreDraft(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(LS_DRAFT)); }catch(e){}
+  if(!d || !d.catalog || !Array.isArray(d.catalog.beads)) return false;
+  catalog=d.catalog;
+  for (const p in (d.imgs||{})){ try{ const blob=dataUrlToBlob(d.imgs[p]); pendingImgs[p]=blob; blobUrls[p]=URL.createObjectURL(blob); dataUrls[p]=d.imgs[p]; }catch(e){} }
+  pendingDel=new Set(d.del||[]);
+  return true;
+}
+let saveTimer=null, saving=false, saveAgain=false;
+function setDirty(v){
+  dirty=v; $("dirty").hidden=!v;
+  if(v){ $("dirty").textContent="รอบันทึก…"; saveDraft(); clearTimeout(saveTimer); saveTimer=setTimeout(()=>saveNow(true),2500); }
+}
+function setStatus(msg,kind){ const s=$("status"); s.textContent=msg; s.className="status"+(kind?" "+kind:""); }
+function renderAllCatalog(){ renderOwnerList(); renderDrawer(); commit(); }
+
+let artifactApi = null, saveBlocked = false;
+async function saveNow(auto){
+  clearTimeout(saveTimer);
+  if (!dirty && auto) return;
+  if (saving){ saveAgain=true; return; }
+  if (!artifactApi){ setStatus(SB ? "เก็บสำรองไว้ในเครื่องนี้แล้ว ต้องเข้าสู่ระบบเจ้าของร้านก่อนจึงจะบันทึกขึ้นเว็บได้" : "เก็บสำรองไว้ในเครื่องนี้แล้ว แต่ยังบันทึกขึ้นเว็บไม่ได้ เพราะหน้านี้ไม่ได้เปิดจากลิงก์ของ Claude","err"); return; }
+  if (auto && saveBlocked) return;
+  const files = {"catalog.json": JSON.stringify(catalog,null,1)};
+  const sentImgs = Object.keys(pendingImgs), sentDel=[...pendingDel];
+  sentImgs.forEach(p=>{ files[p]=pendingImgs[p]; });
+  sentDel.forEach(p=>{ files[p]=null; });
+  const snap = files["catalog.json"];
+  saving=true; $("publish").disabled=true; setStatus("กำลังบันทึก…");
+  try{
+    await artifactApi.publish(files);
+    sentImgs.forEach(p=>{ delete pendingImgs[p]; }); sentDel.forEach(p=>pendingDel.delete(p));
+    saveBlocked=false;
+    if (JSON.stringify(catalog,null,1)===snap && !Object.keys(pendingImgs).length && !pendingDel.size){ dirty=false; $("dirty").hidden=true; clearDraft(); }
+    else saveDraft();
+    const t=new Date(); setStatus(`บันทึกแล้ว เวลา ${t.getHours()}:${String(t.getMinutes()).padStart(2,"0")} น. ลูกค้าจะเห็นสินค้าชุดนี้`,"ok");
+  }catch(err){
+    const c = err && err.code;
+    $("dirty").textContent="ยังไม่ได้บันทึกขึ้นเว็บ";
+    if(c==="conflict") setStatus("มีการอัปเดตหน้าจากที่อื่น หน้าจะโหลดใหม่ แล้วระบบจะบันทึกรายการของคุณให้อีกครั้งอัตโนมัติ","err");
+    else if(c==="not_writer"||c==="not_granted"){ saveBlocked=true; setStatus("บัญชีนี้ดูได้อย่างเดียว ต้องเป็นเจ้าของหน้าจึงจะบันทึกได้","err"); }
+    else if(c==="capability_disabled"){ saveBlocked=true; setStatus("บันทึกขึ้นเว็บไม่ได้ขณะเปิดแชร์แบบสาธารณะ ข้อมูลยังเก็บสำรองในเครื่องนี้ ให้ปิดแชร์สาธารณะชั่วคราว แล้วกด \"บันทึกเดี๋ยวนี้\"","err"); }
+    else if(c==="rate_limited"){ setStatus("บันทึกถี่เกินไป จะลองใหม่อีกครั้งในอีกสักครู่","err"); saveTimer=setTimeout(()=>saveNow(true),15000); }
+    else setStatus("บันทึกไม่สำเร็จ ("+(c||"ไม่ทราบสาเหตุ")+") ข้อมูลยังเก็บสำรองในเครื่องนี้ กด \"บันทึกเดี๋ยวนี้\" เพื่อลองใหม่","err");
+  }finally{
+    saving=false; $("publish").disabled=false;
+    if (saveAgain){ saveAgain=false; saveNow(true); }
+  }
+}
+$("publish").onclick=()=>{ saveBlocked=false; saveNow(false); };
+
+/* ---------- tabs & boot ---------- */
+function showTab(which){
+  $("view-design").hidden = which!=="design"; $("view-owner").hidden = which!=="owner";
+  $("tab-design").setAttribute("aria-selected",which==="design"); $("tab-owner").setAttribute("aria-selected",which==="owner");
+  if(which==="owner") drawCrop();
+}
+$("tab-design").onclick=()=>showTab("design");
+$("tab-owner").onclick=()=>showTab("owner");
+let isOwnerView=false;
+function enableOwner(){ $("tabs").hidden=false; isOwnerView=true; renderSaved(); }
+
+/* ---------- saved designs (owner names a finished design + real photo; customers can load it) ---------- */
+const designSnap = ()=>{ const p=design.product; return JSON.parse(JSON.stringify({product:p, wrist:design.wrist, ease:design.ease, cord:design.cord, [p]:design[p]})); };
+async function shrinkPhoto(file){
+  const url=URL.createObjectURL(file); const im=new Image(); im.src=url; await im.decode();
+  const k=Math.min(1, 1400/Math.max(im.naturalWidth, im.naturalHeight)); const c=document.createElement("canvas");
+  c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url);
+  return await new Promise(r=>c.toBlob(r,"image/jpeg",0.86));
+}
+async function attachPhoto(d, file){
+  const blob=await shrinkPhoto(file); const path=`designs/${d.id}-${Date.now().toString(36)}.jpg`;
+  if (d.photo) markDelete(d.photo);
+  pendingImgs[path]=blob; blobUrls[path]=URL.createObjectURL(blob); d.photo=path;
+}
+const photoSrc=(d)=>assetUrl(d.photo);
+function loadSaved(d){
+  pushHistory(); const x=JSON.parse(JSON.stringify(d.design));
+  design.product=x.product; if (x.wrist) design.wrist=x.wrist; if (x.ease!=null) design.ease=x.ease;
+  design.cord=Object.assign({}, design.cord, x.cord||{}); design[x.product]=x[x.product];
+  if (x.product==="chain"){ design.chain.slots=design.chain.slots||[]; design.chain.ext=design.chain.ext||[]; }
+  ["wrist","ease"].forEach(k=>{ $(k).value=design[k]; }); sel=null; swapMode=false; commit();
+  $("stage-wrap").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderSaved(){
+  const list=catalog.designs||[], box=$("saved-list"); box.textContent="";
+  $("saved-panel").hidden = !list.length && !isOwnerView; $("save-form").hidden=!isOwnerView;
+  $("saved-hint").hidden=!list.length;
+  for (const d of list){
+    const c=document.createElement("div"); c.className="sv";
+    const ph=document.createElement("div"); ph.className="ph"; const src=photoSrc(d);
+    if (src){ const im=document.createElement("img"); im.src=src; im.alt=d.name; im.loading="lazy"; ph.appendChild(im);
+      ph.onclick=()=>{ const v=document.createElement("div"); v.className="photo-view"; const i2=document.createElement("img"); i2.src=src; i2.alt=d.name; v.appendChild(i2); v.onclick=()=>v.remove(); document.body.appendChild(v); }; }
+    else { ph.textContent = isOwnerView ? "ยังไม่มีรูปจริง" : "ไม่มีรูป"; ph.onclick=()=>loadSaved(d); }
+    const nm=document.createElement("div"); nm.className="nm"; nm.textContent=d.name;
+    const cnt=(()=>{ const x=d.design, a=x.product==="strung"?x.strung.seq: x.product==="strap"?[...x.strap.main,...x.strap.left,...x.strap.right]:[...(x.chain.slots||[]).flat(),...(x.chain.ext||[])]; return a.filter(t=>baseId(t)!==KNOT_ID).length; })();
+    const sub=document.createElement("div"); sub.className="sub"; sub.textContent=`${pName(d.design.product)} · ${cnt} ชิ้น`;
+    const acts=document.createElement("div"); acts.className="acts";
+    const use=document.createElement("button"); use.className="btn primary"; use.textContent="ใช้แบบนี้"; use.onclick=()=>loadSaved(d); acts.appendChild(use);
+    if (isOwnerView){
+      const rp=document.createElement("button"); rp.className="btn"; rp.textContent=d.photo?"เปลี่ยนรูป":"ใส่รูป";
+      rp.onclick=()=>{ const inp=$("sv-rephoto"); inp.value=""; inp.onchange=async()=>{ if(!inp.files[0]) return; await attachPhoto(d, inp.files[0]); setDirty(true); renderSaved(); }; inp.click(); }; acts.appendChild(rp);
+      const up=document.createElement("button"); up.className="btn"; up.textContent="ทับด้วยแบบปัจจุบัน"; up.title="เก็บแบบที่จัดอยู่ตอนนี้แทนของเดิม ชื่อและรูปเหมือนเดิม";
+      up.onclick=()=>{ if(!confirmInline(up,"กดอีกครั้งเพื่อยืนยัน")) return; d.design=designSnap(); d.at=Date.now(); setDirty(true); renderSaved(); }; acts.appendChild(up);
+      const del=document.createElement("button"); del.className="btn ghost"; del.textContent="ลบ";
+      del.onclick=()=>{ if(!confirmInline(del,"กดอีกครั้งเพื่อลบ")) return; if (d.photo) markDelete(d.photo); catalog.designs=catalog.designs.filter(x=>x!==d); setDirty(true); renderSaved(); }; acts.appendChild(del);
+    }
+    c.append(ph,nm,sub,acts); box.appendChild(c);
+  }
+}
+function confirmInline(btn,msg){ if (btn.dataset.armed) return true; const t=btn.textContent; btn.dataset.armed=1; btn.textContent=msg; setTimeout(()=>{ delete btn.dataset.armed; btn.textContent=t; },3000); return false; }
+$("sv-save").onclick=async()=>{
+  const name=$("sv-name").value.trim(), msg=$("sv-msg");
+  if (!name){ msg.textContent="ตั้งชื่อแบบก่อนนะคะ"; $("sv-name").focus(); return; }
+  if (!allIds().length){ msg.textContent="ยังไม่มีลูกปัดในแบบนี้"; return; }
+  const d={id:"d"+Date.now().toString(36), name, design:designSnap(), at:Date.now()};
+  const file=$("sv-photo").files[0]; if (file) await attachPhoto(d, file);
+  catalog.designs=catalog.designs||[]; catalog.designs.unshift(d);
+  $("sv-name").value=""; $("sv-photo").value=""; msg.textContent="บันทึกแล้ว ลูกค้าจะเห็นแบบนี้ในหัวข้อแบบสำเร็จ";
+  setDirty(true); renderSaved();
+};
+
+/* ---------- Supabase backend (shop's own site) ---------- */
+let sb=null;
+async function sbInit(){ if (sb) return sb;
+  if (!window.supabase) await new Promise((ok,bad)=>{ const t=document.createElement("script"); t.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"; t.onload=ok; t.onerror=bad; document.head.appendChild(t); });
+  sb = window.supabase.createClient(SB.supabaseUrl, SB.anonKey);
+  return sb;
+}
+async function sbLoadCatalog(){
+  const {data,error}=await sb.from("shop").select("data").eq("id",1).maybeSingle();
+  if (error) throw error; return data && data.data;
+}
+const sbApi = { async publish(files){
+  const bucket = SB.bucket||"shop", del=[];
+  for (const p in files){ if (p==="catalog.json") continue;
+    if (files[p]===null){ del.push(p); continue; }
+    const {error}=await sb.storage.from(bucket).upload(p, files[p], {upsert:true, contentType:files[p].type||undefined});
+    if (error) throw sbErr(error); }
+  if (files["catalog.json"]){ const {error}=await sb.from("shop").upsert({id:1, data:JSON.parse(files["catalog.json"]), updated_at:new Date().toISOString()}); if (error) throw sbErr(error); }
+  if (del.length) await sb.storage.from(bucket).remove(del).catch(()=>{});
+} };
+function sbErr(e){ const m=(e && (e.message||e.error||""))+""; const x=new Error(m);
+  x.code = /row-level security|permission|not authorized|Unauthorized|JWT/i.test(m) ? "not_writer" : (e.code||e.statusCode||"error"); return x; }
+function ownerBar(session){ // small sign-in / sign-out strip for the shop owner, shown with #owner or once signed in
+  let bar=$("owner-auth"); if(!bar){ bar=document.createElement("div"); bar.id="owner-auth"; bar.style.cssText="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin:0 0 10px;font-size:.85rem;color:var(--muted)"; const h=$("tabs"); h.parentNode.insertBefore(bar,h); }
+  bar.textContent="";
+  if (session){ const t=document.createElement("span"); t.textContent="เจ้าของร้าน: "+(session.user.email||""); const o=document.createElement("button"); o.className="btn ghost"; o.textContent="ออกจากระบบ";
+    o.onclick=async()=>{ await sb.auth.signOut(); location.hash=""; location.reload(); }; bar.append(t,o); return; }
+  const inp=document.createElement("input"); inp.type="email"; inp.placeholder="อีเมลเจ้าของร้าน"; inp.style.cssText="padding:6px 10px;border:1px solid var(--line);border-radius:10px;min-width:200px";
+  const b=document.createElement("button"); b.className="btn primary"; b.textContent="ส่งลิงก์เข้าสู่ระบบ"; const m=document.createElement("span");
+  b.onclick=async()=>{ const email=inp.value.trim(); if(!email){ inp.focus(); return; } b.disabled=true; m.textContent="กำลังส่ง…";
+    const {error}=await sb.auth.signInWithOtp({email, options:{emailRedirectTo: location.origin+location.pathname+"#owner", shouldCreateUser:true}});
+    b.disabled=false; m.textContent = error ? "ส่งไม่สำเร็จ: "+error.message : "ส่งลิงก์ไปที่อีเมลแล้ว เปิดอีเมลแล้วกดลิงก์ในเครื่องนี้"; };
+  bar.append(inp,b,m);
+}
+async function sbBoot(){
+  try{ await sbInit(); }catch(e){ return; }
+  const {data:{session}} = await sb.auth.getSession();
+  if (session){ artifactApi=sbApi; enableOwner(); ownerBar(session); if (dirty) saveNow(true); }
+  else if (location.hash==="#owner") ownerBar(null);
+  sb.auth.onAuthStateChange((ev,ses)=>{ if (ev==="SIGNED_IN" && ses && !artifactApi){ artifactApi=sbApi; enableOwner(); ownerBar(ses); if (dirty) saveNow(true); } });
+}
+
+async function boot(){
+  let loaded=false;
+  if (SB){ try{ await sbInit(); const d=await sbLoadCatalog(); if (d && Array.isArray(d.beads)){ catalog=d; loaded=true; } }catch(e){} }
+  if (!loaded){
+    try{ const r=await fetch("catalog.json",{cache:"no-store"}); if(!r.ok) throw 0; catalog=await r.json(); }
+    catch(e){ catalog=JSON.parse(JSON.stringify(FALLBACK)); }
+  }
+  if(!Array.isArray(catalog.beads)) catalog.beads=[];
+  const restored = await restoreDraft();
+  catalog.beads.forEach(b=>{ b.hang=!!b.hang; if(!b.shape) b.shape="round"; });
+  cleanMissing(); seedStarter();
+  applyProductNames(); renderProductNames();
+  renderDrawer(); renderOwnerList(); commit(); resetForm(); renderSaved();
+  if(location.hash==="#owner" && !SB){ enableOwner(); showTab("owner"); }
+  if (restored){ dirty=true; $("dirty").hidden=false; $("dirty").textContent="รอบันทึก…"; setStatus("พบรายการที่ยังไม่ได้บันทึกขึ้นเว็บ กำลังบันทึกให้","");
+    if(!window.claude) setStatus("กู้คืนรายการที่ยังไม่ได้บันทึกจากเครื่องนี้แล้ว",""); }
+  if (SB){ await sbBoot(); if (artifactApi && location.hash==="#owner") showTab("owner"); return; }
+  const c = window.claude;
+  if(c && c.use){
+    c.use("artifact").then(a=>{ artifactApi=a; if(a && dirty) saveNow(true); }).catch(()=>{});
+    c.use("user").then(async u=>{ if(u && await u.canEdit()) enableOwner(); }).catch(()=>{});
+  }
+}
+boot();
+})();
+</script>
+</body></html>

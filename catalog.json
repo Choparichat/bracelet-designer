@@ -1,0 +1,1302 @@
+{
+ "version": 2,
+ "beads": [
+  {
+   "id": "s-flowerp12",
+   "name": "ดอกไม้ม่วง",
+   "along": 12,
+   "across": 12,
+   "shape": "flower",
+   "color": "#c9a8e6",
+   "price": 18,
+   "hang": false,
+   "img": null,
+   "style": "cartoon",
+   "clear": true,
+   "hole": 0
+  },
+  {
+   "id": "s-clover12",
+   "name": "โคลเวอร์เขียว",
+   "along": 12,
+   "across": 12,
+   "shape": "clover",
+   "color": "#c6e8a8",
+   "price": 15,
+   "hang": false,
+   "img": null,
+   "sample": true
+  },
+  {
+   "id": "s-flower15",
+   "name": "ดอกไม้ชมพู",
+   "along": 15,
+   "across": 15,
+   "shape": "flower",
+   "color": "#f6bfd0",
+   "price": 20,
+   "hang": false,
+   "img": null,
+   "style": "cartoon",
+   "clear": true,
+   "hole": 0
+  },
+  {
+   "id": "s-leaf18",
+   "name": "ใบไม้ใหญ่",
+   "along": 20,
+   "across": 10,
+   "shape": "leaf",
+   "color": "#a9d9a6",
+   "price": 12,
+   "hang": true,
+   "img": null,
+   "sample": true
+  },
+  {
+   "id": "s-drop15",
+   "name": "หยดน้ำเขียว",
+   "along": 15,
+   "across": 9,
+   "shape": "drop",
+   "color": "#a6d8b2",
+   "price": 12,
+   "hang": true,
+   "img": null,
+   "sample": true
+  },
+  {
+   "id": "s-heart13",
+   "name": "หัวใจใส",
+   "along": 13,
+   "across": 14,
+   "shape": "heart",
+   "color": "#f4dcdc",
+   "price": 15,
+   "hang": true,
+   "img": null,
+   "sample": true
+  },
+  {
+   "id": "s-tulip14",
+   "name": "ทิวลิปชมพู",
+   "along": 14,
+   "across": 11,
+   "shape": "tulip",
+   "color": "#f5b3c8",
+   "price": 18,
+   "hang": true,
+   "img": null,
+   "sample": true
+  },
+  {
+   "id": "s-star14",
+   "name": "ดาวครีม",
+   "along": 14,
+   "across": 14,
+   "shape": "star",
+   "color": "#f3e2a6",
+   "price": 15,
+   "hang": true,
+   "img": null,
+   "sample": true
+  },
+  {
+   "id": "s-moon14",
+   "name": "พระจันทร์ทอง",
+   "along": 14,
+   "across": 12,
+   "shape": "moon",
+   "color": "#efd58c",
+   "price": 15,
+   "hang": true,
+   "img": null,
+   "sample": true
+  },
+  {
+   "id": "s-bfly14",
+   "name": "ผีเสื้อฟ้า",
+   "along": 13,
+   "across": 16,
+   "shape": "butterfly",
+   "color": "#a9cdef",
+   "price": 18,
+   "hang": true,
+   "img": null,
+   "sample": true
+  },
+  {
+   "id": "s-rose10",
+   "name": "กุหลาบชมพู",
+   "along": 10,
+   "across": 10,
+   "shape": "rose",
+   "color": "#f3a9bf",
+   "price": 15,
+   "hang": false,
+   "img": null,
+   "sample": true
+  },
+  {
+   "id": "p5213-cupflower",
+   "name": "ลูกปัดดอกซากุระ 5 กลีบ (Pastel Orange)",
+   "along": 4,
+   "across": 7,
+   "shape": "cupflower",
+   "color": "#f5b07e",
+   "clear": true,
+   "price": 10,
+   "hang": false,
+   "style": "cartoon",
+   "hole": 0,
+   "img": null,
+   "stock": 11,
+   "stockAt": "2026-11-30T21:52:40.997Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T21:52:40.997Z",
+     "qty": 11
+    }
+   ]
+  },
+  {
+   "id": "bmx3szkypgbm",
+   "name": "ลูกปัดดอกซากุระ 5 กลีบ (Pastel Lime Green)",
+   "along": 4,
+   "across": 7,
+   "shape": "cupflower",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#c9db9b",
+   "price": 10,
+   "img": null,
+   "variantOf": "p5213-cupflower",
+   "stock": 10,
+   "stockAt": "2026-11-30T21:53:06.550Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T21:53:06.550Z",
+     "qty": 10
+    }
+   ]
+  },
+  {
+   "id": "bmx3t266p9tk",
+   "name": "ลูกปัดดอกซากุระ 5 กลีบ (Pastel Leaf Green)",
+   "along": 4,
+   "across": 7,
+   "shape": "cupflower",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#8cc084",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3szkypgbm",
+   "stock": 7,
+   "stockAt": "2026-11-30T21:54:14.099Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T21:54:14.099Z",
+     "qty": 7
+    }
+   ]
+  },
+  {
+   "id": "bmx3t3tvojc0",
+   "name": "ลูกปัดดอกซากุระ 5 กลีบ (Clear Aqua Blue)",
+   "along": 4,
+   "across": 7,
+   "shape": "cupflower",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#aedae2",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3t266p9tk",
+   "stock": 12,
+   "stockAt": "2026-11-30T22:00:34.862Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T22:00:34.862Z",
+     "qty": 12
+    }
+   ]
+  },
+  {
+   "id": "bmx3tbcbu06n",
+   "name": "ลูกปัดดอกซากุระ 5 กลีบ (Clear Baby Blue)",
+   "along": 4,
+   "across": 7,
+   "shape": "cupflower",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#a4c7e5",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3t3tvojc0",
+   "stock": 8,
+   "stockAt": "2026-11-30T22:03:02.904Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T22:01:20.522Z",
+     "qty": 7
+    },
+    {
+     "at": "2026-11-30T22:03:02.904Z",
+     "qty": 8,
+     "prev": 7
+    }
+   ]
+  },
+  {
+   "id": "bmx3tcns0bok",
+   "name": "ลูกปัดดอกซากุระ 5 กลีบ (Periwinkle Blue)",
+   "along": 4,
+   "across": 7,
+   "shape": "cupflower",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#8da4d0",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3tbcbu06n",
+   "stock": 19,
+   "stockAt": "2026-11-30T22:05:14.959Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T22:05:14.959Z",
+     "qty": 19
+    }
+   ]
+  },
+  {
+   "id": "bmx3thyy47uy",
+   "name": "ลูกปัดดอกซากุระ 5 กลีบ (Clear Crystal White)",
+   "along": 4,
+   "across": 7,
+   "shape": "cupflower",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#eceeef",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3tcns0bok",
+   "stock": 6,
+   "stockAt": "2026-11-30T22:06:24.723Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T22:06:24.723Z",
+     "qty": 6
+    }
+   ]
+  },
+  {
+   "id": "bmx3tixe8h1f",
+   "name": "ลูกปัดดอกซากุระ 5 กลีบ (Clear Rose Pink)",
+   "along": 4,
+   "across": 7,
+   "shape": "cupflower",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#e289ab",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3thyy47uy",
+   "stock": 8,
+   "stockAt": "2026-11-30T22:07:09.345Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T22:07:09.345Z",
+     "qty": 8
+    }
+   ]
+  },
+  {
+   "id": "bmx3tjybqbyv",
+   "name": "ลูกปัดดอกซากุระ 5 กลีบ (Soft Sakura Pink)",
+   "along": 4,
+   "across": 7,
+   "shape": "cupflower",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#e6b8cc",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3tixe8h1f",
+   "stock": 7,
+   "stockAt": "2026-11-30T22:09:16.105Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T22:08:02.402Z",
+     "qty": 6
+    },
+    {
+     "at": "2026-11-30T22:09:16.105Z",
+     "qty": 7,
+     "prev": 6
+    }
+   ]
+  },
+  {
+   "id": "bmx3tlamwim4",
+   "name": "ลูกปัดดอกซากุระ 5 กลีบ (Clear Lavender Purple)",
+   "along": 4,
+   "across": 7,
+   "shape": "cupflower",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#b584bc",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3tjybqbyv",
+   "stock": 17,
+   "stockAt": "2026-11-30T22:09:41.310Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T22:09:41.310Z",
+     "qty": 17
+    }
+   ]
+  },
+  {
+   "id": "s-leaf9",
+   "name": "ใบไม้เล็ก",
+   "along": 7,
+   "across": 4,
+   "shape": "leaf",
+   "color": "#9fd65a",
+   "price": 5,
+   "hang": true,
+   "img": null,
+   "style": "cartoon",
+   "hole": 0,
+   "loop": "self",
+   "clear": true
+  },
+  {
+   "id": "bmx3fqhhhszi",
+   "name": "หิน",
+   "along": 8,
+   "across": 8,
+   "shape": "custom",
+   "style": "cartoon",
+   "pts": [
+    [
+     -0.265,
+     -0.38
+    ],
+    [
+     0.206,
+     -0.317
+    ],
+    [
+     0.425,
+     -0.069
+    ],
+    [
+     0.46,
+     0.22
+    ],
+    [
+     0.24,
+     0.403
+    ],
+    [
+     -0.101,
+     0.361
+    ],
+    [
+     -0.387,
+     0.218
+    ],
+    [
+     -0.48,
+     -0.16
+    ]
+   ],
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#d793ce",
+   "price": 10,
+   "img": null
+  },
+  {
+   "id": "bmx3sgdhcblr",
+   "name": "หิน (White)",
+   "along": 8,
+   "across": 8,
+   "shape": "custom",
+   "style": "cartoon",
+   "pts": [
+    [
+     -0.274,
+     -0.157
+    ],
+    [
+     0.147,
+     -0.056
+    ],
+    [
+     0.451,
+     -0.006
+    ],
+    [
+     0.46,
+     0.22
+    ],
+    [
+     0.202,
+     0.348
+    ],
+    [
+     -0.063,
+     0.298
+    ],
+    [
+     -0.404,
+     0.272
+    ],
+    [
+     -0.5,
+     -0.098
+    ]
+   ],
+   "hang": false,
+   "hole": 0,
+   "color": "#ffffff",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3fqhhhszi"
+  },
+  {
+   "id": "bmx3w3349fw0",
+   "name": "หิน (Clear Crystal)",
+   "along": 8,
+   "across": 8,
+   "shape": "custom",
+   "style": "cartoon",
+   "pts": [
+    [
+     -0.299,
+     -0.212
+    ],
+    [
+     0.143,
+     -0.17
+    ],
+    [
+     0.425,
+     -0.069
+    ],
+    [
+     0.46,
+     0.22
+    ],
+    [
+     0.24,
+     0.356
+    ],
+    [
+     -0.059,
+     0.285
+    ],
+    [
+     -0.316,
+     0.146
+    ],
+    [
+     -0.459,
+     -0.052
+    ]
+   ],
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#ffffff",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3sgdhcblr"
+  },
+  {
+   "id": "bmx3hia9hhhx",
+   "name": "ดอกกุหลาบ",
+   "along": 8,
+   "across": 8,
+   "shape": "rose",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#e490d5",
+   "price": 10,
+   "img": null
+  },
+  {
+   "id": "bmx3hnsy04pk",
+   "name": "ดอกเดซี่ 8 กลีบ",
+   "along": 12,
+   "across": 12,
+   "shape": "daisy",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#bc65c8",
+   "price": 10,
+   "img": null
+  },
+  {
+   "id": "bmx3rp9g14no",
+   "name": "ลูกปัดเม็ดทราย 3mm",
+   "along": 3,
+   "across": 3,
+   "shape": "tube",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#ffffff",
+   "price": 10,
+   "img": null
+  },
+  {
+   "id": "bmx3en1t0bbc",
+   "name": "ลูกปัดมุกกลม 5mm",
+   "along": 5,
+   "across": 5,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#f3efe6",
+   "price": 10,
+   "img": null,
+   "stock": 52,
+   "stockAt": "2026-11-30T21:02:59.803Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T21:02:59.803Z",
+     "qty": 52
+    }
+   ]
+  },
+  {
+   "id": "p5191-bellcap",
+   "name": "ดอกระฆัง (Pearl White)",
+   "along": 7,
+   "across": 12,
+   "shape": "bell",
+   "bell": {
+    "top": 5,
+    "petals": 3,
+    "depth": 0.5
+   },
+   "color": "#f3efe8",
+   "price": 10,
+   "hang": false,
+   "style": "cartoon",
+   "hole": 0,
+   "img": null,
+   "stock": 63,
+   "stockAt": "2026-11-30T18:46:30.543Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T18:46:30.543Z",
+     "qty": 63
+    }
+   ]
+  },
+  {
+   "id": "s-bellv10",
+   "name": "ดอกไฮยาซินธ์ (Lavender)",
+   "along": 8,
+   "across": 9,
+   "shape": "bell",
+   "color": "#a34cc2",
+   "price": 15,
+   "hang": false,
+   "img": null,
+   "style": "cartoon",
+   "hole": 0,
+   "clear": true,
+   "bell": {
+    "top": 6,
+    "petals": 3,
+    "depth": 0.62
+   },
+   "stock": 44,
+   "stockAt": "2026-11-30T18:48:45.768Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T18:48:45.768Z",
+     "qty": 44
+    }
+   ]
+  },
+  {
+   "id": "bmx3m2tq3poy",
+   "name": "ดอกไฮยาซินธ์ (White)",
+   "along": 8,
+   "across": 9,
+   "shape": "bell",
+   "style": "cartoon",
+   "bell": {
+    "top": 6,
+    "petals": 3,
+    "depth": 0.62
+   },
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#ffffff",
+   "price": 15,
+   "img": null,
+   "variantOf": "s-bellv10",
+   "stock": 48,
+   "stockAt": "2026-11-30T18:52:05.050Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T18:52:05.050Z",
+     "qty": 48
+    }
+   ]
+  },
+  {
+   "id": "p5192-sakura-pink",
+   "name": "ดอกเหมย (Pear White)",
+   "along": 10,
+   "across": 10,
+   "shape": "sakura",
+   "color": "#f8f9f5",
+   "clear": true,
+   "price": 10,
+   "hang": false,
+   "style": "cartoon",
+   "hole": 1.5,
+   "holeType": "round",
+   "img": null,
+   "stock": 102,
+   "stockAt": "2026-11-30T18:54:49.506Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T18:54:49.506Z",
+     "qty": 102
+    }
+   ]
+  },
+  {
+   "id": "bmx3iwd4nynj",
+   "name": "ดอกเหมย (Pastel Lavender)",
+   "along": 10,
+   "across": 10,
+   "shape": "sakura",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#cf6fdc",
+   "price": 10,
+   "img": null,
+   "variantOf": "p5192-sakura-pink",
+   "stock": 68,
+   "stockAt": "2026-11-30T18:57:31.637Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T18:57:31.637Z",
+     "qty": 68
+    }
+   ]
+  },
+  {
+   "id": "bmx3j9t6jwra",
+   "name": "ดอกเหมย (Sky Blue)",
+   "along": 10,
+   "across": 10,
+   "shape": "sakura",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#9ec5f8",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3j8x7oam4",
+   "stock": 101,
+   "stockAt": "2026-11-30T19:02:04.981Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T19:02:04.981Z",
+     "qty": 101
+    }
+   ]
+  },
+  {
+   "id": "bmx3j8x7oam4",
+   "name": "ดอกเหมย (Aqua Blue)",
+   "along": 10,
+   "across": 10,
+   "shape": "sakura",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#a8e6e2",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3iwd4nynj",
+   "stock": 61,
+   "stockAt": "2026-11-30T18:59:20.559Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T18:59:20.559Z",
+     "qty": 61
+    }
+   ]
+  },
+  {
+   "id": "bmx3k524am11",
+   "name": "ดอกเหมย (Sakura Pink)",
+   "along": 10,
+   "across": 10,
+   "shape": "sakura",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#f4a6a8",
+   "price": 10,
+   "img": null,
+   "variantOf": "p5195-sakura-red",
+   "stock": 100,
+   "stockAt": "2026-11-30T19:04:24.637Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T19:04:24.637Z",
+     "qty": 100
+    }
+   ]
+  },
+  {
+   "id": "p5195-sakura-red",
+   "name": "ดอกเหมย (Poppy Red)",
+   "along": 10,
+   "across": 10,
+   "shape": "sakura",
+   "color": "#d8384e",
+   "clear": true,
+   "price": 10,
+   "hang": false,
+   "style": "cartoon",
+   "hole": 1.5,
+   "holeType": "round",
+   "img": null,
+   "stock": 104,
+   "stockAt": "2026-11-30T19:07:26.506Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T19:07:26.506Z",
+     "qty": 104
+    }
+   ]
+  },
+  {
+   "id": "p5193-sakura-pearl",
+   "name": "ซากุระ (Pearl White)",
+   "along": 14,
+   "across": 14,
+   "shape": "sakura2",
+   "color": "#ece9dd",
+   "price": 10,
+   "hang": false,
+   "style": "cartoon",
+   "hole": 1.5,
+   "holeType": "round",
+   "img": null,
+   "stock": 35,
+   "stockAt": "2026-11-30T19:08:55.329Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T19:08:55.329Z",
+     "qty": 35
+    }
+   ]
+  },
+  {
+   "id": "bmx3lh3usv5g",
+   "name": "ซากุระ (Crystal Clear)",
+   "along": 14,
+   "across": 14,
+   "shape": "sakura2",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#f2f4f7",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3l9sx2imc",
+   "stock": 102,
+   "stockAt": "2026-11-30T19:14:45.433Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T19:14:45.433Z",
+     "qty": 102
+    }
+   ]
+  },
+  {
+   "id": "bmx3j1oiaxb6",
+   "name": "ซากุระ (Lavender)",
+   "along": 15,
+   "across": 15,
+   "shape": "sakura2",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#b898d9",
+   "price": 10,
+   "img": null,
+   "variantOf": "p5194-sakura-clear",
+   "stock": 104,
+   "stockAt": "2026-11-30T19:22:10.143Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T19:16:50.114Z",
+     "qty": 53
+    },
+    {
+     "at": "2026-11-30T19:22:10.143Z",
+     "qty": 104,
+     "prev": 53
+    }
+   ]
+  },
+  {
+   "id": "p5194-sakura-clear",
+   "name": "ซากุระ (Cornflower Blue)",
+   "along": 14,
+   "across": 14,
+   "shape": "sakura2",
+   "color": "#5b8fd6",
+   "clear": true,
+   "price": 10,
+   "hang": false,
+   "style": "cartoon",
+   "hole": 1.5,
+   "holeType": "round",
+   "img": null,
+   "stock": 102,
+   "stockAt": "2026-11-30T19:22:22.111Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T19:22:22.111Z",
+     "qty": 102
+    }
+   ]
+  },
+  {
+   "id": "bmx3l9sx2imc",
+   "name": "ซากุระ (Rose Pink)",
+   "along": 14,
+   "across": 14,
+   "shape": "sakura2",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#e87a88",
+   "price": 10,
+   "img": null,
+   "variantOf": "p5194-sakura-clear",
+   "stock": 103,
+   "stockAt": "2026-11-30T19:25:49.297Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T19:25:49.297Z",
+     "qty": 103
+    }
+   ]
+  },
+  {
+   "id": "s-starframe12",
+   "name": "ดาวโปร่งเงิน",
+   "along": 10,
+   "across": 10,
+   "shape": "star",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "hole": 1,
+   "holeType": "outline",
+   "img": null,
+   "stock": 37,
+   "style": "cartoon",
+   "stockAt": "2026-11-30T13:41:09.518Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T13:41:09.518Z",
+     "qty": 37,
+     "prev": 37
+    }
+   ]
+  },
+  {
+   "id": "bmx3bz9uc3sv",
+   "name": "ปีกนางฟ้า",
+   "along": 10.3,
+   "across": 10.1,
+   "shape": "wing",
+   "style": "cartoon",
+   "hang": true,
+   "hole": 1.5,
+   "holeType": "outline",
+   "color": "#c9cdd4",
+   "price": 10,
+   "img": null,
+   "stock": 10,
+   "stockAt": "2026-11-30T13:55:47.220Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T13:55:47.220Z",
+     "qty": 10
+    }
+   ]
+  },
+  {
+   "id": "bmx3bpin4dqp",
+   "name": "หัวใจโปร่งเงิน",
+   "along": 11,
+   "across": 11,
+   "shape": "heart",
+   "style": "cartoon",
+   "hang": true,
+   "hole": 1,
+   "holeType": "outline",
+   "color": "#c9cdd4",
+   "price": 10,
+   "img": null,
+   "stock": 50,
+   "stockAt": "2026-11-30T19:35:40.216Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T13:48:12.064Z",
+     "qty": 49
+    },
+    {
+     "at": "2026-11-30T19:35:40.216Z",
+     "qty": 50,
+     "prev": 49
+    }
+   ]
+  },
+  {
+   "id": "p5196-flower-frame",
+   "name": "ดอกไม้โปร่งเงิน",
+   "along": 16,
+   "across": 16,
+   "shape": "flower",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 1.6,
+   "holeType": "outline",
+   "img": null,
+   "stock": 47,
+   "stockAt": "2026-11-30T19:33:43.705Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T19:33:43.705Z",
+     "qty": 47
+    }
+   ]
+  },
+  {
+   "id": "p5197-wingkey-l",
+   "name": "กุญแจปีกเงิน (ใหญ่)",
+   "along": 22,
+   "across": 20,
+   "shape": "wingkey",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 0,
+   "img": null,
+   "stock": 12,
+   "stockAt": "2026-11-30T19:56:58.290Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T19:56:58.290Z",
+     "qty": 12
+    }
+   ]
+  },
+  {
+   "id": "p5198-bfly-frame",
+   "name": "ผีเสื้อโปร่งเงิน",
+   "along": 13,
+   "across": 21,
+   "shape": "butterfly",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 1.2,
+   "holeType": "outline",
+   "img": null,
+   "stock": 18,
+   "stockAt": "2026-11-30T20:05:02.358Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T20:05:02.358Z",
+     "qty": 18
+    }
+   ]
+  },
+  {
+   "id": "p5199-moonstar",
+   "name": "พระจันทร์ดาวโปร่งเงิน",
+   "along": 16,
+   "across": 13,
+   "shape": "moonstar",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 0.8,
+   "holeType": "outline",
+   "img": null,
+   "stock": 20,
+   "stockAt": "2026-11-30T20:18:24.610Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T20:18:24.610Z",
+     "qty": 20
+    }
+   ]
+  },
+  {
+   "id": "p5200-heartlock",
+   "name": "แม่กุญแจหัวใจมีปีก",
+   "along": 12.5,
+   "across": 17.5,
+   "shape": "heartlock",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 0,
+   "img": null,
+   "stock": 10,
+   "stockAt": "2026-11-30T20:28:29.176Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T20:28:29.176Z",
+     "qty": 10
+    }
+   ]
+  },
+  {
+   "id": "p5201-wingkey-s",
+   "name": "กุญแจปีกเงิน (เล็ก)",
+   "along": 13.5,
+   "across": 15,
+   "shape": "wingkey",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 0,
+   "img": null,
+   "stock": 10,
+   "stockAt": "2026-11-30T20:09:26.773Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T20:09:26.773Z",
+     "qty": 10
+    }
+   ]
+  },
+  {
+   "id": "p5202-heart-frame",
+   "name": "หัวใจโปร่งเงิน (หนา)",
+   "along": 14.5,
+   "across": 16.5,
+   "shape": "heartring",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 2.2,
+   "holeType": "outline",
+   "img": null,
+   "stock": 10,
+   "stockAt": "2026-11-30T20:31:01.016Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T20:31:01.016Z",
+     "qty": 10
+    }
+   ],
+   "loop": "toggle",
+   "clasp": "ring",
+   "pair": "p5203-arrowbar"
+  },
+  {
+   "id": "p5203-arrowbar",
+   "name": "ไม้ toggle ลูกศร",
+   "along": 6.5,
+   "across": 22,
+   "shape": "arrowbar",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 0,
+   "img": null,
+   "loop": "toggle",
+   "clasp": "bar",
+   "pair": "p5202-heart-frame",
+   "stock": 10,
+   "stockAt": "2026-11-30T20:43:20.556Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T20:43:20.556Z",
+     "qty": 10
+    }
+   ]
+  },
+  {
+   "id": "p5204-sparkle",
+   "name": "ดาวสี่แฉกหางยาวเงิน",
+   "along": 22,
+   "across": 10,
+   "shape": "sparkle",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 0,
+   "img": null,
+   "stock": 10,
+   "stockAt": "2026-11-30T20:53:04.257Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T20:53:04.257Z",
+     "qty": 10
+    }
+   ]
+  },
+  {
+   "id": "p5205-bow",
+   "name": "โบว์โปร่งเงิน",
+   "along": 17,
+   "across": 18.5,
+   "shape": "bow",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 0,
+   "img": null,
+   "stock": 10,
+   "stockAt": "2026-11-30T20:55:42.445Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T20:55:42.445Z",
+     "qty": 10
+    }
+   ]
+  },
+  {
+   "id": "p5206-toggle-ring",
+   "name": "ตะขอ toggle ดอกไม้ (ห่วง)",
+   "along": 15,
+   "across": 15,
+   "shape": "flower",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 5,
+   "holeType": "round",
+   "img": null,
+   "loop": "toggle",
+   "clasp": "ring",
+   "pair": "p5206-toggle-bar",
+   "stock": 8,
+   "stockAt": "2026-11-30T20:49:48.076Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T20:49:48.076Z",
+     "qty": 8
+    }
+   ]
+  },
+  {
+   "id": "p5206-toggle-bar",
+   "name": "ตะขอ toggle (ก้าน)",
+   "along": 2,
+   "across": 18,
+   "shape": "tube",
+   "color": "#c9cdd4",
+   "price": 10,
+   "hang": true,
+   "style": "cartoon",
+   "hole": 0,
+   "img": null,
+   "loop": "toggle",
+   "clasp": "bar",
+   "pair": "p5206-toggle-ring",
+   "stock": 8,
+   "stockAt": "2026-11-30T20:49:53.102Z",
+   "stockLog": [
+    {
+     "at": "2026-11-30T20:49:53.102Z",
+     "qty": 8
+    }
+   ]
+  },
+  {
+   "id": "p5214-plumeria",
+   "name": "ดอกลิลลี่ชมพู",
+   "along": 10,
+   "across": 10,
+   "shape": "plumeria",
+   "color": "#dc93ad",
+   "clear": true,
+   "price": 10,
+   "hang": false,
+   "style": "cartoon",
+   "hole": 1.5,
+   "holeType": "round",
+   "img": null
+  }
+ ]
+}
