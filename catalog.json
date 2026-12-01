@@ -586,6 +586,20 @@
    ]
   },
   {
+   "id": "bmx3zpk11gi1",
+   "name": "ลูกปัดเม็ดทราย 4mm (Clear)",
+   "along": 3,
+   "across": 4,
+   "shape": "tube",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#c9cdd4",
+   "price": 10,
+   "img": null
+  },
+  {
    "id": "bmx3rp9g14no",
    "name": "ลูกปัดเม็ดทราย 3mm",
    "along": 3,
@@ -1467,11 +1481,11 @@
    ]
   },
   {
-   "id": "bmx3zpk11gi1",
-   "name": "ลูกปัดเม็ดทราย 4mm (Clear)",
-   "along": 3,
-   "across": 4,
-   "shape": "tube",
+   "id": "bmx401k2jngq",
+   "name": "ลูกปัดเม็ดกลมใส 6mm (Clear)",
+   "along": 5,
+   "across": 6,
+   "shape": "round",
    "style": "cartoon",
    "hang": false,
    "clear": true,
