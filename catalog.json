@@ -978,7 +978,15 @@
    "hole": 0,
    "color": "#f0f2f5",
    "price": 10,
-   "img": null
+   "img": null,
+   "stock": 86,
+   "stockAt": "2026-12-01T03:50:57.411Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T03:50:57.411Z",
+     "qty": 86
+    }
+   ]
   },
   {
    "id": "bmx401k2jngq",
