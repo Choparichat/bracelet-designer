@@ -869,8 +869,10 @@ function drawItem(g0, defs, b, w, h){
 function beadIcon(b, size=56){
   const s = document.createElementNS(SVGNS,"svg"); s.setAttribute("viewBox",`-${size/2} -${size/2} ${size} ${size}`);
   const defs = el("defs",{},s);
-  // mid-grey tile in both themes: white/clear beads vanish on white, dark beads vanish on black (owner's request)
-  el("rect",{x:-size/2,y:-size/2,width:size,height:size,rx:size*0.16,fill:"#b9b7bd"},s);
+  // soft grey spotlight in both themes: white/clear beads vanish on white, dark beads vanish on black (owner's request)
+  const sg=el("radialGradient",{id:"spot"+(gid++),cx:"50%",cy:"50%",r:"50%"},defs);
+  el("stop",{offset:"0%","stop-color":"#cfcdd3","stop-opacity":"0.95"},sg); el("stop",{offset:"55%","stop-color":"#b9b7bd","stop-opacity":"0.75"},sg); el("stop",{offset:"100%","stop-color":"#b9b7bd","stop-opacity":"0"},sg);
+  el("circle",{cx:0,cy:0,r:size/2,fill:`url(#${sg.id})`},s); // soft spotlight, no hard box
   const extra = b.hang && !(isToggle(b) && TOGGLE_LOOP[b.shape]) ? 0.16 : 0;
   const k = (size*(0.8-extra))/Math.max(b.along,b.across);
   const w=b.across*k, h=b.along*k;
