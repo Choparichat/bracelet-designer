@@ -651,6 +651,20 @@
    "img": null
   },
   {
+   "id": "bmx40zuwpq67",
+   "name": "ลูกปัดเม็ดทราย 3mm (Soft Peach Pink)",
+   "along": 3,
+   "across": 3,
+   "shape": "tube",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#f4c8c6",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3rp9g14no"
+  },
+  {
    "id": "bmx3en1t0bbc",
    "name": "ลูกปัดมุกกลม 5mm (White)",
    "along": 5,
