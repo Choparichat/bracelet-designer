@@ -699,10 +699,12 @@
    "style": "cartoon",
    "hang": false,
    "hole": 0,
-   "color": "#e8b2a6",
+   "color": "#f3e6d6",
    "price": 10,
    "img": null,
-   "variantOf": "bmx3en1t0bbc"
+   "variantOf": "bmx3en1t0bbc",
+   "color2": "#d9467f",
+   "mix": 0.45
   },
   {
    "id": "bmx3x5zm6wze",

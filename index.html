@@ -365,6 +365,10 @@ textarea.copy{position:absolute;left:-9999px}
             <span class="swatches" id="swatches"><button type="button" data-c="#c9cdd4" aria-label="สีเงิน"></button><button type="button" data-c="#d4b05a" aria-label="สีทอง"></button><button type="button" data-c="#d8a48f" aria-label="สีโรสโกลด์"></button><button type="button" data-c="#2b2a30" aria-label="สีดำ"></button><button type="button" data-c="#f3efe6" aria-label="สีขาวมุก"></button></span>
             <span id="swatch-name" style="font-size:.75rem">สีเงิน</span>
           </label>
+          <label class="f">สีที่สอง (ไล่สี)
+            <span style="display:flex;gap:6px;align-items:center"><input id="f-mix-on" type="checkbox" style="width:auto"><input id="f-color2" type="color" value="#e0457b" style="height:40px;padding:3px;flex:1" disabled></span>
+            <span style="display:flex;gap:6px;align-items:center;font-size:.75rem">น้อย<input id="f-mix" type="range" min="15" max="85" value="45" style="flex:1" disabled>มาก</span>
+          </label>
           <label class="f">รูตรงกลาง
             <select id="f-holetype"><option value="">ไม่มี</option><option value="outline">โปร่งตามรูปทรง (แบบกรอบ)</option><option value="round">รูกลม</option></select>
           </label>
@@ -805,6 +809,14 @@ function drawItem(g0, defs, b, w, h){
     el("stop",{offset:"100%","stop-color":shade(c,-0.35)},rg);
     const glassy = shapeD(b) || b.clear;
     shapeEl(b,w,h,{fill:`url(#${id}f)`,"fill-opacity":b.clear?"0.42":glassy?"0.94":"1",stroke:glassy?shade(c,b.clear?-0.35:-0.25):"none","stroke-width":glassy?(b.clear?1.2:1.2/Math.max(w,h)):0,"stroke-opacity":b.clear?"0.85":"0.6","vector-effect":"non-scaling-stroke"},g);
+    if (b.color2){ // two-tone bead: the second colour washes in from the lower-right side
+      const m=Math.min(0.85,Math.max(0.15,b.mix||0.45)), c2=b.color2;
+      const lg=el("linearGradient",{id:id+"x",x1:"0.1",y1:"0.05",x2:"0.9",y2:"0.95"},defs);
+      el("stop",{offset:`${Math.round((1-m)*70)}%`,"stop-color":c2,"stop-opacity":"0"},lg);
+      el("stop",{offset:`${Math.round(100-m*45)}%`,"stop-color":c2,"stop-opacity":"0.85"},lg);
+      el("stop",{offset:"100%","stop-color":shade(c2,-0.2),"stop-opacity":"0.95"},lg);
+      shapeEl(b,w,h,{fill:`url(#${id}x)`,"fill-opacity":b.clear?"0.5":"1","pointer-events":"none"},g);
+    }
     const roseArt = b.shape==="rose" && !(b.pts && b.pts.length>2);
     if (roseArt) drawRosePetals(g, c, w, h);
     if (b.shape==="leaf" && !(b.pts && b.pts.length>2)){ // engraved veins: dark groove with a light edge
@@ -1875,6 +1887,8 @@ function syncSwatch(){ const v=$("f-color").value.toLowerCase(); document.queryS
 document.querySelectorAll("#swatches button").forEach(b=>{ b.style.background=`radial-gradient(circle at 35% 30%, ${shade(b.dataset.c,0.5)}, ${b.dataset.c} 55%, ${shade(b.dataset.c,-0.35)})`;
   b.addEventListener("click",()=>{ $("f-color").value=b.dataset.c; imgTouched=true; syncSwatch(); drawCrop(); }); });
 $("f-color").addEventListener("input",syncSwatch);
+function syncMix(){ const on=$("f-mix-on").checked; $("f-color2").disabled=$("f-mix").disabled=!on; }
+$("f-mix-on").addEventListener("change",syncMix);
 function syncHole(){ const t=$("f-holetype").value; $("f-hole-f").hidden=!t; $("f-hole-lbl").textContent = t==="outline" ? "ความหนากรอบ (มม.)" : "ความกว้างรู (มม.)"; }
 $("f-holetype").addEventListener("input",()=>{ syncHole(); drawCrop(); });
 $("rotate").onclick=()=>{ if(!srcImg) return; rot=(rot+1)%4; imgTouched=true; drawCrop(); };
@@ -1909,7 +1923,7 @@ $("nophoto").onclick=()=>{ srcImg=null; keepImg=false; if($("f-shape").value==="
 function resetForm(){
   editingId=null; variantOf=null; srcImg=null; rot=0; panX=0; panY=0; imgTouched=false; keepImg=true;
   $("f-finish").value=""; formPts=null; activePt=-1; $("f-bell-top").value=6; $("f-bell-petals").value=5; $("f-bell-depth").value=55;
-  $("f-name").value=""; $("f-along").value=8; $("f-across").value=8; $("f-shape").value="round"; $("f-style").value="cartoon"; $("f-hang").value="0"; syncClasp(); $("f-holetype").value=""; $("f-hole").value=1.5; syncHole(); $("f-stock").value=""; $("f-stock-at").textContent=""; $("f-price").value=10; $("f-color").value="#c9cdd4"; syncSwatch();
+  $("f-name").value=""; $("f-along").value=8; $("f-across").value=8; $("f-shape").value="round"; $("f-style").value="cartoon"; $("f-hang").value="0"; syncClasp(); $("f-holetype").value=""; $("f-hole").value=1.5; syncHole(); $("f-stock").value=""; $("f-stock-at").textContent=""; $("f-price").value=10; $("f-color").value="#c9cdd4"; syncSwatch(); $("f-mix-on").checked=false; $("f-color2").value="#e0457b"; $("f-mix").value=45; syncMix();
   checkSize();
   $("form-title").textContent="เพิ่มลูกปัด / ชาร์มใหม่"; $("f-save").textContent="เพิ่มลงแค็ตตาล็อก"; $("f-cancel").hidden=true; drawCrop();
 }
@@ -1922,7 +1936,7 @@ $("f-save").onclick=async()=>{
   const existing = editingId ? beadById(editingId) : null;
   if (shape==="free" && !srcImg && !(existing && existing.img && keepImg)){ setStatus("ทรง \"ตามรูปทรงในภาพ\" ต้องมีรูป เลือกรูปก่อน หรือเปลี่ยนเป็นทรงอื่น","err"); return; }
   const id = existing ? existing.id : "b"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-  const bead = {id,name,along,across,shape,style,pts:(formPts && shape!=="free")?formPts.map(q=>[Math.round(q[0]*1000)/1000,Math.round(q[1]*1000)/1000].concat(q[2]?[1]:[])):undefined,bell:shape==="bell"?{top:parseFloat($("f-bell-top").value)||undefined, petals:parseInt($("f-bell-petals").value)||5, depth:(parseFloat($("f-bell-depth").value)||0)/100}:undefined,hang:$("f-hang").value!=="0",clear:$("f-finish").value==="clear"||undefined,loop:$("f-hang").value==="2"?"self":$("f-hang").value==="3"?"toggle":undefined,clasp:$("f-hang").value==="3"?$("f-clasp").value:undefined,pair:($("f-hang").value==="3"&&$("f-pair").value)||undefined,hole:$("f-holetype").value?(parseFloat($("f-hole").value)||0):0,holeType:$("f-holetype").value||undefined,color:$("f-color").value,price:parseFloat($("f-price").value)||0,img: existing?existing.img:null};
+  const bead = {id,name,along,across,shape,style,pts:(formPts && shape!=="free")?formPts.map(q=>[Math.round(q[0]*1000)/1000,Math.round(q[1]*1000)/1000].concat(q[2]?[1]:[])):undefined,bell:shape==="bell"?{top:parseFloat($("f-bell-top").value)||undefined, petals:parseInt($("f-bell-petals").value)||5, depth:(parseFloat($("f-bell-depth").value)||0)/100}:undefined,hang:$("f-hang").value!=="0",clear:$("f-finish").value==="clear"||undefined,loop:$("f-hang").value==="2"?"self":$("f-hang").value==="3"?"toggle":undefined,clasp:$("f-hang").value==="3"?$("f-clasp").value:undefined,pair:($("f-hang").value==="3"&&$("f-pair").value)||undefined,hole:$("f-holetype").value?(parseFloat($("f-hole").value)||0):0,holeType:$("f-holetype").value||undefined,color:$("f-color").value,color2:$("f-mix-on").checked?$("f-color2").value:undefined,mix:$("f-mix-on").checked?(+$("f-mix").value)/100:undefined,price:parseFloat($("f-price").value)||0,img: existing?existing.img:null};
   if (style==="cartoon" && shape!=="free"){ if (bead.img) markDelete(bead.img); bead.img=null; }
   else if (srcImg && (imgTouched || !existing || !existing.img)){
     const {blob,color,ext}=await exportCrop();
@@ -1945,7 +1959,7 @@ function editBead(id){
   $("f-finish").value=b.clear?"clear":"";
   { const bl=b.bell||{}; $("f-bell-top").value = bl.top || Math.round((b.across||10)*0.6*2)/2; $("f-bell-petals").value = bl.petals||5; $("f-bell-depth").value = Math.round((bl.depth==null?0.55:bl.depth)*100); }
   formPts = b.pts && b.pts.length>2 ? b.pts.map(q=>q.slice()) : b.shape==="custom" ? DEFAULT_PTS.map(q=>q.slice()) : null; activePt=-1;
-  $("f-name").value=b.name; $("f-along").value=b.along; $("f-across").value=b.across; $("f-shape").value=b.shape||"round"; $("f-style").value=b.style||(b.img?"photo":"cartoon"); $("f-hang").value=b.loop==="toggle"?"3":b.hang?(b.loop==="self"?"2":"1"):"0"; $("f-clasp").value=b.clasp==="bar"?"bar":"ring"; syncClasp(); $("f-pair").value=b.pair||""; $("f-holetype").value=holeType(b); $("f-hole").value=b.hole||1.5; syncHole(); $("f-stock").value=hasStock(b)?b.stock:""; $("f-stock-at").textContent=b.stockAt?`กรอกล่าสุด ${thDate(b.stockAt)}`:""; $("f-price").value=b.price||0; $("f-color").value=b.color||"#cccccc"; syncSwatch();
+  $("f-name").value=b.name; $("f-along").value=b.along; $("f-across").value=b.across; $("f-shape").value=b.shape||"round"; $("f-style").value=b.style||(b.img?"photo":"cartoon"); $("f-hang").value=b.loop==="toggle"?"3":b.hang?(b.loop==="self"?"2":"1"):"0"; $("f-clasp").value=b.clasp==="bar"?"bar":"ring"; syncClasp(); $("f-pair").value=b.pair||""; $("f-holetype").value=holeType(b); $("f-hole").value=b.hole||1.5; syncHole(); $("f-stock").value=hasStock(b)?b.stock:""; $("f-stock-at").textContent=b.stockAt?`กรอกล่าสุด ${thDate(b.stockAt)}`:""; $("f-price").value=b.price||0; $("f-color").value=b.color||"#cccccc"; syncSwatch(); $("f-mix-on").checked=!!b.color2; $("f-color2").value=b.color2||"#e0457b"; $("f-mix").value=Math.round((b.mix||0.45)*100); syncMix();
   checkSize();
   $("form-title").textContent=`แก้ไข: ${b.name}`; $("f-save").textContent="บันทึกการแก้ไข"; $("f-cancel").hidden=false;
   srcImg=null; rot=0; panX=0; panY=0;
