@@ -1295,30 +1295,8 @@
    ]
   },
   {
-   "id": "p5193-sakura-pearl",
-   "name": "ซากุระ (Pearl White)",
-   "along": 14,
-   "across": 14,
-   "shape": "sakura2",
-   "color": "#ece9dd",
-   "price": 10,
-   "hang": false,
-   "style": "cartoon",
-   "hole": 1.5,
-   "holeType": "round",
-   "img": null,
-   "stock": 35,
-   "stockAt": "2026-11-30T19:08:55.329Z",
-   "stockLog": [
-    {
-     "at": "2026-11-30T19:08:55.329Z",
-     "qty": 35
-    }
-   ]
-  },
-  {
    "id": "bmx46j9co8ol",
-   "name": "ซากุระ (Pearl White) สีใหม่",
+   "name": "ซากุระ (Pearl White)",
    "along": 14,
    "across": 14,
    "shape": "sakura2",
