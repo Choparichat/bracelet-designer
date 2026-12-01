@@ -1447,8 +1447,8 @@
   {
    "id": "p-crystal-bicone",
    "name": "ลูกปัดคริสตัล",
-   "along": 8,
-   "across": 8,
+   "along": 6,
+   "across": 6,
    "shape": "bicone",
    "style": "cartoon",
    "hang": false,
