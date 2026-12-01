@@ -1317,6 +1317,21 @@
    ]
   },
   {
+   "id": "bmx46j9co8ol",
+   "name": "ซากุระ (Pearl White) สีใหม่",
+   "along": 14,
+   "across": 14,
+   "shape": "sakura2",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#ffffff",
+   "price": 10,
+   "img": null,
+   "variantOf": "p5193-sakura-pearl"
+  },
+  {
    "id": "bmx3lh3usv5g",
    "name": "ซากุระ (Crystal Clear)",
    "along": 14,
@@ -1899,23 +1914,6 @@
      "qty": 8
     }
    ]
-  },
-  {
-   "id": "p-puffflower-purple",
-   "name": "ดอกไม้ใสเกสรม่วง",
-   "along": 12,
-   "across": 12,
-   "shape": "puffflower",
-   "style": "cartoon",
-   "hang": false,
-   "clear": true,
-   "hole": 0,
-   "color": "#efe9d2",
-   "color2": "#d9c6f2",
-   "mix": 0.35,
-   "center": "#8a4fd0",
-   "price": 10,
-   "img": null
   }
  ],
  "designs": [
