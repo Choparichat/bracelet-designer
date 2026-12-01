@@ -763,6 +763,22 @@
    ]
   },
   {
+   "id": "bmx424ohgu2e",
+   "name": "ลูกปัดมุกกลม 6mm (Lemon & Cream)",
+   "along": 5,
+   "across": 6,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#d5c669",
+   "color2": "#e5e0d3",
+   "mix": 0.45,
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx41qboeva0"
+  },
+  {
    "id": "bmx3x5zm6wze",
    "name": "ลูกปัดมุกกลม 8mm (Pearl White)",
    "along": 8,
