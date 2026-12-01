@@ -1333,7 +1333,15 @@
    "color": "#e8d4be",
    "price": 10,
    "img": null,
-   "variantOf": "p5214-plumeria"
+   "variantOf": "p5214-plumeria",
+   "stock": 16,
+   "stockAt": "2026-12-01T00:31:07.431Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T00:31:07.431Z",
+     "qty": 16
+    }
+   ]
   }
  ],
  "designs": [
