@@ -586,6 +586,21 @@
    ]
   },
   {
+   "id": "bmx40m2lyv2s",
+   "name": "ลูกปัดคริสตัล 8mm (Sakura Pink)",
+   "along": 8,
+   "across": 7,
+   "shape": "bicone",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#f29bb5",
+   "price": 5,
+   "img": null,
+   "variantOf": "p-crystal-bicone"
+  },
+  {
    "id": "bmx3zpk11gi1",
    "name": "ลูกปัดเม็ดทราย 4mm (Clear)",
    "along": 3,
@@ -662,6 +677,19 @@
    "clear": true,
    "hole": 0,
    "color": "#c9cdd4",
+   "price": 10,
+   "img": null
+  },
+  {
+   "id": "bmx40bvejp3w",
+   "name": "ลูกปัดมุกกลม 4mm (Pastel Pink)",
+   "along": 4,
+   "across": 4,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#f4b8ca",
    "price": 10,
    "img": null
   },
@@ -1493,19 +1521,6 @@
      "qty": 8
     }
    ]
-  },
-  {
-   "id": "bmx40bvejp3w",
-   "name": "ลูกปัดมุกกลม 4mm (Pastel Pink)",
-   "along": 4,
-   "across": 4,
-   "shape": "round",
-   "style": "cartoon",
-   "hang": false,
-   "hole": 0,
-   "color": "#f4b8ca",
-   "price": 10,
-   "img": null
   }
  ],
  "designs": [
