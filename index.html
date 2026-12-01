@@ -335,6 +335,7 @@ textarea.copy{position:absolute;left:-9999px}
               <option value="moonstar">พระจันทร์กับดาว</option>
               <option value="arrowbar">ไม้ toggle ลูกศร</option>
               <option value="heartring">หัวใจห่วงตะขอ T (เอียง มีห่วงที่แก้ม)</option>
+              <option value="bicone">คริสตัลหัวเพชร (bicone)</option>
               <option value="cupflower">ดอกไม้ถ้วย (หมวกลูกปัด กลีบมน)</option>
               <option value="plumeria">ดอกลิลลี่ (5 กลีบยาว ปลายมน)</option>
               <option value="tulip">ทิวลิป</option>
@@ -662,6 +663,8 @@ const SHAPES = {
   sakura: sakuraD(0.25), sakura2: sakuraD(1),
   wingkey: wingKeyD, heartlock: heartLockD, heartring: heartRingD, cupflower: CUPFLOWER_D, plumeria: plumeriaD, bow: bowD, sparkle: sparkleD, arrowbar: arrowBarD,
   moonstar: null,
+  // faceted crystal bicone: two cones meeting at a narrow girdle, small flat ends where the hole runs through
+  bicone: "M-0.1 -0.5 L0.1 -0.5 L0.5 -0.03 L0.5 0.03 L0.1 0.5 L-0.1 0.5 L-0.5 0.03 L-0.5 -0.03Z",
   daisy: polar(t=>0.5*(0.82+0.18*Math.pow(Math.abs(Math.cos(4*(t+Math.PI/2))),0.45)), 200),
   rose: polar(t=>0.5*(0.88+0.12*Math.pow(Math.abs(Math.cos(2.5*(t+Math.PI/2))),0.6)), 150),
   tulip: "M-0.42 -0.48 L-0.2 -0.28 L0 -0.5 L0.2 -0.28 L0.42 -0.48 C0.48 0.1 0.32 0.5 0 0.5 C-0.32 0.5 -0.48 0.1 -0.42 -0.48Z",
@@ -688,6 +691,7 @@ const DETAIL = {
   cupflower: "M0.17 0.32 C0.2 0.1 0.22 -0.12 0.18 -0.36 M-0.17 0.32 C-0.2 0.1 -0.22 -0.12 -0.18 -0.36 M-0.43 0.02 C-0.2 -0.1 0.2 -0.1 0.43 0.02 M0 0.42 L0 0.18",
   plumeria: circD(0,0,0.13)+" "+[0,1,2,3,4].map(k=>rotD("M0 -0.15 Q-0.01 -0.3 0.0 -0.43 M-0.07 -0.2 Q-0.1 -0.32 -0.08 -0.4",k*72-4)).join(" "),
   heartring: circD(-0.4,-0.395,0.1),
+  bicone: "M-0.5 -0.03 L0.5 -0.03 M-0.5 0.03 L0.5 0.03"+[-0.34,-0.12,0.12,0.34].map(x=>` M${x} -0.03 L${(x*0.2).toFixed(3)} -0.5 M${x} 0.03 L${(x*0.2).toFixed(3)} 0.5`).join("")+" M-0.1 -0.5 L-0.1 -0.45 M0.1 -0.5 L0.1 -0.45",
   arrowbar: "M-0.46 0.1 L-0.46 0.42 M-0.41 0.1 L-0.41 0.42 M-0.03 -0.02 L-0.03 0.48 M0.03 -0.02 L0.03 0.48",
   wingkey: xf(KEY_WING_LINES,0.33,0.23,0.17,-0.38)+" "+xf(KEY_WING_LINES,-0.33,0.23,-0.17,-0.38),
   heartlock: "M0.37 -0.13 L0.47 -0.19 M0.37 -0.09 L0.48 -0.12 M-0.37 -0.13 L-0.47 -0.19 M-0.37 -0.09 L-0.48 -0.12",
@@ -1960,7 +1964,7 @@ function variantBead(id){
   setTimeout(()=>{ $("f-name").focus(); $("f-name").select(); }, 350);
 }
 const confirmDel = new Set();
-const SHAPE_NAMES = {custom:"ทรงที่ปรับเอง",nugget:"หิน",round:"กลม/รี",tube:"ทรงกระบอก",free:"ตามรูป",flower:"ดอกไม้",bell:"ดอกระฆัง",leaf:"ใบไม้",star:"ดาว",heart:"หัวใจ",drop:"หยดน้ำ",clover:"โคลเวอร์",rose:"กุหลาบ",daisy:"ดอกเดซี่",sakura:"ซากุระ",sakura2:"ซากุระกลีบแยก",bow:"โบว์",wingkey:"กุญแจมีปีก",heartlock:"แม่กุญแจหัวใจ",sparkle:"ดาวสี่แฉก",moonstar:"พระจันทร์กับดาว",arrowbar:"ไม้ toggle",heartring:"หัวใจห่วงตะขอ T",cupflower:"ดอกไม้ถ้วย",plumeria:"ดอกลิลลี่",tulip:"ทิวลิป",butterfly:"ผีเสื้อ",moon:"พระจันทร์",wing:"ปีกนางฟ้า"};
+const SHAPE_NAMES = {custom:"ทรงที่ปรับเอง",nugget:"หิน",round:"กลม/รี",tube:"ทรงกระบอก",free:"ตามรูป",flower:"ดอกไม้",bell:"ดอกระฆัง",leaf:"ใบไม้",star:"ดาว",heart:"หัวใจ",drop:"หยดน้ำ",clover:"โคลเวอร์",rose:"กุหลาบ",daisy:"ดอกเดซี่",sakura:"ซากุระ",sakura2:"ซากุระกลีบแยก",bow:"โบว์",wingkey:"กุญแจมีปีก",heartlock:"แม่กุญแจหัวใจ",sparkle:"ดาวสี่แฉก",moonstar:"พระจันทร์กับดาว",arrowbar:"ไม้ toggle",heartring:"หัวใจห่วงตะขอ T",cupflower:"ดอกไม้ถ้วย",bicone:"คริสตัล",plumeria:"ดอกลิลลี่",tulip:"ทิวลิป",butterfly:"ผีเสื้อ",moon:"พระจันทร์",wing:"ปีกนางฟ้า"};
 const PDEFAULT = {strung:["สร้อยข้อมือร้อยลูกปัด","ร้อยลูกปัดเรียงรอบวง"], strap:["ชาร์มห้อย","สายห้อยมือถือ / พวงกุญแจ"], chain:["สร้อยข้อมือโซ่ชาร์ม","โซ่พร้อมตะขอ ห้อยชาร์มรอบวง"]};
 function pName(p){ return (catalog.products && catalog.products[p] && catalog.products[p].name) || PDEFAULT[p][0]; }
 function pDesc(p){ return (catalog.products && catalog.products[p] && catalog.products[p].desc) || PDEFAULT[p][1]; }
