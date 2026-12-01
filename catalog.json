@@ -875,6 +875,20 @@
    "img": null
   },
   {
+   "id": "bmx43nvtcjb2",
+   "name": "ลูกปัดมุกกลม 6mm (Berry Red Pearl)",
+   "along": 6,
+   "across": 6,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#b24658",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3x5zm6wze"
+  },
+  {
    "id": "bmx401k2jngq",
    "name": "ลูกปัดเม็ดกลมใส 6mm (Clear)",
    "along": 5,
