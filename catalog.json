@@ -704,7 +704,15 @@
    "img": null,
    "variantOf": "bmx3en1t0bbc",
    "color2": "#d9467f",
-   "mix": 0.45
+   "mix": 0.45,
+   "stock": 20,
+   "stockAt": "2026-12-01T02:06:19.316Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T02:06:19.316Z",
+     "qty": 20
+    }
+   ]
   },
   {
    "id": "bmx41mm7y9l0",
@@ -720,7 +728,15 @@
    "mix": 0.45,
    "price": 10,
    "img": null,
-   "variantOf": "bmx417rccmtz"
+   "variantOf": "bmx417rccmtz",
+   "stock": 27,
+   "stockAt": "2026-12-01T02:01:05.511Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T02:01:05.511Z",
+     "qty": 27
+    }
+   ]
   },
   {
    "id": "bmx41qboeva0",
