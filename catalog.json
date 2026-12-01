@@ -677,7 +677,13 @@
    "color": "#f4c8c6",
    "price": 10,
    "img": null,
-   "variantOf": "bmx3rp9g14no"
+   "variantOf": "bmx3rp9g14no",
+   "colors": [
+    "#f5ebe8",
+    "#f4c7cf",
+    "#e89aa8",
+    "#f3c9ad"
+   ]
   },
   {
    "id": "bmx3en1t0bbc",
