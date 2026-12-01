@@ -114,6 +114,20 @@
    "sample": true
   },
   {
+   "id": "bmx3hia9hhhx",
+   "name": "ดอกกุหลาบ",
+   "along": 8,
+   "across": 8,
+   "shape": "rose",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#e490d5",
+   "price": 10,
+   "img": null
+  },
+  {
    "id": "s-bfly14",
    "name": "ผีเสื้อฟ้า",
    "along": 13,
@@ -535,20 +549,6 @@
    "price": 10,
    "img": null,
    "variantOf": "bmx3sgdhcblr"
-  },
-  {
-   "id": "bmx3hia9hhhx",
-   "name": "ดอกกุหลาบ",
-   "along": 8,
-   "across": 8,
-   "shape": "rose",
-   "style": "cartoon",
-   "hang": false,
-   "clear": true,
-   "hole": 0,
-   "color": "#e490d5",
-   "price": 10,
-   "img": null
   },
   {
    "id": "bmx3hnsy04pk",
