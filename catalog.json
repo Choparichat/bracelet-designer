@@ -707,6 +707,22 @@
    "mix": 0.45
   },
   {
+   "id": "bmx41mm7y9l0",
+   "name": "ลูกปัดมุกกลม 6mm (Turquoise & Ice Blue)",
+   "along": 5,
+   "across": 6,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#b2d4dc",
+   "color2": "#1e96b8",
+   "mix": 0.45,
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx417rccmtz"
+  },
+  {
    "id": "bmx3x5zm6wze",
    "name": "ลูกปัดมุกกลม 8mm (Pearl White)",
    "along": 8,
