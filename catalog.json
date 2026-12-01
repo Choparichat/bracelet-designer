@@ -1342,6 +1342,30 @@
      "qty": 16
     }
    ]
+  },
+  {
+   "id": "bmx3ypelmycv",
+   "name": "ดอกลิลลี่ (Clear Lemon Yellow)",
+   "along": 10,
+   "across": 10,
+   "shape": "plumeria",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#e5dc84",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3ymi66ziz",
+   "stock": 9,
+   "stockAt": "2026-12-01T00:32:28.371Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T00:32:28.371Z",
+     "qty": 9
+    }
+   ]
   }
  ],
  "designs": [
