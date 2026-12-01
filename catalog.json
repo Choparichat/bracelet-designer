@@ -565,7 +565,7 @@
   },
   {
    "id": "p-crystal-bicone",
-   "name": "ลูกปัดคริสตัล 6mm",
+   "name": "ลูกปัดคริสตัล 6mm (Clear)",
    "along": 6,
    "across": 6,
    "shape": "bicone",
@@ -598,7 +598,15 @@
    "color": "#f29bb5",
    "price": 5,
    "img": null,
-   "variantOf": "p-crystal-bicone"
+   "variantOf": "p-crystal-bicone",
+   "stock": 48,
+   "stockAt": "2026-12-01T01:26:51.596Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T01:26:51.596Z",
+     "qty": 48
+    }
+   ]
   },
   {
    "id": "bmx3zpk11gi1",
