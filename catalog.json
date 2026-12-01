@@ -1302,14 +1302,38 @@
    "along": 10,
    "across": 10,
    "shape": "plumeria",
-   "color": "#dc93ad",
+   "color": "#eb99ae",
    "clear": true,
    "price": 10,
    "hang": false,
    "style": "cartoon",
    "hole": 1.5,
    "holeType": "round",
-   "img": null
+   "img": null,
+   "stock": 13,
+   "stockAt": "2026-12-01T00:28:13.466Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T00:28:13.466Z",
+     "qty": 13
+    }
+   ]
+  },
+  {
+   "id": "bmx3ymi66ziz",
+   "name": "ดอกลิลลี่ (Champagne Cream)",
+   "along": 10,
+   "across": 10,
+   "shape": "plumeria",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#e8d4be",
+   "price": 10,
+   "img": null,
+   "variantOf": "p5214-plumeria"
   }
  ],
  "designs": [
