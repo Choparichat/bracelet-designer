@@ -564,6 +564,28 @@
    "variantOf": "bmx3sgdhcblr"
   },
   {
+   "id": "p-crystal-bicone",
+   "name": "ลูกปัดคริสตัล 6mm",
+   "along": 6,
+   "across": 6,
+   "shape": "bicone",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#eef2f6",
+   "price": 5,
+   "img": null,
+   "stock": 89,
+   "stockAt": "2026-12-01T01:02:38.703Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T01:02:38.703Z",
+     "qty": 89
+    }
+   ]
+  },
+  {
    "id": "bmx3rp9g14no",
    "name": "ลูกปัดเม็ดทราย 3mm",
    "along": 3,
@@ -1441,28 +1463,6 @@
     {
      "at": "2026-12-01T00:36:57.089Z",
      "qty": 8
-    }
-   ]
-  },
-  {
-   "id": "p-crystal-bicone",
-   "name": "ลูกปัดคริสตัล",
-   "along": 6,
-   "across": 6,
-   "shape": "bicone",
-   "style": "cartoon",
-   "hang": false,
-   "clear": true,
-   "hole": 0,
-   "color": "#eef2f6",
-   "price": 5,
-   "img": null,
-   "stock": 89,
-   "stockAt": "2026-12-01T01:02:38.703Z",
-   "stockLog": [
-    {
-     "at": "2026-12-01T01:02:38.703Z",
-     "qty": 89
     }
    ]
   },
