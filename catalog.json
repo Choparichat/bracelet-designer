@@ -706,6 +706,26 @@
    "variantOf": "bmx40zuwpq67"
   },
   {
+   "id": "bmx43hfvurbo",
+   "name": "ลูกปัดเม็ดทราย 3mm (คละโทนเขียว)",
+   "along": 3,
+   "across": 3,
+   "shape": "tube",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#f4c8c6",
+   "colors": [
+    "#ebf3ee",
+    "#c5e2d4",
+    "#9fcbb8",
+    "#89b8ae"
+   ],
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx432twtdvu"
+  },
+  {
    "id": "bmx3en1t0bbc",
    "name": "ลูกปัดมุกกลม 5mm (White)",
    "along": 5,
