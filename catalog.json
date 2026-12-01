@@ -586,6 +586,21 @@
    ]
   },
   {
+   "id": "bmx40u3kf3ez",
+   "name": "ลูกปัดคริสตัล 5mm (Sakura Pink) สีใหม่",
+   "along": 5,
+   "across": 4,
+   "shape": "bicone",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#f29bb5",
+   "price": 5,
+   "img": null,
+   "variantOf": "bmx40m2lyv2s"
+  },
+  {
    "id": "bmx40m2lyv2s",
    "name": "ลูกปัดคริสตัล 8mm (Sakura Pink)",
    "along": 8,
@@ -607,21 +622,6 @@
      "qty": 48
     }
    ]
-  },
-  {
-   "id": "bmx40u3kf3ez",
-   "name": "ลูกปัดคริสตัล 5mm (Sakura Pink) สีใหม่",
-   "along": 5,
-   "across": 4,
-   "shape": "bicone",
-   "style": "cartoon",
-   "hang": false,
-   "clear": true,
-   "hole": 0,
-   "color": "#f29bb5",
-   "price": 5,
-   "img": null,
-   "variantOf": "bmx40m2lyv2s"
   },
   {
    "id": "bmx42fy8y5as",
@@ -862,19 +862,6 @@
    ]
   },
   {
-   "id": "bmx3x5zm6wze",
-   "name": "ลูกปัดมุกกลม 8mm (Pearl White)",
-   "along": 8,
-   "across": 8,
-   "shape": "round",
-   "style": "cartoon",
-   "hang": false,
-   "hole": 0,
-   "color": "#f0f2f5",
-   "price": 10,
-   "img": null
-  },
-  {
    "id": "bmx43nvtcjb2",
    "name": "ลูกปัดมุกกลม 6mm (Berry Red Pearl)",
    "along": 6,
@@ -886,7 +873,28 @@
    "color": "#b24658",
    "price": 10,
    "img": null,
-   "variantOf": "bmx3x5zm6wze"
+   "variantOf": "bmx3x5zm6wze",
+   "stock": 19,
+   "stockAt": "2026-12-01T02:52:14.243Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T02:52:14.243Z",
+     "qty": 19
+    }
+   ]
+  },
+  {
+   "id": "bmx3x5zm6wze",
+   "name": "ลูกปัดมุกกลม 8mm (Pearl White)",
+   "along": 8,
+   "across": 8,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#f0f2f5",
+   "price": 10,
+   "img": null
   },
   {
    "id": "bmx401k2jngq",
