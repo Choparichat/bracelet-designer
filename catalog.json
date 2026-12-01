@@ -588,12 +588,17 @@
    "color": "#f3efe6",
    "price": 10,
    "img": null,
-   "stock": 52,
-   "stockAt": "2026-11-30T21:02:59.803Z",
+   "stock": 53,
+   "stockAt": "2026-12-01T00:42:41.790Z",
    "stockLog": [
     {
      "at": "2026-11-30T21:02:59.803Z",
      "qty": 52
+    },
+    {
+     "at": "2026-12-01T00:42:41.790Z",
+     "qty": 53,
+     "prev": 52
     }
    ]
   },
@@ -1429,7 +1434,15 @@
    "color": "#d3b6da",
    "price": 10,
    "img": null,
-   "variantOf": "bmx3yr1uosc8"
+   "variantOf": "bmx3yr1uosc8",
+   "stock": 8,
+   "stockAt": "2026-12-01T00:36:57.089Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T00:36:57.089Z",
+     "qty": 8
+    }
+   ]
   }
  ],
  "designs": [
