@@ -578,7 +578,7 @@
   },
   {
    "id": "bmx3en1t0bbc",
-   "name": "ลูกปัดมุกกลม 5mm",
+   "name": "ลูกปัดมุกกลม 5mm (White)",
    "along": 5,
    "across": 5,
    "shape": "round",
@@ -1296,6 +1296,19 @@
    "style": "cartoon",
    "hole": 1.5,
    "holeType": "round",
+   "img": null
+  },
+  {
+   "id": "bmx3x5zm6wze",
+   "name": "ลูกปัดมุกกลม 8mm (Pearl White)",
+   "along": 8,
+   "across": 8,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#f0f2f5",
+   "price": 10,
    "img": null
   }
  ]
