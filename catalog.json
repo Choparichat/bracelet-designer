@@ -1368,6 +1368,30 @@
    ]
   },
   {
+   "id": "bmx3yts8o3kd",
+   "name": "ดอกลิลลี่ (Soft Emerald Mint)",
+   "along": 10,
+   "across": 10,
+   "shape": "plumeria",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#8ac79b",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3yr1uosc8",
+   "stock": 4,
+   "stockAt": "2026-12-01T00:35:41.565Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T00:35:41.565Z",
+     "qty": 4
+    }
+   ]
+  },
+  {
    "id": "bmx3yr1uosc8",
    "name": "ดอกลิลลี่ (Pastel Mint Blue)",
    "along": 10,
@@ -1392,8 +1416,8 @@
    ]
   },
   {
-   "id": "bmx3yts8o3kd",
-   "name": "ดอกลิลลี่ (Soft Emerald Mint)",
+   "id": "bmx3yv50dt2i",
+   "name": "ดอกลิลลี่ (Pastel Lilac)",
    "along": 10,
    "across": 10,
    "shape": "plumeria",
@@ -1402,7 +1426,7 @@
    "clear": true,
    "hole": 1.5,
    "holeType": "round",
-   "color": "#8ac79b",
+   "color": "#d3b6da",
    "price": 10,
    "img": null,
    "variantOf": "bmx3yr1uosc8"
