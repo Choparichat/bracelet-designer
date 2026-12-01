@@ -715,6 +715,20 @@
    ]
   },
   {
+   "id": "bmx42bdnrbh2",
+   "name": "ลูกปัดมุกกลม 6mm (Pastel Sky Blue)",
+   "along": 5,
+   "across": 5,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#94c1d0",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3en1t0bbc"
+  },
+  {
    "id": "bmx41mm7y9l0",
    "name": "ลูกปัดมุกกลม 6mm (Turquoise & Ice Blue)",
    "along": 5,
@@ -776,7 +790,15 @@
    "mix": 0.45,
    "price": 10,
    "img": null,
-   "variantOf": "bmx41qboeva0"
+   "variantOf": "bmx41qboeva0",
+   "stock": 22,
+   "stockAt": "2026-12-01T02:08:28.865Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T02:08:28.865Z",
+     "qty": 22
+    }
+   ]
   },
   {
    "id": "bmx3x5zm6wze",
