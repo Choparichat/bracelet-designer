@@ -810,6 +810,20 @@
    "variantOf": "bmx44y18kikb"
   },
   {
+   "id": "bmx449enaovt",
+   "name": "ลูกปัดมุกกลม 3mm (Jet Black)",
+   "along": 3,
+   "across": 3,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#26282c",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3en1t0bbc"
+  },
+  {
    "id": "bmx3en1t0bbc",
    "name": "ลูกปัดมุกกลม 5mm (White)",
    "along": 5,
@@ -872,20 +886,6 @@
      "qty": 20
     }
    ]
-  },
-  {
-   "id": "bmx449enaovt",
-   "name": "ลูกปัดมุกกลม 3mm (Jet Black)",
-   "along": 3,
-   "across": 3,
-   "shape": "round",
-   "style": "cartoon",
-   "hang": false,
-   "hole": 0,
-   "color": "#26282c",
-   "price": 10,
-   "img": null,
-   "variantOf": "bmx3en1t0bbc"
   },
   {
    "id": "bmx4613onzsn",
@@ -994,6 +994,20 @@
      "qty": 19
     }
    ]
+  },
+  {
+   "id": "bmx464b4k3mn",
+   "name": "ลูกปัดมุกกลม 6mm (Lime Green Pearl)",
+   "along": 6,
+   "across": 6,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#b9ca6e",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx43nvtcjb2"
   },
   {
    "id": "bmx3x5zm6wze",
