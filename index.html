@@ -75,6 +75,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 label.f{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
 label.f input,label.f select{color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;width:100%}
 .hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+/* owner's product list on grey instead of near-black in dark mode, so white and dark beads both show */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #view-owner .panel{background:#3d3a42} :root:not([data-theme="light"]) #view-owner .orow{background:#56535c;border-color:#6a6770}}
+:root[data-theme="dark"] #view-owner .panel{background:#3d3a42} :root[data-theme="dark"] #view-owner .orow{background:#56535c;border-color:#6a6770}
 .saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
 .sv{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;min-width:0}
 .sv .ph{aspect-ratio:1;background:var(--surface);display:grid;place-items:center;color:var(--muted);font-size:.78rem;cursor:pointer;overflow:hidden}
@@ -866,13 +869,13 @@ function drawItem(g0, defs, b, w, h){
   if (ht==="round"){ const hr=roundHoleR(b,w,h); el("circle",{cx:0,cy:b.hang&&!isToggle(b)?topHoleY(h,hr):0,r:hr+0.6,fill:"none",stroke:shade(b.color||"#cccccc",-0.4),"stroke-width":1.2,"stroke-opacity":"0.7"},g); }
   else if (ht==="outline"){ const t=Math.max(0.8, b.hole*(w/b.across)); shapeEl(b, Math.max(1,w-2*t), Math.max(1,h-2*t), {fill:"none",stroke:shade(b.color||"#cccccc",-0.4),"stroke-width":1,"stroke-opacity":"0.6","vector-effect":"non-scaling-stroke"}, g); }
 }
-function beadIcon(b, size=56){
+function beadIcon(b, size=56, spot=true){
   const s = document.createElementNS(SVGNS,"svg"); s.setAttribute("viewBox",`-${size/2} -${size/2} ${size} ${size}`);
   const defs = el("defs",{},s);
   // soft grey spotlight in both themes: white/clear beads vanish on white, dark beads vanish on black (owner's request)
-  const sg=el("radialGradient",{id:"spot"+(gid++),cx:"50%",cy:"50%",r:"50%"},defs);
+  if (spot){ const sg=el("radialGradient",{id:"spot"+(gid++),cx:"50%",cy:"50%",r:"50%"},defs);
   el("stop",{offset:"0%","stop-color":"#cfcdd3","stop-opacity":"0.95"},sg); el("stop",{offset:"55%","stop-color":"#b9b7bd","stop-opacity":"0.75"},sg); el("stop",{offset:"100%","stop-color":"#b9b7bd","stop-opacity":"0"},sg);
-  el("circle",{cx:0,cy:0,r:size/2,fill:`url(#${sg.id})`},s); // soft spotlight, no hard box
+  el("circle",{cx:0,cy:0,r:size/2,fill:`url(#${sg.id})`},s); } // soft spotlight, no hard box
   const extra = b.hang && !(isToggle(b) && TOGGLE_LOOP[b.shape]) ? 0.16 : 0;
   const k = (size*(0.8-extra))/Math.max(b.along,b.across);
   const w=b.across*k, h=b.along*k;
@@ -2089,7 +2092,7 @@ function renderOwnerList(){
     const grip=document.createElement("div"); grip.className="grip"; grip.textContent="⠿"; grip.title="กดค้างแล้วลากเพื่อจัดลำดับ"; grip.setAttribute("aria-label",`ลากเพื่อย้าย ${b.name}`);
     grip.addEventListener("pointerdown",(e)=>rowDragStart(e,row,b.id));
     row.appendChild(grip);
-    row.appendChild(beadIcon(b,44));
+    row.appendChild(beadIcon(b,44,false)); // owner list: no glow, the grey row shows white and dark beads
     const info=document.createElement("div"); info.style.minWidth="0";
     const nm=document.createElement("input"); nm.type="text"; nm.className="namein"; nm.value=b.name; nm.title="แตะเพื่อเปลี่ยนชื่อ";
     nm.setAttribute("aria-label",`ชื่อสินค้า ${b.name}`);
