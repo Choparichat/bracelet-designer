@@ -796,6 +796,20 @@
    "variantOf": "bmx44twssi2o"
   },
   {
+   "id": "bmx45zg0pw2o",
+   "name": "ลูกปัดเม็ดทราย 3mm (Pistachio Green Pearl)",
+   "along": 3,
+   "across": 3,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#b7c884",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx44y18kikb"
+  },
+  {
    "id": "bmx3en1t0bbc",
    "name": "ลูกปัดมุกกลม 5mm (White)",
    "along": 5,
