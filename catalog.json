@@ -625,8 +625,8 @@
   },
   {
    "id": "bmx42fy8y5as",
-   "name": "ลูกปัดคริสตัล 2mm (Aqua Blue)",
-   "along": 2,
+   "name": "ลูกปัดคริสตัล 3mm (Aqua Blue)",
+   "along": 3,
    "across": 3,
    "shape": "bicone",
    "style": "cartoon",
@@ -1683,26 +1683,6 @@
      "qty": 8
     }
    ]
-  },
-  {
-   "id": "p-seed4-mixblue",
-   "name": "ลูกปัดเม็ดทราย 4mm (คละโทนฟ้า)",
-   "along": 3,
-   "across": 4,
-   "shape": "tube",
-   "style": "cartoon",
-   "hang": false,
-   "hole": 0,
-   "color": "#a8dde0",
-   "colors": [
-    "#a8dde0",
-    "#9cc9ea",
-    "#aab6ea",
-    "#e4f1f1",
-    "#86c8d2"
-   ],
-   "price": 10,
-   "img": null
   }
  ],
  "designs": [
