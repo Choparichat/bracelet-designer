@@ -16,6 +16,19 @@
    "hole": 0
   },
   {
+   "id": "bmx3hnsy04pk",
+   "name": "ดอกเดซี่ 8 กลีบ",
+   "along": 12,
+   "across": 12,
+   "shape": "daisy",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#bc65c8",
+   "price": 10,
+   "img": null
+  },
+  {
    "id": "s-clover12",
    "name": "โคลเวอร์เขียว",
    "along": 12,
@@ -551,19 +564,6 @@
    "variantOf": "bmx3sgdhcblr"
   },
   {
-   "id": "bmx3hnsy04pk",
-   "name": "ดอกเดซี่ 8 กลีบ",
-   "along": 12,
-   "across": 12,
-   "shape": "daisy",
-   "style": "cartoon",
-   "hang": false,
-   "hole": 0,
-   "color": "#bc65c8",
-   "price": 10,
-   "img": null
-  },
-  {
    "id": "bmx3rp9g14no",
    "name": "ลูกปัดเม็ดทราย 3mm",
    "along": 3,
@@ -596,6 +596,19 @@
      "qty": 52
     }
    ]
+  },
+  {
+   "id": "bmx3x5zm6wze",
+   "name": "ลูกปัดมุกกลม 8mm (Pearl White)",
+   "along": 8,
+   "across": 8,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#f0f2f5",
+   "price": 10,
+   "img": null
   },
   {
    "id": "p5191-bellcap",
@@ -1285,7 +1298,7 @@
   },
   {
    "id": "p5214-plumeria",
-   "name": "ดอกลิลลี่ชมพู",
+   "name": "ดอกลิลลี่ (Pastel Peach Pink)",
    "along": 10,
    "across": 10,
    "shape": "plumeria",
@@ -1296,19 +1309,6 @@
    "style": "cartoon",
    "hole": 1.5,
    "holeType": "round",
-   "img": null
-  },
-  {
-   "id": "bmx3x5zm6wze",
-   "name": "ลูกปัดมุกกลม 8mm (Pearl White)",
-   "along": 8,
-   "across": 8,
-   "shape": "round",
-   "style": "cartoon",
-   "hang": false,
-   "hole": 0,
-   "color": "#f0f2f5",
-   "price": 10,
    "img": null
   }
  ],
