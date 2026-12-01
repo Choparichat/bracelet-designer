@@ -1366,6 +1366,30 @@
      "qty": 9
     }
    ]
+  },
+  {
+   "id": "bmx3yr1uosc8",
+   "name": "ดอกลิลลี่ (Pastel Mint Blue)",
+   "along": 10,
+   "across": 10,
+   "shape": "plumeria",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#a8d8df",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3ypelmycv",
+   "stock": 13,
+   "stockAt": "2026-12-01T00:34:21.314Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T00:34:21.314Z",
+     "qty": 13
+    }
+   ]
   }
  ],
  "designs": [
