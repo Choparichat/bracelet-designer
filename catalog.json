@@ -667,7 +667,7 @@
   },
   {
    "id": "bmx40zuwpq67",
-   "name": "ลูกปัดเม็ดทราย 3mm (Soft Peach Pink)",
+   "name": "ลูกปัดเม็ดทราย 3mm (คละโทนชมพู)",
    "along": 3,
    "across": 3,
    "shape": "tube",
@@ -684,6 +684,26 @@
     "#e89aa8",
     "#f3c9ad"
    ]
+  },
+  {
+   "id": "bmx432twtdvu",
+   "name": "ลูกปัดเม็ดทราย 3mm (คละโทนฟ้า)",
+   "along": 3,
+   "across": 3,
+   "shape": "tube",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#f4c8c6",
+   "colors": [
+    "#ecf4f7",
+    "#c5e2ec",
+    "#9cd0e0",
+    "#aec6e2"
+   ],
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx40zuwpq67"
   },
   {
    "id": "bmx3en1t0bbc",
