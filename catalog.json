@@ -652,6 +652,20 @@
    "img": null
   },
   {
+   "id": "bmx401k2jngq",
+   "name": "ลูกปัดเม็ดกลมใส 6mm (Clear)",
+   "along": 5,
+   "across": 6,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#c9cdd4",
+   "price": 10,
+   "img": null
+  },
+  {
    "id": "p5191-bellcap",
    "name": "ดอกระฆัง (Pearl White)",
    "along": 7,
@@ -1481,16 +1495,15 @@
    ]
   },
   {
-   "id": "bmx401k2jngq",
-   "name": "ลูกปัดเม็ดกลมใส 6mm (Clear)",
-   "along": 5,
-   "across": 6,
+   "id": "bmx40bvejp3w",
+   "name": "ลูกปัดมุกกลม 4mm (Pastel Pink)",
+   "along": 4,
+   "across": 4,
    "shape": "round",
    "style": "cartoon",
    "hang": false,
-   "clear": true,
    "hole": 0,
-   "color": "#c9cdd4",
+   "color": "#f4b8ca",
    "price": 10,
    "img": null
   }
