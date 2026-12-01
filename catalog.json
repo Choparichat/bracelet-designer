@@ -1390,6 +1390,22 @@
      "qty": 13
     }
    ]
+  },
+  {
+   "id": "bmx3yts8o3kd",
+   "name": "ดอกลิลลี่ (Soft Emerald Mint)",
+   "along": 10,
+   "across": 10,
+   "shape": "plumeria",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 1.5,
+   "holeType": "round",
+   "color": "#8ac79b",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3yr1uosc8"
   }
  ],
  "designs": [
