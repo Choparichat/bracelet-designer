@@ -639,7 +639,7 @@
   },
   {
    "id": "bmx3rp9g14no",
-   "name": "ลูกปัดเม็ดทราย 3mm",
+   "name": "ลูกปัดเม็ดทราย 3mm (Pearl White)",
    "along": 3,
    "across": 3,
    "shape": "tube",
@@ -689,6 +689,20 @@
      "prev": 52
     }
    ]
+  },
+  {
+   "id": "bmx417rccmtz",
+   "name": "ลูกปัดมุกกลม 6mm (Rose Gold/Peach Pear)",
+   "along": 5,
+   "across": 6,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#e8b2a6",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3en1t0bbc"
   },
   {
    "id": "bmx3x5zm6wze",
