@@ -1456,7 +1456,15 @@
    "hole": 0,
    "color": "#eef2f6",
    "price": 5,
-   "img": null
+   "img": null,
+   "stock": 89,
+   "stockAt": "2026-12-01T01:02:38.703Z",
+   "stockLog": [
+    {
+     "at": "2026-12-01T01:02:38.703Z",
+     "qty": 89
+    }
+   ]
   },
   {
    "id": "bmx3zpk11gi1",
