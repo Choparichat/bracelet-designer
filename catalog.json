@@ -654,6 +654,21 @@
    "variantOf": "bmx42fy8y5as"
   },
   {
+   "id": "bmx44o442y1c",
+   "name": "ลูกปัดคริสตัล 3mm (Pastel Violet)",
+   "along": 3,
+   "across": 3,
+   "shape": "bicone",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#a975c9",
+   "price": 5,
+   "img": null,
+   "variantOf": "bmx43rvbpjji"
+  },
+  {
    "id": "bmx3zpk11gi1",
    "name": "ลูกปัดเม็ดทราย 4mm (Clear)",
    "along": 3,
