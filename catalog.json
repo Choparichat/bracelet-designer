@@ -1457,6 +1457,20 @@
    "color": "#eef2f6",
    "price": 5,
    "img": null
+  },
+  {
+   "id": "bmx3zpk11gi1",
+   "name": "ลูกปัดเม็ดทราย 4mm (Clear)",
+   "along": 3,
+   "across": 4,
+   "shape": "tube",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#c9cdd4",
+   "price": 10,
+   "img": null
   }
  ],
  "designs": [
