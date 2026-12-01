@@ -624,6 +624,21 @@
    "variantOf": "bmx40m2lyv2s"
   },
   {
+   "id": "bmx42fy8y5as",
+   "name": "ลูกปัดคริสตัล 2mm (Aqua Blue)",
+   "along": 2,
+   "across": 2,
+   "shape": "bicone",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#8cc4d6",
+   "price": 5,
+   "img": null,
+   "variantOf": "bmx40u3kf3ez"
+  },
+  {
    "id": "bmx3zpk11gi1",
    "name": "ลูกปัดเม็ดทราย 4mm (Clear)",
    "along": 3,
@@ -691,9 +706,23 @@
    ]
   },
   {
+   "id": "bmx42bdnrbh2",
+   "name": "ลูกปัดมุกกลม 6mm (Pastel Sky Blue)",
+   "along": 5,
+   "across": 5,
+   "shape": "round",
+   "style": "cartoon",
+   "hang": false,
+   "hole": 0,
+   "color": "#94c1d0",
+   "price": 10,
+   "img": null,
+   "variantOf": "bmx3en1t0bbc"
+  },
+  {
    "id": "bmx417rccmtz",
    "name": "ลูกปัดมุกกลม 6mm (Rose Gold/Peach Pear)",
-   "along": 5,
+   "along": 6,
    "across": 6,
    "shape": "round",
    "style": "cartoon",
@@ -715,23 +744,9 @@
    ]
   },
   {
-   "id": "bmx42bdnrbh2",
-   "name": "ลูกปัดมุกกลม 6mm (Pastel Sky Blue)",
-   "along": 5,
-   "across": 5,
-   "shape": "round",
-   "style": "cartoon",
-   "hang": false,
-   "hole": 0,
-   "color": "#94c1d0",
-   "price": 10,
-   "img": null,
-   "variantOf": "bmx3en1t0bbc"
-  },
-  {
    "id": "bmx41mm7y9l0",
    "name": "ลูกปัดมุกกลม 6mm (Turquoise & Ice Blue)",
-   "along": 5,
+   "along": 6,
    "across": 6,
    "shape": "round",
    "style": "cartoon",
@@ -755,7 +770,7 @@
   {
    "id": "bmx41qboeva0",
    "name": "ลูกปัดมุกกลม 6mm (Green & Turquoise)",
-   "along": 5,
+   "along": 6,
    "across": 6,
    "shape": "round",
    "style": "cartoon",
@@ -779,7 +794,7 @@
   {
    "id": "bmx424ohgu2e",
    "name": "ลูกปัดมุกกลม 6mm (Lemon & Cream)",
-   "along": 5,
+   "along": 6,
    "across": 6,
    "shape": "round",
    "style": "cartoon",
