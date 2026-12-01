@@ -1177,7 +1177,7 @@ function renderChain(){
 }
 
 function renderStage(){
-  gid = 0; hits = []; stage.textContent = "";
+  hits = []; stage.textContent = ""; // gid keeps counting: drawer and owner-list icons already use the low gradient ids, reusing them broke their colours
   if (design.product==="strung") renderStrung();
   else if (design.product==="strap") renderStrap();
   else renderChain();
