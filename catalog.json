@@ -639,6 +639,21 @@
    "variantOf": "bmx40u3kf3ez"
   },
   {
+   "id": "bmx43rvbpjji",
+   "name": "ลูกปัดคริสตัล 3mm (Garnet Rad)",
+   "along": 3,
+   "across": 3,
+   "shape": "bicone",
+   "style": "cartoon",
+   "hang": false,
+   "clear": true,
+   "hole": 0,
+   "color": "#9e3446",
+   "price": 5,
+   "img": null,
+   "variantOf": "bmx42fy8y5as"
+  },
+  {
    "id": "bmx3zpk11gi1",
    "name": "ลูกปัดเม็ดทราย 4mm (Clear)",
    "along": 3,
